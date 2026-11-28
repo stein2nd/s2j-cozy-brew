@@ -56,7 +56,7 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 
 `CozyBrewUIComponents` の `Localizable.strings` を更新したあとは **`npm run xcode:generate`** で Xcode プロジェクトにリソースを反映してください。
 
-### 署名 (Team / Configuration) `{@dependency_updates:s-signing}`
+### 署名 (Team / Configuration) `{@dependency_updates:s-team-configuration}`
 
 * **正本:** `project.yml` の `settings.base` に `CODE_SIGN_STYLE: Automatic` と `DEVELOPMENT_TEAM` を置きます。`CozyBrewApp` ターゲットに **空の** `DEVELOPMENT_TEAM: ""` を書くと、Project の Configuration を Debug ↔ Release で切り替えたときに Xcode の **Signing** が None に見えることがあります (ターゲット側の空値が Project より優先されるため)。
 * **`npm run xcode:generate` のあと:** Xcode を閉じてから再生成するか、プロジェクトを開き直してください。Team が別 ID なら `project.yml` の `DEVELOPMENT_TEAM` を自分の Team に変えてから `xcodegen` します。
@@ -68,7 +68,7 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
   * **モジュール Verifier の有効化** — `ENABLE_MODULE_VERIFIER: YES` と `MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS: gnu11 gnu++14` (framework グループ)。
   * **Missing Localizability** — Project の `CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED` (en/ja 向け)。
 
-### Periphery (ローカル vs CI) `{@dependency_updates:s-periphery}`
+### Periphery (ローカル vs CI) `{@dependency_updates:s-periphery-vs-ci}`
 
 | 環境 | 推奨 |
 | --- | --- |
@@ -134,7 +134,7 @@ npm / Composer と同じ考え方を、`scripts/swift-deps.sh` と `package.json
 | 要件を最新にして入れ直し | `ncu -u` のあと `npm install` | `npm run swift:ncu:update` |
 | ロックを捨て、入れ直し | `rm -rf node_modules package-lock.json && npm install` | `npm run swift:install` |
 
-### 推奨フロー `{@dependency_updates:s-h007}`
+### 推奨フロー `{@dependency_updates:s-h009}`
 
 ```zsh
 # 1. 更新があるか (更新ありなら終了コード 1)
@@ -162,7 +162,7 @@ swift build
 
 semver で pin したい場合は、`Package.swift` をたとえば `.package(url: "...", from: "2.0.0")` に変更すると、`swift:ncu:update` が最新 tag への `from` 更新も試みます。
 
-### その他のコマンド `{@dependency_updates:s-h009}`
+### その他のコマンド `{@dependency_updates:s-h011}`
 
 ```zsh
 npm run swift:update      # swift package update のみ (クリーン入れ直しなし)
@@ -193,7 +193,7 @@ Xcode の Package Dependencies パネルでは、`main` 指定でも **近い ta
 
 ---
 
-## 更新後 `{@dependency_updates:s-h011}`
+## 更新後 `{@dependency_updates:s-h013}`
 
 * `swift build` または Xcode でビルド・テスト
 * 変更した lock (`package-lock.json` / `Package.resolved` および Xcode 側) をコミット
@@ -201,7 +201,7 @@ Xcode の Package Dependencies パネルでは、`main` 指定でも **近い ta
 
 ---
 
-## 関連 `{@dependency_updates:s-h012}`
+## 関連 `{@dependency_updates:s-h014}`
 
 * [architecture.md](architecture.md) — モジュール構成と外部パッケージの位置付け
 * [README.md](../README.md) — ビルド手順

@@ -15,7 +15,9 @@
 | [overview.md](overview.md) | プロジェクトの存在理由・目的・要件ゴールの明文化 |
 | [architecture.md](architecture.md) | コード構造と責務の明文化 |
 | [brew_integration_spec.md](brew_integration_spec.md) | brew CLI 契約・バイナリ検出・プロセス実行の定義 |
-| [models_spec.md](models_spec.md) | Formula / Cask / Tap モデル (brew info --json=v2) の定義 |
+| [brew-vulns-spec.md](brew-vulns-spec.md) | `brew vulns`、Security UI、`slices.brew` 脆弱性軸 (Issue `#22`) |
+| [maintenance-sharing-spec.md](maintenance-sharing-spec.md) | S2J Maintenance Store、App Group、他アプリケーション連携 (Issue `#21`) |
+| [models_spec.md](models_spec.md) | Formula / Cask / Tap モデル (`brew info --json=v2`) の定義 |
 | [ux_flows_spec.md](ux_flows_spec.md) | 初回起動・パッケージ操作の UX フロー定義 |
 | [security_spec.md](security_spec.md) | 権限・サンドボックス・スクリプト実行・アクセシビリティの定義 |
 | [design_spec.md](design_spec.md) | デザイン・ブランディングの定義 |

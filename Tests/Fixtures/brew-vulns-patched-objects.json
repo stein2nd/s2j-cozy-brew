@@ -1,0 +1,39 @@
+{
+  "findings": [
+    {
+      "formula": "openssl@3",
+      "version": "3.3.0",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2024-0001",
+          "severity": "HIGH",
+          "summary": "Example open"
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "libssh2",
+      "version": "1.11.0",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2025-OPEN",
+          "severity": "HIGH",
+          "summary": "Still open"
+        }
+      ],
+      "patched": [
+        {
+          "id": "CVE-2025-15661",
+          "severity": "UNKNOWN",
+          "summary": "Already patched",
+          "aliases": [],
+          "fixed_versions": ["abc"]
+        }
+      ]
+    }
+  ],
+  "checked": 2,
+  "complete": true,
+  "skipped_formulae": []
+}

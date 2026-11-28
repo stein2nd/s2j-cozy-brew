@@ -5,6 +5,7 @@ import SwiftUI
 public extension Notification.Name {
     /// メインウィンドウで Warnings を選択する
     static let cozyBrewNavigateToWarnings = Notification.Name("cozyBrewNavigateToWarnings")
+    static let cozyBrewNavigateToSecurity = Notification.Name("cozyBrewNavigateToSecurity")
 }
 
 /// Homebrew 実行環境 (read-only) — ux_flows_spec §6.2

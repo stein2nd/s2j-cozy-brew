@@ -2,8 +2,8 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 最終更新 | 2026-11-22 |
-| アプリケーション版 (正本) | `package.json` → **1.0.21** (build **4**) |
+| 最終更新 | 2026-11-29 |
+| アプリケーション版 (正本) | `package.json` → **1.0.27** (build **4**) |
 | SPM pin | `s2j-source-list` revision `1f7375e` / `main`、`s2j-about-window` revision `290fbff` / `main` |
 
 ---
@@ -31,6 +31,9 @@
 | Backlog、ロードマップ | [SPEC.md §12](SPEC.md#12-backlog) |
 | プロダクトゴール vs 現行実装 | [overview.md §2.1.1](overview.md#211-現行ビルドでできること--まだのこと) |
 | UX の現状と目標 | [ux_flows_spec.md §3](ux_flows_spec.md#30-現行実装-2026-11-15-時点) |
+| `brew vulns`、Security (#22) | [brew-vulns-spec.md](brew-vulns-spec.md) |
+| Maintenance Store、他アプリケーション連携 (#21) | [maintenance-sharing-spec.md](maintenance-sharing-spec.md) |
+| #21/#22実装順 (P0– P5) | [docs_mod/README.md](../docs_mod/README.md)、[maintenance-sharing-spec §8](maintenance-sharing-spec.md) |
 | 版番号・リリース手順 | [dependency_updates.md](dependency_updates.md) |
 
 **運用:** マイルストーン完了や完了率の再計算のたびに本ファイルの **最終更新** と下表を更新し、詳細は [SPEC.md §11](SPEC.md) と同期する。
@@ -41,7 +44,7 @@
 
 | 機能名 | 実装済み/未実装 | 実装％ | 完了条件 (100%) |
 | --- | --- | --- | --- |
-| 仕様 (`docs/`) | 確定 | 100 | [§仕様・ドキュメント](#status-spec-docs) (7/7) |
+| 仕様 (`docs/`) | 確定 | 100 | [§仕様・ドキュメント](#status-spec-docs) (9/9) |
 | Swift Package 基盤 (Must) | 実装済み | 100 | [§SPM 基盤](#status-spm-base) (7/7) |
 | CozyBrewCore (Must) | 実装済み | 100 | [§Core](#status-core) (5/5) |
 | CozyBrewService (Must) | 実装済み | 100 | [§Service](#status-service) (7/7) |
@@ -52,10 +55,13 @@
 | ローカライズ・アクセシビリティ | 実装済み | 100 | [§ローカライズ・アクセシビリティ](#status-l10n-a11y) (4/4) |
 | テストエクステンション (UI / 統合) | 実装済み | 100 | [§テスト拡張](#status-quality-ui) (4/4) |
 | プロダクトゴール (Should) | 実装済み | 100 | [§プロダクト Should](#status-should-product) (7/7) |
+| Maintenance Store & brew vulns (#21 / #22) | 実装済み (CozyBrew) | 100 | [§#21 / #22 P0–P5](#status-issue-21-22) (16/16) |
 
 **Must 範囲 (上表の先頭6行):** **100%** — macOS アプリケーションとして Homebrew を GUI で日常操作できる水準。
 
-**全体 (Should ・テストエクステンション等を含む):** チェックリスト **76項目中76項目** = **100%** (下記と [SPEC.md §11.4](SPEC.md) のカテゴリー平均は別集計)。
+**既存 Must+Should (v1.0.27まで):** チェックリスト **76項目中76項目** = **100%**。
+
+**全体 (#21/#22追跡を含む):** **94項目中94項目** = **100%** ([§#21 / #22](#status-issue-21-22) 実装16件を CozyBrew 側で完了。[S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager) の friend 参加は別リポジトリ。[SPEC.md §11.4](SPEC.md) のカテゴリー平均は別集計)。
 
 ## 100% 完了条件チェックリスト `{@status:s100}`
 
@@ -70,6 +76,55 @@
 * [x] 見出しタグと `npm run docs:heading-tags`
 * [x] [dependency_updates.md](dependency_updates.md) (npm / SPM、リリース手順)
 * [x] [testing_spec.md](testing_spec.md) (テスト層、CI 範囲)
+* [x] [brew-vulns-spec.md](brew-vulns-spec.md) (Issue [#22](https://github.com/stein2nd/s2j-cozy-brew/issues/22)、`brew vulns`)
+* [x] [maintenance-sharing-spec.md](maintenance-sharing-spec.md) (Issue [#21](https://github.com/stein2nd/s2j-cozy-brew/issues/21)、Maintenance Store)
+
+### Maintenance Store & brew vulns (Issue #21 / #22) `{@status:s-status-issue-21-22}`
+
+正本: [brew-vulns-spec.md](brew-vulns-spec.md)、[maintenance-sharing-spec.md](maintenance-sharing-spec.md)。**手戻り最小化の実装順 (P0– P5)** は [docs_mod/README.md](../docs_mod/README.md) と [maintenance-sharing-spec §8](maintenance-sharing-spec.md) と対応します。
+
+| P | maintenance §8 | 概要 |
+| --- | --- | --- |
+| **P0** | 手順1 | schema v1、S2J Maintenance Store 命名 |
+| **P1** | 手順1–2 | vulns コア + `MaintenanceSnapshotMerger` (§2.4開発バックエンド可) |
+| **P2** | 手順3 | Security UI、サイドバー |
+| **P3** | 手順2–3完了 | `slices.brew` 三軸 merge |
+| **P4** | 手順4 | App Group + `S2JMaintenanceStore` |
+| **P5** | 手順5 | `user-state.json` (§3.4) |
+
+**P0: 契約・型**
+
+* [x] `MaintenanceSnapshot` / `BrewMaintenanceSlice` (schema v1) をコード化
+* [x] `@_spi(S2JFriend)` + `MaintenanceSnapshotMerger` 骨格 (開発バックエンド §2.4)
+* [x] `BrewVulnsSummary.make(from:)` ([brew-vulns-spec §3](brew-vulns-spec.md) 件数定義)
+
+**P1: vulns コア + Merger**
+
+* [x] `brew vulns --json` / `BrewVulnsParser` + フィクスチャテスト
+* [x] `refreshSecuritySnapshot()` (`refreshApplicationState` から分離)
+* [x] Refresh 成功時 `slices.brew` merge (doctor / outdated、vulns は null 可)
+* [x] Golden: UI 件数 = `BrewVulnsSummary` = merge 後 `slices.brew.counts`
+
+**P2: Security UI**
+
+* [x] サイドバー **Security** + `vulnerableFormulaCount` バッジ (Warnings と混同しない)
+* [x] Security 画面・ツールバー Refresh = `refreshSecuritySnapshot()` のみ
+
+**P3: Merger 全 brew 軸**
+
+* [x] vulns 軸の merge 接続 (`delta` / `fingerprints.vulns`)
+* [x] outdated / doctor / vulns の三軸 merge 完了 ([maintenance-sharing §5.1](maintenance-sharing-spec.md))
+
+**P4: App Group 本番ストア**
+
+* [x] App Group Entitlement + `S2JMaintenanceStore` (friend: CozyBrew + [CLI Manager](https://github.com/stein2nd/s2j-cli-manager)) — CozyBrew 側 SPM、Entitlement 済み。CLI Manager は別途
+* [x] Public decode による `maintenance-snapshot.json` 読取
+* [x] Custom URL 受信 (仮スキーム §1.1) — 少なくとも `…/open/security`
+
+**P5: user-state**
+
+* [x] `MaintenanceUserState` / `user-state.json` R/W (§3.4)
+* [x] brew 系 acknowledged + fingerprint 連携 (CozyBrew UI)
 
 ### Swift Package 基盤 (Must) `{@status:s-status-spm-base}`
 
@@ -242,6 +297,8 @@
 | About / License / Acknowledgements | ✅ | S2J `AboutView` (SwiftUI `Window`) |
 | Settings / Homebrew 環境 | ✅ | G6/G7 ([ux_flows_spec §6](ux_flows_spec.md)) |
 | バージョン同期 (`version` / `buildNumber`) | ✅ | `npm run version:sync` |
+| `brew vulns` / Security (#22) | ✅ | Security タブ・`refreshSecuritySnapshot()` ([§P0–P5](#status-issue-21-22)) |
+| Maintenance Store / CLI 連携 (#21) | ✅ (CozyBrew) | `S2JMaintenanceStore`、Merger、App Group ([§P0–P5](#status-issue-21-22)) |
 
 ---
 
@@ -256,6 +313,8 @@
 | 3 | brew 未導入 UI の **手動/ DEBUG 検証** 手順の実装 (§3.4) | 文書のみ → 要 DEBUG 等 |
 | 4 | ローカライズ (en / ja) 初期 | 完了 (`CozyBrewL10n`) |
 | 5 | CI への `lint:swift` / `version:check` 組込み | 完了 (`swift-quality.yml`) |
+| 6 | **brew vulns、Security** ([#22](https://github.com/stein2nd/s2j-cozy-brew/issues/22)) | 仕様確定 → **P0** |
+| 7 | **Maintenance Store、他アプリケーション連携** ([#21](https://github.com/stein2nd/s2j-cozy-brew/issues/21)) | 仕様確定 → **P0** (#22と P0– P3共有) |
 
 ---
 

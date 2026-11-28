@@ -2,6 +2,18 @@
 
 ## unreleased
 
+## 1.1.0 - 2026-11-29
+
+* SPM pin: `s2j-about-window` → `c923dfc`、`s2j-source-list` → `83dcf0` (`main`)
+* **開発**: `package.json` 1.1.0 (build: 5)
+* **Security (#22)**: サイドバー **Security** タブ — `brew vulns --json` / `BrewVulnsParser` / `BrewSecurityView`、Refresh は vulns 専用 (`refreshSecuritySnapshot`)
+* **Security**: Homebrew v7の `patched` (CVE ID 列または vulnerability オブジェクト列) に対応。stdout から JSON 抽出、非ゼロ終了でも有効 JSON は表示
+* **Security UX**: サイドバーバッジ — 赤 + 件数 (オープン CVE あり formula)、緑 + `0` (直近 Refresh 成功かつ0件のみ)、VoiceOver ラベル (en/ja)
+* **Maintenance Store (#21)**: SPM **`S2JMaintenanceStore`**、`MaintenanceSnapshotMerger` (`@_spi(S2JFriend)`)、`slices.brew` 三軸 merge、`user-state.json` / 確認済み (Security ツールバー)
+* **App**: App Group `group.com.s2j.maintenance`、Custom URL `s2j-cozy-brew://open/security`
+* **開発**: `BrewManager+MaintenanceAndSecurity` 分割 (SwiftLint 行数)、回帰フィクスチャ `brew-vulns-*.json`
+* **docs**: `brew-vulns-spec.md` / `maintenance-sharing-spec.md`、`status.md` `#21`/`#22` P0– P5追跡
+
 ## 1.0.27 - 2026-11-27
 
 * SPM pin: `s2j-about-window` → `c923dfc`、`s2j-source-list` → `83dcf0` (`main`)

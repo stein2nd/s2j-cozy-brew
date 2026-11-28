@@ -91,6 +91,10 @@ targets:
           needs an interactive administrator session.
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: false
+        CFBundleURLTypes:
+          - CFBundleURLName: com.s2j.CozyBrew
+            CFBundleURLSchemes:
+              - s2j-cozy-brew
     entitlements:
       path: CozyBrewApp/CozyBrewApp.entitlements
     settings:
@@ -101,13 +105,26 @@ targets:
       CODE_SIGN_ENTITLEMENTS: CozyBrewApp/CozyBrewApp.entitlements
       ENABLE_HARDENED_RUNTIME: true
       ENABLE_APP_SANDBOX: false
-      MARKETING_VERSION: "1.0.27"
-      CURRENT_PROJECT_VERSION: "4"
+      MARKETING_VERSION: "1.1.0"
+      CURRENT_PROJECT_VERSION: "5"
       VERSIONING_SYSTEM: "apple-generic"
     dependencies:
+      - target: S2JMaintenanceStore
       - target: CozyBrewCore
       - target: CozyBrewService
       - target: CozyBrewUIComponents
+
+  S2JMaintenanceStore:
+    type: framework
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Sources/S2JMaintenanceStore
+    settings:
+      groups: [embeddedFramework]
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.s2j.S2JMaintenanceStore
+        PRODUCT_NAME: S2JMaintenanceStore
 
   CozyBrewCore:
     type: framework
@@ -115,6 +132,8 @@ targets:
     deploymentTarget: "15.0"
     sources:
       - path: Sources/CozyBrewCore
+    dependencies:
+      - target: S2JMaintenanceStore
     settings:
       groups: [embeddedFramework]
       base:
@@ -129,6 +148,7 @@ targets:
       - path: Sources/CozyBrewService
     dependencies:
       - target: CozyBrewCore
+      - target: S2JMaintenanceStore
     settings:
       groups: [embeddedFramework]
       base:
@@ -178,6 +198,7 @@ schemes:
     build:
       targets:
         CozyBrewApp: all
+        S2JMaintenanceStore: all
         CozyBrewCore: all
         CozyBrewService: all
         CozyBrewUIComponents: all

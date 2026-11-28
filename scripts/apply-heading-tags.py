@@ -22,6 +22,8 @@ MANUAL_SUFFIXES = frozenset({"heading-tags", "heading-tags-anchors", "quick-ref"
 TARGETS = [
     "docs/architecture.md",
     "docs/brew_integration_spec.md",
+    "docs/brew-vulns-spec.md",
+    "docs/maintenance-sharing-spec.md",
     "docs/dependency_updates.md",
     "docs/design_spec.md",
     "docs/models_spec.md",

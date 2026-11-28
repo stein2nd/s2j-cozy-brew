@@ -27,6 +27,22 @@ public enum CozyBrewL10n: Sendable {
         tr("sidebar.warnings")
     }
 
+    public static var sidebarSecurity: String {
+        tr("sidebar.security")
+    }
+
+    public static func a11ySidebarSecurityVulnerable(_ count: Int) -> String {
+        tr("a11y.sidebar.security.vulnerable", count)
+    }
+
+    public static var a11ySidebarSecurityNoKnown: String {
+        tr("a11y.sidebar.security.no_known")
+    }
+
+    public static var a11ySidebarSecurityUnconfirmed: String {
+        tr("a11y.sidebar.security.not_confirmed")
+    }
+
     public static var sidebarInstalled: String {
         tr("sidebar.installed")
     }
@@ -259,6 +275,48 @@ public enum CozyBrewL10n: Sendable {
 
     public static var doctorNoWarnings: String {
         tr("doctor.no_warnings")
+    }
+
+    // MARK: - Security (brew vulns)
+
+    public static var securityVulnsUnavailableTitle: String {
+        tr("security.vulns_unavailable.title")
+    }
+
+    public static var securityVulnsUnavailableBody: String {
+        tr("security.vulns_unavailable.body")
+    }
+
+    public static var securityScanning: String {
+        tr("security.scanning")
+    }
+
+    public static var securityScanFailed: String {
+        tr("security.scan_failed")
+    }
+
+    public static var securityNoFindings: String {
+        tr("security.no_findings")
+    }
+
+    public static var securityNoFindingsHint: String {
+        tr("security.no_findings.hint")
+    }
+
+    public static var securityPartialScan: String {
+        tr("security.partial_scan")
+    }
+
+    public static var securityVulnerableFormulae: String {
+        tr("security.vulnerable_formulae")
+    }
+
+    public static var securityOpenVulnerabilities: String {
+        tr("security.open_vulnerabilities")
+    }
+
+    public static var securityAcknowledge: String {
+        tr("security.acknowledge")
     }
 
     // MARK: - Upgrade failure / terminal

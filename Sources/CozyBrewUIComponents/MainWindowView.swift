@@ -52,6 +52,22 @@ public struct MainWindowView: View {
                     }
                     .disabled(manager.doctorIsLoading || !manager.isBrewAvailable)
                     .accessibilityLabel(CozyBrewL10n.a11yRefresh)
+                } else if sourceListAdapter.selectedSidebarItem == .security {
+                    if manager.securityVulnsNeedsAcknowledgment {
+                        Button {
+                            try? manager.acknowledgeBrewVulns()
+                        } label: {
+                            Label(CozyBrewL10n.securityAcknowledge, systemImage: "checkmark.shield")
+                        }
+                        .accessibilityLabel(CozyBrewL10n.securityAcknowledge)
+                    }
+                    Button {
+                        Task { await manager.refreshSecuritySnapshot() }
+                    } label: {
+                        Label(CozyBrewL10n.refresh, systemImage: "arrow.clockwise")
+                    }
+                    .disabled(manager.securityIsLoading || !manager.isBrewAvailable)
+                    .accessibilityLabel(CozyBrewL10n.a11yRefresh)
                 } else {
                     Button {
                         Task { await manager.refreshApplicationState() }
@@ -83,6 +99,17 @@ public struct MainWindowView: View {
             let envTitle = CozyBrewL10n.environmentWindowTitle
             if let main = NSApplication.shared.windows.first(where: { $0.isVisible && $0.title != envTitle }) {
                 main.makeKeyAndOrderFront(nil)
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .cozyBrewNavigateToSecurity)) { _ in
+            sourceListAdapter.selectSidebarItem(.security)
+            Task { await manager.refreshSecuritySnapshot() }
+            NSApplication.shared.activate(ignoringOtherApps: true)
+        }
+        .onOpenURL { url in
+            guard url.scheme?.lowercased() == "s2j-cozy-brew" else { return }
+            if url.host == "open", url.path == "/security" || url.path == "security" {
+                NotificationCenter.default.post(name: .cozyBrewNavigateToSecurity, object: nil)
             }
         }
         .overlay {
@@ -154,6 +181,7 @@ public struct MainWindowView: View {
 /// サイドバーアイテム
 public enum SidebarItem: String, CaseIterable, Identifiable, Sendable {
     case warnings = "Warnings"
+    case security = "Security"
     case installed = "Installed"
     case outdated = "Outdated"
     case history = "History"
@@ -168,6 +196,7 @@ public enum SidebarItem: String, CaseIterable, Identifiable, Sendable {
     public var icon: String {
         switch self {
         case .warnings: "exclamationmark.triangle.fill"
+        case .security: "shield.lefthalf.filled"
         case .installed: "checkmark.circle.fill"
         case .outdated: "arrow.down.circle.fill"
         case .history: "clock.arrow.circlepath"
@@ -180,6 +209,7 @@ public enum SidebarItem: String, CaseIterable, Identifiable, Sendable {
     public var localizedTitle: String {
         switch self {
         case .warnings: CozyBrewL10n.sidebarWarnings
+        case .security: CozyBrewL10n.sidebarSecurity
         case .installed: CozyBrewL10n.sidebarInstalled
         case .outdated: CozyBrewL10n.sidebarOutdated
         case .history: CozyBrewL10n.sidebarHistory
@@ -201,7 +231,7 @@ struct ContentAreaView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                if selectedSidebarItem != .warnings, selectedPackage == nil {
+                if selectedSidebarItem != .warnings, selectedSidebarItem != .security, selectedPackage == nil {
                     // 検索バー (詳細表示中は非表示 — #17)
                     HStack {
                         Image(systemName: "magnifyingglass")
@@ -237,6 +267,8 @@ struct ContentAreaView: View {
                     )
                 } else if selectedSidebarItem == .warnings {
                     DoctorWarningsView(manager: manager)
+                } else if selectedSidebarItem == .security {
+                    BrewSecurityView(manager: manager)
                 } else if selectedSidebarItem == .taps {
                     TapListView(manager: manager, searchText: searchText)
                 } else if selectedSidebarItem == .history {
@@ -272,6 +304,8 @@ struct ContentAreaView: View {
             switch newItem {
             case .warnings:
                 Task { await manager.refreshDoctorWarnings() }
+            case .security:
+                Task { await manager.refreshSecuritySnapshot() }
             case .formulae:
                 Task { await manager.refreshCatalogFormulae() }
             case .casks:
@@ -611,6 +645,90 @@ struct CatalogPageRangeBar: View {
         .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
         .fixedSize(horizontal: false, vertical: true)
         .background(Color(NSColor.windowBackgroundColor))
+    }
+}
+
+/// `brew vulns` Security 一覧
+struct BrewSecurityView: View {
+    @ObservedObject var manager: BrewManager
+
+    var body: some View {
+        Group {
+            if !manager.securityVulnsCommandAvailable {
+                ContentUnavailableView(
+                    CozyBrewL10n.securityVulnsUnavailableTitle,
+                    systemImage: "arrow.up.circle",
+                    description: Text(CozyBrewL10n.securityVulnsUnavailableBody)
+                )
+            } else if manager.securityIsLoading, manager.securityFindings.isEmpty {
+                ProgressView(CozyBrewL10n.securityScanning)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if let error = manager.securityErrorMessage, manager.securityFindings.isEmpty {
+                VStack(spacing: 16) {
+                    Image(systemName: "shield.slash")
+                        .font(.system(size: 48))
+                        .foregroundColor(.secondary)
+                    Text(CozyBrewL10n.securityScanFailed)
+                        .font(.headline)
+                    Text(error)
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if manager.securityFindings.isEmpty {
+                ContentUnavailableView(
+                    CozyBrewL10n.securityNoFindings,
+                    systemImage: "checkmark.shield",
+                    description: Text(CozyBrewL10n.securityNoFindingsHint)
+                )
+            } else {
+                List {
+                    if !manager.securityScanComplete {
+                        Section {
+                            Text(CozyBrewL10n.securityPartialScan)
+                                .font(.caption)
+                                .foregroundColor(.secondary)
+                        }
+                    }
+                    Section {
+                        LabeledContent(
+                            CozyBrewL10n.securityVulnerableFormulae,
+                            value: "\(manager.vulnerableFormulaCount)"
+                        )
+                        LabeledContent(
+                            CozyBrewL10n.securityOpenVulnerabilities,
+                            value: "\(manager.openVulnerabilityCount)"
+                        )
+                    }
+                    ForEach(manager.securityFindings) { finding in
+                        Section {
+                            ForEach(finding.vulnerabilities ?? [], id: \.id) { vuln in
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(vuln.id)
+                                        .font(.headline)
+                                    if let severity = vuln.severity {
+                                        Text(severity)
+                                            .font(.caption)
+                                            .foregroundColor(.secondary)
+                                    }
+                                    if let summary = vuln.summary {
+                                        Text(summary)
+                                            .font(.subheadline)
+                                            .foregroundColor(.secondary)
+                                    }
+                                }
+                            }
+                        } header: {
+                            Text(finding.formula)
+                                .textCase(nil)
+                        }
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 

@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "formula": "openssl@3",
+      "version": "3.3.0",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2024-0001",
+          "severity": "HIGH",
+          "summary": "Example vulnerability"
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "patched-only",
+      "version": "1.0",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2023-9999",
+          "severity": "LOW",
+          "summary": "Patched out"
+        }
+      ],
+      "patched": ["CVE-2023-9999"]
+    }
+  ],
+  "checked": 2,
+  "complete": true,
+  "skipped_formulae": []
+}

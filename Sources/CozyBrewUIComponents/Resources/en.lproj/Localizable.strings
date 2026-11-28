@@ -1,5 +1,9 @@
 /* Sidebar */
 "sidebar.warnings" = "Warnings";
+"sidebar.security" = "Security";
+"a11y.sidebar.security.vulnerable" = "Security, %d vulnerable formulae with open issues";
+"a11y.sidebar.security.no_known" = "Security, no known vulnerabilities in installed formulae";
+"a11y.sidebar.security.not_confirmed" = "Security, scan not confirmed yet";
 "sidebar.installed" = "Installed";
 "sidebar.outdated" = "Outdated";
 "sidebar.history" = "History";
@@ -70,6 +74,16 @@
 /* Doctor */
 "doctor.could_not_run" = "Could not run brew doctor";
 "doctor.no_warnings" = "No warnings";
+"security.vulns_unavailable.title" = "brew vulns not available";
+"security.vulns_unavailable.body" = "Update Homebrew to a version that supports brew vulns.";
+"security.scanning" = "Running brew vulns…";
+"security.scan_failed" = "Could not scan vulnerabilities";
+"security.no_findings" = "No vulnerable formulae";
+"security.no_findings.hint" = "Run a scan to check installed formulae against known CVEs.";
+"security.partial_scan" = "Scan did not cover all formulae (complete == false).";
+"security.vulnerable_formulae" = "Vulnerable formulae";
+"security.open_vulnerabilities" = "Open vulnerabilities";
+"security.acknowledge" = "Acknowledge";
 
 /* Upgrade failure */
 "upgrade.failed.title" = "Upgrade failed";

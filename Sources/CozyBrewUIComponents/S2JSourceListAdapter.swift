@@ -13,6 +13,7 @@ enum SidebarItemSourceListRegistry {
     /// アプリ更新ごとに不変。再ビルドで選択が飛ばないよう固定 UUID を使う。
     private static let idsByItem: [SidebarItem: UUID] = [
         .warnings: UUID(uuidString: "C0A70900-0001-4000-8000-53696E650001")!,
+        .security: UUID(uuidString: "C0A70900-0008-4000-8000-53696E650008")!,
         .installed: UUID(uuidString: "C0A70900-0002-4000-8000-53696E650002")!,
         .outdated: UUID(uuidString: "C0A70900-0003-4000-8000-53696E650003")!,
         .history: UUID(uuidString: "C0A70900-0007-4000-8000-53696E650007")!,
@@ -54,6 +55,7 @@ enum SidebarItemSourceListRegistry {
 
         return [
             leaf(.warnings),
+            leaf(.security),
             SourceItem.group(
                 id: installedPackagesGroupID,
                 title: CozyBrewL10n.sidebarGroupInstalledPackages,
@@ -155,6 +157,77 @@ public final class S2JSourceListAdapter: ObservableObject {
         }
     }
 
+    func securityRowContent(
+        item: SourceItem,
+        vulnerableCount: Int,
+        lastRefreshSucceeded: Bool,
+        isSelected: Bool
+    ) -> AnyView {
+        let badge = securitySidebarBadge(
+            vulnerableCount: vulnerableCount,
+            lastRefreshSucceeded: lastRefreshSucceeded,
+            isSelected: isSelected
+        )
+        let accessibilityLabel = securitySidebarAccessibilityLabel(
+            vulnerableCount: vulnerableCount,
+            lastRefreshSucceeded: lastRefreshSucceeded
+        )
+
+        return AnyView(
+            HStack {
+                Text(item.title)
+                    .foregroundColor(isSelected ? .white : .primary)
+                    .lineLimit(1)
+                Spacer(minLength: 8)
+                badge
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(accessibilityLabel)
+        )
+    }
+
+    @ViewBuilder
+    private func securitySidebarBadge(
+        vulnerableCount: Int,
+        lastRefreshSucceeded: Bool,
+        isSelected: Bool
+    ) -> some View {
+        if vulnerableCount > 0 {
+            Text("\(vulnerableCount)")
+                .font(.caption2)
+                .fontWeight(.semibold)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 2)
+                .background(Color.red.opacity(isSelected ? 0.55 : 0.25))
+                .foregroundColor(isSelected ? Color.white : Color.red)
+                .clipShape(Capsule())
+                .accessibilityHidden(true)
+        } else if lastRefreshSucceeded {
+            Text("0")
+                .font(.caption2)
+                .fontWeight(.semibold)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 2)
+                .background(Color.green.opacity(isSelected ? 0.55 : 0.22))
+                .foregroundColor(isSelected ? Color.white : Color.green)
+                .clipShape(Capsule())
+                .accessibilityHidden(true)
+        }
+    }
+
+    private func securitySidebarAccessibilityLabel(
+        vulnerableCount: Int,
+        lastRefreshSucceeded: Bool
+    ) -> String {
+        if vulnerableCount > 0 {
+            return CozyBrewL10n.a11ySidebarSecurityVulnerable(vulnerableCount)
+        }
+        if lastRefreshSucceeded {
+            return CozyBrewL10n.a11ySidebarSecurityNoKnown
+        }
+        return CozyBrewL10n.a11ySidebarSecurityUnconfirmed
+    }
+
     func warningsRowContent(item: SourceItem, warningCount: Int, isSelected: Bool) -> AnyView {
         AnyView(
             HStack {
@@ -197,14 +270,23 @@ struct CozyBrewSourceListSidebar: View {
             showsSearchBar: false,
             customRowContent: { item in
                 let isSelected = adapter.selectionManager.isSelected(item.id)
-                guard SidebarItemSourceListRegistry.sidebarItem(for: item.id) == .warnings else {
+                switch SidebarItemSourceListRegistry.sidebarItem(for: item.id) {
+                case .warnings:
+                    return adapter.warningsRowContent(
+                        item: item,
+                        warningCount: manager.doctorWarningCount,
+                        isSelected: isSelected
+                    )
+                case .security:
+                    return adapter.securityRowContent(
+                        item: item,
+                        vulnerableCount: manager.vulnerableFormulaCount,
+                        lastRefreshSucceeded: manager.securityLastRefreshSucceeded,
+                        isSelected: isSelected
+                    )
+                default:
                     return adapter.defaultRowContent(item: item, isSelected: isSelected)
                 }
-                return adapter.warningsRowContent(
-                    item: item,
-                    warningCount: manager.doctorWarningCount,
-                    isSelected: isSelected
-                )
             }
         )
         .navigationTitle(CozyBrewL10n.navigationTitle)

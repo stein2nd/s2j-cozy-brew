@@ -1,5 +1,9 @@
 /* Sidebar */
 "sidebar.warnings" = "警告";
+"sidebar.security" = "セキュリティ";
+"a11y.sidebar.security.vulnerable" = "セキュリティ、対応が必要な Formula が %d 件";
+"a11y.sidebar.security.no_known" = "セキュリティ、インストール済み Formula に既知の脆弱性はありません";
+"a11y.sidebar.security.not_confirmed" = "セキュリティ、スキャン結果がまだ確定していません";
 "sidebar.installed" = "インストール済み";
 "sidebar.outdated" = "更新可能";
 "sidebar.history" = "履歴";
@@ -70,6 +74,16 @@
 /* Doctor */
 "doctor.could_not_run" = "brew doctor を実行できませんでした";
 "doctor.no_warnings" = "警告はありません";
+"security.vulns_unavailable.title" = "brew vulns に非対応";
+"security.vulns_unavailable.body" = "brew vulns をサポートする Homebrew に更新してください。";
+"security.scanning" = "brew vulns を実行中…";
+"security.scan_failed" = "脆弱性スキャンに失敗しました";
+"security.no_findings" = "脆弱な Formula はありません";
+"security.no_findings.hint" = "スキャンを実行して既知の CVE を確認します。";
+"security.partial_scan" = "すべての Formula をスキャンできませんでした (complete == false)。";
+"security.vulnerable_formulae" = "脆弱な Formula";
+"security.open_vulnerabilities" = "オープンな脆弱性";
+"security.acknowledge" = "確認済みにする";
 
 /* Upgrade failure */
 "upgrade.failed.title" = "アップグレードに失敗しました";

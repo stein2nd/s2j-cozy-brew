@@ -16,6 +16,7 @@ public final class BrewCache {
         case catalogFormulaeAPIJSON = "catalog_formulae_api.json"
         case catalogCasksAPIJSON = "catalog_casks_api.json"
         case searchResults = "search_results"
+        case securityVulnsJSON = "security_vulns_scan.json"
     }
 
     public var directoryURL: URL {

@@ -164,7 +164,7 @@ brew 未導入ユーザーに対して、公式インストール・スクリプ
 * **「アプリケーションの変更が阻止されました」** (App Management): Cask が他アプリケーションを更新する際、macOS が CozyBrew を拒否することがあります。**システム設定 → プライバシーとセキュリティ → アプリケーションの管理** で CozyBrew をオンにし、再度 Upgrade するか、ターミナル委譲を使います。
 * ターミナルで Upgrade したあと GUI の Outdated を合わせるには、ツールバー **Refresh** → `BrewManager.refreshApplicationState()` (§5.4)。
 
-### 5.4. ツールバー Refresh (一覧の再同期)`{@brew_integration_spec:s5-4}`
+### 5.4. ツールバー Refresh (一覧の再同期)`{@brew_integration_spec:s5-4}` `{@brew_integration_spec:s5-4}`
 
 * **Warnings 以外** のサイドバーで、右上 `arrow.clockwise` (ラベル **Refresh**) を押すと `refreshApplicationState()` を実行します。
 * 手順: `["update"]` (`brew update`) → `refreshInstalledPackages(managingLoading: false)` → `refreshOutdatedPackages(managingLoading: false)` → `refreshTaps(managingLoading: false)` → `refreshManagedServices()`。外側で `isLoading` を1回だけ立て、一覧に `ProgressView` を出します。
@@ -232,3 +232,12 @@ brew 未導入ユーザーに対して、公式インストール・スクリプ
 * **表示:** [ux_flows_spec.md §6.2](ux_flows_spec.md) の **Homebrew 環境** 画面に集約。`brew doctor` は引き続き **Warnings** タブ ([§10 表](brew_integration_spec.md) の `doctor`)。
 * **ユーザー操作:** 全文コピー、Finder でパスを開く、ターミナルで編集用コマンドを開く。変更手順は Homebrew 公式ドキュメントにリンクしてよい。
 * **テスト:** 実 `brew` に依存しないユニットテストは、固定文字列のパースまたはモック stdout を用いる (CI ゲート)。
+
+---
+
+## 12. 関連仕様 `{@brew_integration_spec:s12}`
+
+| トピック | ドキュメント |
+| --- | --- |
+| `brew vulns`、Security UI | [brew-vulns-spec.md](brew-vulns-spec.md) |
+| スナップショット共有・他アプリケーション連携 | [maintenance-sharing-spec.md](maintenance-sharing-spec.md) |

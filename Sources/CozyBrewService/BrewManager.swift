@@ -46,6 +46,25 @@ public final class BrewManager: ObservableObject {
 
     @Published public private(set) var doctorErrorMessage: String?
 
+    /// `brew vulns` スキャン結果 (Security タブ)
+    @Published public internal(set) var securityFindings: [BrewVulnFinding] = []
+
+    @Published public internal(set) var securityIsLoading: Bool = false
+
+    @Published public internal(set) var securityErrorMessage: String?
+
+    @Published public internal(set) var securityScanComplete: Bool = false
+
+    @Published public internal(set) var securityCheckedFormulaCount: Int?
+
+    @Published public internal(set) var securityVulnsCommandAvailable: Bool = true
+
+    /// `user-state.json` の brew.vulns 確認済み fingerprint (P5)
+    @Published public internal(set) var securityVulnsAcknowledgedFingerprint: String?
+
+    /// 直近の `refreshSecuritySnapshot()` が JSON を解釈して反映できたか (緑バッジは true かつ件数 0 のときのみ)
+    @Published public internal(set) var securityLastRefreshSucceeded: Bool = false
+
     /// Warning ブロック数 (サイドバー・バッジ用)
     public var doctorWarningCount: Int {
         doctorWarnings.count
@@ -69,8 +88,10 @@ public final class BrewManager: ObservableObject {
     // MARK: - Private Properties
 
     let brewProcess: BrewProcess
-    private let cache: BrewCache
+    let cache: BrewCache
     let operationHistoryStore: BrewOperationHistoryStore
+    let maintenanceCoordinator = BrewMaintenanceSnapshotCoordinator()
+    var securitySummary: BrewVulnsSummary?
     private var catalogFormulaeBase: [Package] = []
     private var catalogCasksBase: [Package] = []
     private var catalogFormulaeOverlay: [Package] = []
@@ -161,6 +182,7 @@ public final class BrewManager: ObservableObject {
         cache = BrewCache(cacheDirectory: cacheDirectory)
         self.operationHistoryStore = operationHistoryStore
         operationHistory = operationHistoryStore.load()
+        reloadSecurityAcknowledgmentState()
     }
 
     // MARK: - Public Methods
@@ -393,6 +415,8 @@ public final class BrewManager: ObservableObject {
             let parsed = BrewDoctorParser.parse(combined)
             doctorPreamble = parsed.preamble
             doctorWarnings = parsed.warnings
+            let brewVersion = await currentBrewVersionString()
+            mergeMaintenanceDoctorSnapshotIfPossible(brewVersion: brewVersion)
         } catch {
             doctorPreamble = nil
             doctorWarnings = []
@@ -646,6 +670,8 @@ public final class BrewManager: ObservableObject {
         await refreshOutdatedPackages(managingLoading: false)
         await refreshTaps(managingLoading: false)
         await refreshManagedServices()
+        let brewVersion = await currentBrewVersionString()
+        mergeMaintenanceOutdatedSnapshotIfPossible(brewVersion: brewVersion)
     }
 
     // MARK: - Private Methods

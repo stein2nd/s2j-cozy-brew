@@ -9,6 +9,7 @@ let package = Package(
         .library(name: "CozyBrewCore", targets: ["CozyBrewCore"]),
         .library(name: "CozyBrewService", targets: ["CozyBrewService"]),
         .library(name: "CozyBrewUIComponents", targets: ["CozyBrewUIComponents"]),
+        .library(name: "S2JMaintenanceStore", targets: ["S2JMaintenanceStore"]),
     ],
     dependencies: [
         // S2J packages
@@ -17,12 +18,16 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "CozyBrewCore",
+            name: "S2JMaintenanceStore",
             dependencies: []
         ),
         .target(
+            name: "CozyBrewCore",
+            dependencies: ["S2JMaintenanceStore"]
+        ),
+        .target(
             name: "CozyBrewService",
-            dependencies: ["CozyBrewCore"]
+            dependencies: ["CozyBrewCore", "S2JMaintenanceStore"]
         ),
         .target(
             name: "CozyBrewUIComponents",
@@ -35,11 +40,11 @@ let package = Package(
         ),
         .testTarget(
             name: "CozyBrewCoreTests",
-            dependencies: ["CozyBrewCore"]
+            dependencies: ["CozyBrewCore", "S2JMaintenanceStore"]
         ),
         .testTarget(
             name: "CozyBrewServiceTests",
-            dependencies: ["CozyBrewService", "CozyBrewCore"]
+            dependencies: ["CozyBrewService", "CozyBrewCore", "S2JMaintenanceStore"]
         ),
         .testTarget(
             name: "CozyBrewUIComponentsTests",

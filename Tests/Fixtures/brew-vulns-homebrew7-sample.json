@@ -1,0 +1,1818 @@
+{
+  "findings": [
+    {
+      "formula": "cjson",
+      "version": "1.7.19",
+      "tag": "v1.7.19",
+      "repo_url": "https://github.com/davegamble/cjson",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-16554",
+          "severity": "UNKNOWN",
+          "summary": "Integer Overflow Leading to Heap Buffer Overflow in cJSON",
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2026-29036",
+          "severity": "UNKNOWN",
+          "summary": "cJSON 1.7.19 Wrong-Key Modification via JSON Pointer Escape Decoding",
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2026-67215",
+          "severity": "UNKNOWN",
+          "summary": "cJSON JSON Patch copy/add Uncontrolled Recursion Stack Exhaustion",
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2026-67216",
+          "severity": "UNKNOWN",
+          "summary": "cJSON cJSON_Compare Exponential Complexity Denial of Service",
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2026-67217",
+          "severity": "UNKNOWN",
+          "summary": "cJSON JSON Patch Non-Atomic Application Destroys Data Before Validation",
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2026-87933",
+          "severity": "UNKNOWN",
+          "summary": "DaveGamble cJSON cJSON_Utils.c cJSONUtils_MergePatch use after free",
+          "aliases": [],
+          "fixed_versions": []
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "yasm",
+      "version": "1.3.0",
+      "tag": "1.3.0",
+      "repo_url": "https://github.com/yasm/yasm",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2021-33454",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2021-33455",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2021-33456",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2021-33457",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2021-33458",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2021-33459",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2021-33460",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2021-33461",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2021-33462",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2021-33463",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2021-33464",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2021-33465",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2021-33466",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2021-33467",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2021-33468",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2023-30402",
+          "severity": "UNKNOWN",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2023-31972",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2023-31973",
+          "severity": "HIGH",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2023-31974",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2023-31975",
+          "severity": "LOW",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "ffmpeg",
+      "version": "9.1",
+      "tag": "9.1",
+      "repo_url": "https://github.com/ffmpeg/ffmpeg",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-125199",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Memory Leak in VC-1 Decoder via vc1_decode_frame()",
+          "aliases": [],
+          "fixed_versions": [
+            "afdc555aace698b88c86d3f33a7773a6c8ba2897"
+          ]
+        },
+        {
+          "id": "CVE-2026-125200",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Memory Leak via libx265 Dolby Vision RPU Payloads",
+          "aliases": [],
+          "fixed_versions": [
+            "8dc4af2bbbd0d650e299a3d327bd48c775120e11"
+          ]
+        },
+        {
+          "id": "CVE-2026-125203",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg before 8.1.3 and 9.x before 9.0.2 Heap Buffer Overflow in Cook Multichannel Decoder",
+          "aliases": [],
+          "fixed_versions": [
+            "1041abdc962f4cc4f394aa8de9dc5236c0c3b9e7",
+            "946fcce07b6dcd0331c8cc609192aeff5e1924f8",
+            "3e09f5e24eb277a6d011745ff03e602f61c5c171"
+          ]
+        },
+        {
+          "id": "CVE-2026-125204",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Buffer Overflow in libwebp Encoder Conditional Replenishment",
+          "aliases": [],
+          "fixed_versions": [
+            "9b99973b2bbecee0b7e1e57035b95498b42f54a6"
+          ]
+        },
+        {
+          "id": "CVE-2026-125205",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Memory Exhaustion via av1_frame_merge Bitstream Filter",
+          "aliases": [],
+          "fixed_versions": [
+            "c90bbc2036bac67e95777638bdc86157a775858a"
+          ]
+        },
+        {
+          "id": "CVE-2026-125207",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Excessive Memory Allocation via Interplay ACM Decoder",
+          "aliases": [],
+          "fixed_versions": [
+            "6ecaddb9c1d59cf7f5de16017122fecb2fa0c67c"
+          ]
+        },
+        {
+          "id": "CVE-2026-125208",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 V4L2 M2M Encoder Out-of-Bounds Write in v4l2_buffers.c",
+          "aliases": [],
+          "fixed_versions": [
+            "b8f159858e2fd29dae4fa34d9e713bbf9bbf190e"
+          ]
+        },
+        {
+          "id": "CVE-2026-125209",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg before 8.1.3 and 9.x before 9.0.2 Heap Buffer Overflow via dvdsubenc.c",
+          "aliases": [],
+          "fixed_versions": [
+            "1041abdc962f4cc4f394aa8de9dc5236c0c3b9e7",
+            "946fcce07b6dcd0331c8cc609192aeff5e1924f8",
+            "8702f12c9daa199cc4d7c17164b13c3cdcdc2436"
+          ]
+        },
+        {
+          "id": "CVE-2026-125210",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Overflow in libaribcaption Text Subtitle Decoding",
+          "aliases": [],
+          "fixed_versions": [
+            "7c06aea6f0d26dd70c94ccba6127059cd0a0e352"
+          ]
+        },
+        {
+          "id": "CVE-2026-125211",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Corruption via libaribcaption ASS Error Cleanup",
+          "aliases": [],
+          "fixed_versions": [
+            "4ec127c82678b06658e963291f272881dc878735"
+          ]
+        },
+        {
+          "id": "CVE-2026-125212",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Buffer Overflow via VideoToolbox Encoder",
+          "aliases": [],
+          "fixed_versions": [
+            "9b99973b2bbecee0b7e1e57035b95498b42f54a6"
+          ]
+        },
+        {
+          "id": "CVE-2026-125213",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Buffer Overflow via PSD Decoder RLE Path",
+          "aliases": [],
+          "fixed_versions": [
+            "aa4b80b54ee8645b5a77fe835ab2bbae1c9c465c"
+          ]
+        },
+        {
+          "id": "CVE-2026-125214",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Buffer Overflow in Blu-ray PCM Decoder",
+          "aliases": [],
+          "fixed_versions": [
+            "a61b32df3fd67f76c1c8c7ea51be2a66efb0f945"
+          ]
+        },
+        {
+          "id": "CVE-2026-125216",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 DPX Encoder NULL Pointer Dereference via encode_gbrp12()",
+          "aliases": [],
+          "fixed_versions": [
+            "aa5fd7d287db4f469fdcbe444f7f9f38c8c289c7"
+          ]
+        },
+        {
+          "id": "CVE-2026-125217",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 RoQ DPCM Encoder Uninitialized Heap Memory Disclosure",
+          "aliases": [],
+          "fixed_versions": [
+            "f71410e0288f0c40ae2fb5e5a4d7428763d08a71"
+          ]
+        },
+        {
+          "id": "CVE-2026-125218",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 APNG Encoder Heap Buffer Overflow via encode_apng()",
+          "aliases": [],
+          "fixed_versions": [
+            "9b99973b2bbecee0b7e1e57035b95498b42f54a6"
+          ]
+        },
+        {
+          "id": "CVE-2026-125220",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Mimic Decoder Deadlock via Frame Threading Failure",
+          "aliases": [],
+          "fixed_versions": [
+            "db77b0b8318ddb38b5a3227724da088a325a4308"
+          ]
+        },
+        {
+          "id": "CVE-2026-125221",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Uncontrolled Recursion in FLAC Parser score_header()",
+          "aliases": [],
+          "fixed_versions": [
+            "972fe1ccd326538fe9a6b5d5094b7880b5443429"
+          ]
+        },
+        {
+          "id": "CVE-2026-125222",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Buffer Overflow via hap_parse_frame_header()",
+          "aliases": [],
+          "fixed_versions": [
+            "62c308e0416bb701447817fe6f0bff074d206215"
+          ]
+        },
+        {
+          "id": "CVE-2026-125224",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Vorbis Parser CPU Exhaustion via Invalid Extradata",
+          "aliases": [],
+          "fixed_versions": [
+            "90f5e61a1da2dcc0050169af8ca593530f26071b"
+          ]
+        },
+        {
+          "id": "CVE-2026-125225",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 NULL Pointer Dereference via aac_adtstoasc Bitstream Filter",
+          "aliases": [],
+          "fixed_versions": [
+            "3b1cbb5e0f66b85d15f1d3527436520b3f4711ec"
+          ]
+        },
+        {
+          "id": "CVE-2026-125226",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Excessive Memory Allocation via SBaGen Demuxer",
+          "aliases": [],
+          "fixed_versions": [
+            "1f4b2e22cfba19f94489ec4a17130f4f0d5d8a0c"
+          ]
+        },
+        {
+          "id": "CVE-2026-125227",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Buffer Overflow via cbs_jpeg_write_scan Integer Overflow",
+          "aliases": [],
+          "fixed_versions": [
+            "b89ce54d93bf644433dfa9fbc34f19c22237691a"
+          ]
+        },
+        {
+          "id": "CVE-2026-125228",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg before 8.1.3 and 9.x before 9.0.2 Out-of-Bounds Read in Vorbis Encoder",
+          "aliases": [],
+          "fixed_versions": [
+            "1041abdc962f4cc4f394aa8de9dc5236c0c3b9e7",
+            "946fcce07b6dcd0331c8cc609192aeff5e1924f8",
+            "e33548ad13fd3495466a651792e8206b1c6f7fd7"
+          ]
+        },
+        {
+          "id": "CVE-2026-125229",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Out-of-Bounds Memory Access in Huffyuv/FFVHUFF Median Predictor",
+          "aliases": [],
+          "fixed_versions": [
+            "45f98d0819efe2b7ce93e9034b7e6a4ed6700621"
+          ]
+        },
+        {
+          "id": "CVE-2026-125230",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Integer Overflow Division by Zero via pcm_rechunk Filter",
+          "aliases": [],
+          "fixed_versions": [
+            "11052ca4b01b021a135ec89ed7e86aa96dd3bf33"
+          ]
+        },
+        {
+          "id": "CVE-2026-125231",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg 4.4 through 9.0.2 NULL Pointer Dereference via adx_decode_header()",
+          "aliases": [],
+          "fixed_versions": [
+            "515dcad73d77711507083cae3913c9327c0977c6"
+          ]
+        },
+        {
+          "id": "CVE-2026-125234",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 WavPack Encoder Integer Overflow Infinite Loop via wavpack_encode_init",
+          "aliases": [],
+          "fixed_versions": [
+            "e621da8ecdbef8edb8336cc899b962159dc2465c"
+          ]
+        },
+        {
+          "id": "CVE-2026-125235",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Overflow via QSV Encoder submit_frame()",
+          "aliases": [],
+          "fixed_versions": [
+            "9b99973b2bbecee0b7e1e57035b95498b42f54a6"
+          ]
+        },
+        {
+          "id": "CVE-2026-125240",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Resource Leak in libsvtjpegxs JPEG XS Decoder Wrapper",
+          "aliases": [],
+          "fixed_versions": [
+            "3aa561b0dd2054182fbb9548b4526e8500d52a52"
+          ]
+        },
+        {
+          "id": "CVE-2026-125241",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Buffer Overflow via FLIC Decoder check_pixel_ptr",
+          "aliases": [],
+          "fixed_versions": [
+            "27f612b306eb04f81138173f705df9a9b055b01d"
+          ]
+        },
+        {
+          "id": "CVE-2026-125242",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Memory Leak via VDPAU Hwaccel Bitstream Buffer Table",
+          "aliases": [],
+          "fixed_versions": [
+            "2c6cd8098844f2367f8ba0a3a483e405c8f76449",
+            "eac2bedcf6245552b39eed32b334851bc6a1b8fa"
+          ]
+        },
+        {
+          "id": "CVE-2026-125243",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Uninitialized Memory Disclosure via JPEG-LS Decoder",
+          "aliases": [],
+          "fixed_versions": [
+            "60bc31fcf6543505e6d2fc1a9399cca95f54ba4d"
+          ]
+        },
+        {
+          "id": "CVE-2026-125245",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Memory Leak in MJPEG Hwaccel SOF Decoding",
+          "aliases": [],
+          "fixed_versions": [
+            "50e9ef29be1766404115b0a4908fa3fd6ed7fa3f"
+          ]
+        },
+        {
+          "id": "CVE-2026-125246",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Assertion Failure DoS via cbs_jpeg_assemble_fragment",
+          "aliases": [],
+          "fixed_versions": [
+            "ee457fdcdb3a069ef35910a2e1cacff10906b131"
+          ]
+        },
+        {
+          "id": "CVE-2026-125250",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 GIF Encoder Heap Buffer Overflow via shrunk_buf Remap",
+          "aliases": [],
+          "fixed_versions": [
+            "26c2980980295e5516f308c5a2792d2a72e43eae"
+          ]
+        },
+        {
+          "id": "CVE-2026-125251",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 VVC Decoder Heap Out-of-Bounds Write via refs.c",
+          "aliases": [],
+          "fixed_versions": [
+            "053660fdb0d2403b838690689c47ad7685c3b10b"
+          ]
+        },
+        {
+          "id": "CVE-2026-125252",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 VAAPI Memory Leak via Abandoned Picture Buffers",
+          "aliases": [],
+          "fixed_versions": [
+            "4221a63ce869ade862557ca64693bf77f5032971",
+            "838c660bb3cd66ba74981b453c14c79214f6ef92"
+          ]
+        },
+        {
+          "id": "CVE-2026-125253",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 VP9 CBS Superframe Integer Overflow Out-of-Bounds Read",
+          "aliases": [],
+          "fixed_versions": [
+            "6280907da48c4dd78f95ef5c713a29c7702153a3"
+          ]
+        },
+        {
+          "id": "CVE-2026-125254",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Division by Zero via VVC ff_vvc_slice_rpl()",
+          "aliases": [],
+          "fixed_versions": [
+            "8732d7585cd8ab9d1dd9baeb4db5e93466c0efa7"
+          ]
+        },
+        {
+          "id": "CVE-2026-125255",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Use-After-Free in MJPEG Hardware-Accelerated Decoding",
+          "aliases": [],
+          "fixed_versions": [
+            "f58a6776546567367baf5223df9ffbfd289299f8"
+          ]
+        },
+        {
+          "id": "CVE-2026-137076",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.1 Information Disclosure via Frame Buffer Pool Reuse",
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2026-58049",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg - Out-of-Bounds Write in RASC Decoder decode_dlta()",
+          "aliases": [],
+          "fixed_versions": []
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "msgpack",
+      "version": "7.0.2",
+      "tag": "c-7.0.2",
+      "repo_url": "https://github.com/msgpack/msgpack-c",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-130065",
+          "severity": "UNKNOWN",
+          "summary": "msgpack-c through 7.0.2 Heap Buffer Overflow via msgpack_vrefbuffer_migrate",
+          "aliases": [],
+          "fixed_versions": [
+            "1c47ce020a019a3d4246e6394176779ecdf9d502"
+          ]
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "ffmpeg-full",
+      "version": "9.1",
+      "tag": "9.1",
+      "repo_url": "https://github.com/ffmpeg/ffmpeg",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-125199",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Memory Leak in VC-1 Decoder via vc1_decode_frame()",
+          "aliases": [],
+          "fixed_versions": [
+            "afdc555aace698b88c86d3f33a7773a6c8ba2897"
+          ]
+        },
+        {
+          "id": "CVE-2026-125200",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Memory Leak via libx265 Dolby Vision RPU Payloads",
+          "aliases": [],
+          "fixed_versions": [
+            "8dc4af2bbbd0d650e299a3d327bd48c775120e11"
+          ]
+        },
+        {
+          "id": "CVE-2026-125203",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg before 8.1.3 and 9.x before 9.0.2 Heap Buffer Overflow in Cook Multichannel Decoder",
+          "aliases": [],
+          "fixed_versions": [
+            "1041abdc962f4cc4f394aa8de9dc5236c0c3b9e7",
+            "946fcce07b6dcd0331c8cc609192aeff5e1924f8",
+            "3e09f5e24eb277a6d011745ff03e602f61c5c171"
+          ]
+        },
+        {
+          "id": "CVE-2026-125204",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Buffer Overflow in libwebp Encoder Conditional Replenishment",
+          "aliases": [],
+          "fixed_versions": [
+            "9b99973b2bbecee0b7e1e57035b95498b42f54a6"
+          ]
+        },
+        {
+          "id": "CVE-2026-125205",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Memory Exhaustion via av1_frame_merge Bitstream Filter",
+          "aliases": [],
+          "fixed_versions": [
+            "c90bbc2036bac67e95777638bdc86157a775858a"
+          ]
+        },
+        {
+          "id": "CVE-2026-125207",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Excessive Memory Allocation via Interplay ACM Decoder",
+          "aliases": [],
+          "fixed_versions": [
+            "6ecaddb9c1d59cf7f5de16017122fecb2fa0c67c"
+          ]
+        },
+        {
+          "id": "CVE-2026-125208",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 V4L2 M2M Encoder Out-of-Bounds Write in v4l2_buffers.c",
+          "aliases": [],
+          "fixed_versions": [
+            "b8f159858e2fd29dae4fa34d9e713bbf9bbf190e"
+          ]
+        },
+        {
+          "id": "CVE-2026-125209",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg before 8.1.3 and 9.x before 9.0.2 Heap Buffer Overflow via dvdsubenc.c",
+          "aliases": [],
+          "fixed_versions": [
+            "1041abdc962f4cc4f394aa8de9dc5236c0c3b9e7",
+            "946fcce07b6dcd0331c8cc609192aeff5e1924f8",
+            "8702f12c9daa199cc4d7c17164b13c3cdcdc2436"
+          ]
+        },
+        {
+          "id": "CVE-2026-125210",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Overflow in libaribcaption Text Subtitle Decoding",
+          "aliases": [],
+          "fixed_versions": [
+            "7c06aea6f0d26dd70c94ccba6127059cd0a0e352"
+          ]
+        },
+        {
+          "id": "CVE-2026-125211",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Corruption via libaribcaption ASS Error Cleanup",
+          "aliases": [],
+          "fixed_versions": [
+            "4ec127c82678b06658e963291f272881dc878735"
+          ]
+        },
+        {
+          "id": "CVE-2026-125212",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Buffer Overflow via VideoToolbox Encoder",
+          "aliases": [],
+          "fixed_versions": [
+            "9b99973b2bbecee0b7e1e57035b95498b42f54a6"
+          ]
+        },
+        {
+          "id": "CVE-2026-125213",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Buffer Overflow via PSD Decoder RLE Path",
+          "aliases": [],
+          "fixed_versions": [
+            "aa4b80b54ee8645b5a77fe835ab2bbae1c9c465c"
+          ]
+        },
+        {
+          "id": "CVE-2026-125214",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Buffer Overflow in Blu-ray PCM Decoder",
+          "aliases": [],
+          "fixed_versions": [
+            "a61b32df3fd67f76c1c8c7ea51be2a66efb0f945"
+          ]
+        },
+        {
+          "id": "CVE-2026-125216",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 DPX Encoder NULL Pointer Dereference via encode_gbrp12()",
+          "aliases": [],
+          "fixed_versions": [
+            "aa5fd7d287db4f469fdcbe444f7f9f38c8c289c7"
+          ]
+        },
+        {
+          "id": "CVE-2026-125217",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 RoQ DPCM Encoder Uninitialized Heap Memory Disclosure",
+          "aliases": [],
+          "fixed_versions": [
+            "f71410e0288f0c40ae2fb5e5a4d7428763d08a71"
+          ]
+        },
+        {
+          "id": "CVE-2026-125218",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 APNG Encoder Heap Buffer Overflow via encode_apng()",
+          "aliases": [],
+          "fixed_versions": [
+            "9b99973b2bbecee0b7e1e57035b95498b42f54a6"
+          ]
+        },
+        {
+          "id": "CVE-2026-125220",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Mimic Decoder Deadlock via Frame Threading Failure",
+          "aliases": [],
+          "fixed_versions": [
+            "db77b0b8318ddb38b5a3227724da088a325a4308"
+          ]
+        },
+        {
+          "id": "CVE-2026-125221",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Uncontrolled Recursion in FLAC Parser score_header()",
+          "aliases": [],
+          "fixed_versions": [
+            "972fe1ccd326538fe9a6b5d5094b7880b5443429"
+          ]
+        },
+        {
+          "id": "CVE-2026-125222",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Buffer Overflow via hap_parse_frame_header()",
+          "aliases": [],
+          "fixed_versions": [
+            "62c308e0416bb701447817fe6f0bff074d206215"
+          ]
+        },
+        {
+          "id": "CVE-2026-125224",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Vorbis Parser CPU Exhaustion via Invalid Extradata",
+          "aliases": [],
+          "fixed_versions": [
+            "90f5e61a1da2dcc0050169af8ca593530f26071b"
+          ]
+        },
+        {
+          "id": "CVE-2026-125225",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 NULL Pointer Dereference via aac_adtstoasc Bitstream Filter",
+          "aliases": [],
+          "fixed_versions": [
+            "3b1cbb5e0f66b85d15f1d3527436520b3f4711ec"
+          ]
+        },
+        {
+          "id": "CVE-2026-125226",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Excessive Memory Allocation via SBaGen Demuxer",
+          "aliases": [],
+          "fixed_versions": [
+            "1f4b2e22cfba19f94489ec4a17130f4f0d5d8a0c"
+          ]
+        },
+        {
+          "id": "CVE-2026-125227",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Buffer Overflow via cbs_jpeg_write_scan Integer Overflow",
+          "aliases": [],
+          "fixed_versions": [
+            "b89ce54d93bf644433dfa9fbc34f19c22237691a"
+          ]
+        },
+        {
+          "id": "CVE-2026-125228",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg before 8.1.3 and 9.x before 9.0.2 Out-of-Bounds Read in Vorbis Encoder",
+          "aliases": [],
+          "fixed_versions": [
+            "1041abdc962f4cc4f394aa8de9dc5236c0c3b9e7",
+            "946fcce07b6dcd0331c8cc609192aeff5e1924f8",
+            "e33548ad13fd3495466a651792e8206b1c6f7fd7"
+          ]
+        },
+        {
+          "id": "CVE-2026-125229",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Out-of-Bounds Memory Access in Huffyuv/FFVHUFF Median Predictor",
+          "aliases": [],
+          "fixed_versions": [
+            "45f98d0819efe2b7ce93e9034b7e6a4ed6700621"
+          ]
+        },
+        {
+          "id": "CVE-2026-125230",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Integer Overflow Division by Zero via pcm_rechunk Filter",
+          "aliases": [],
+          "fixed_versions": [
+            "11052ca4b01b021a135ec89ed7e86aa96dd3bf33"
+          ]
+        },
+        {
+          "id": "CVE-2026-125231",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg 4.4 through 9.0.2 NULL Pointer Dereference via adx_decode_header()",
+          "aliases": [],
+          "fixed_versions": [
+            "515dcad73d77711507083cae3913c9327c0977c6"
+          ]
+        },
+        {
+          "id": "CVE-2026-125234",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 WavPack Encoder Integer Overflow Infinite Loop via wavpack_encode_init",
+          "aliases": [],
+          "fixed_versions": [
+            "e621da8ecdbef8edb8336cc899b962159dc2465c"
+          ]
+        },
+        {
+          "id": "CVE-2026-125235",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Overflow via QSV Encoder submit_frame()",
+          "aliases": [],
+          "fixed_versions": [
+            "9b99973b2bbecee0b7e1e57035b95498b42f54a6"
+          ]
+        },
+        {
+          "id": "CVE-2026-125240",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Resource Leak in libsvtjpegxs JPEG XS Decoder Wrapper",
+          "aliases": [],
+          "fixed_versions": [
+            "3aa561b0dd2054182fbb9548b4526e8500d52a52"
+          ]
+        },
+        {
+          "id": "CVE-2026-125241",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Heap Buffer Overflow via FLIC Decoder check_pixel_ptr",
+          "aliases": [],
+          "fixed_versions": [
+            "27f612b306eb04f81138173f705df9a9b055b01d"
+          ]
+        },
+        {
+          "id": "CVE-2026-125242",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Memory Leak via VDPAU Hwaccel Bitstream Buffer Table",
+          "aliases": [],
+          "fixed_versions": [
+            "2c6cd8098844f2367f8ba0a3a483e405c8f76449",
+            "eac2bedcf6245552b39eed32b334851bc6a1b8fa"
+          ]
+        },
+        {
+          "id": "CVE-2026-125243",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Uninitialized Memory Disclosure via JPEG-LS Decoder",
+          "aliases": [],
+          "fixed_versions": [
+            "60bc31fcf6543505e6d2fc1a9399cca95f54ba4d"
+          ]
+        },
+        {
+          "id": "CVE-2026-125245",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Memory Leak in MJPEG Hwaccel SOF Decoding",
+          "aliases": [],
+          "fixed_versions": [
+            "50e9ef29be1766404115b0a4908fa3fd6ed7fa3f"
+          ]
+        },
+        {
+          "id": "CVE-2026-125246",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Assertion Failure DoS via cbs_jpeg_assemble_fragment",
+          "aliases": [],
+          "fixed_versions": [
+            "ee457fdcdb3a069ef35910a2e1cacff10906b131"
+          ]
+        },
+        {
+          "id": "CVE-2026-125250",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 GIF Encoder Heap Buffer Overflow via shrunk_buf Remap",
+          "aliases": [],
+          "fixed_versions": [
+            "26c2980980295e5516f308c5a2792d2a72e43eae"
+          ]
+        },
+        {
+          "id": "CVE-2026-125251",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 VVC Decoder Heap Out-of-Bounds Write via refs.c",
+          "aliases": [],
+          "fixed_versions": [
+            "053660fdb0d2403b838690689c47ad7685c3b10b"
+          ]
+        },
+        {
+          "id": "CVE-2026-125252",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 VAAPI Memory Leak via Abandoned Picture Buffers",
+          "aliases": [],
+          "fixed_versions": [
+            "4221a63ce869ade862557ca64693bf77f5032971",
+            "838c660bb3cd66ba74981b453c14c79214f6ef92"
+          ]
+        },
+        {
+          "id": "CVE-2026-125253",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 VP9 CBS Superframe Integer Overflow Out-of-Bounds Read",
+          "aliases": [],
+          "fixed_versions": [
+            "6280907da48c4dd78f95ef5c713a29c7702153a3"
+          ]
+        },
+        {
+          "id": "CVE-2026-125254",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Division by Zero via VVC ff_vvc_slice_rpl()",
+          "aliases": [],
+          "fixed_versions": [
+            "8732d7585cd8ab9d1dd9baeb4db5e93466c0efa7"
+          ]
+        },
+        {
+          "id": "CVE-2026-125255",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.0.2 Use-After-Free in MJPEG Hardware-Accelerated Decoding",
+          "aliases": [],
+          "fixed_versions": [
+            "f58a6776546567367baf5223df9ffbfd289299f8"
+          ]
+        },
+        {
+          "id": "CVE-2026-137076",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg through 9.1 Information Disclosure via Frame Buffer Pool Reuse",
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2026-58049",
+          "severity": "UNKNOWN",
+          "summary": "FFmpeg - Out-of-Bounds Write in RASC Decoder decode_dlta()",
+          "aliases": [],
+          "fixed_versions": []
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "libxml2",
+      "version": "2.15.4",
+      "tag": "2.15.4",
+      "repo_url": "https://gitlab.gnome.org/GNOME/libxml2",
+      "vulnerabilities": [
+        {
+          "id": "OSV-2021-777",
+          "severity": "HIGH",
+          "summary": "Heap-use-after-free in xmlAddNextSibling",
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "OSV-2024-698",
+          "severity": "HIGH",
+          "summary": "Heap-use-after-free in xmlCharEncCloseFunc",
+          "aliases": [],
+          "fixed_versions": []
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "shaderc",
+      "version": "2026.4",
+      "tag": "v2026.4",
+      "repo_url": "https://github.com/google/shaderc",
+      "vulnerabilities": [
+        {
+          "id": "OSV-2026-1069",
+          "severity": "UNKNOWN",
+          "summary": "Segv on unknown address in glslang::TPpContext::tokenPaste",
+          "aliases": [],
+          "fixed_versions": [
+            "5bcaaaec711df4dfa31f38923d3d42b9b98d5250"
+          ]
+        },
+        {
+          "id": "OSV-2026-1137",
+          "severity": "UNKNOWN",
+          "summary": "Invalid-free in glslang::TPpContext::~TPpContext",
+          "aliases": [],
+          "fixed_versions": [
+            "c3e1f22aed55183768795a060e3b1ff45fac867a"
+          ]
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "boost",
+      "version": "1.92.0",
+      "tag": "boost-1.92.0",
+      "repo_url": "https://github.com/boostorg/boost",
+      "vulnerabilities": [
+        {
+          "id": "OSV-2024-112",
+          "severity": "LOW",
+          "summary": "Stack-overflow in boost::read_graphviz_detail::parser::parse_subgraph",
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "OSV-2024-914",
+          "severity": "MEDIUM",
+          "summary": "UNKNOWN READ in boost::re_detail_500::basic_regex_formatter<std::__1::ostream_iterator<char, cha",
+          "aliases": [],
+          "fixed_versions": []
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "openjpeg",
+      "version": "2.5.4",
+      "tag": "v2.5.4",
+      "repo_url": "https://github.com/uclouvain/openjpeg",
+      "vulnerabilities": [],
+      "patched": [
+        {
+          "id": "CVE-2026-6192",
+          "severity": "UNKNOWN",
+          "summary": "uclouvain openjpeg pi.c opj_pi_initialise_encode integer overflow",
+          "aliases": [],
+          "fixed_versions": [
+            "839936aa33eb8899bbbd80fda02796bb65068951"
+          ]
+        },
+        {
+          "id": "OSV-2025-219",
+          "severity": "HIGH",
+          "summary": "Heap-buffer-overflow in opj_j2k_read_tile_header",
+          "aliases": [],
+          "fixed_versions": [
+            "d33cbecc148d3affcdf403211fddc2cc5d442379",
+            "91d08b11a72764f6d199f32fa0c1b1abd4edc2ad"
+          ]
+        }
+      ]
+    },
+    {
+      "formula": "libyaml",
+      "version": "0.2.7",
+      "tag": "0.2.7",
+      "repo_url": "https://github.com/yaml/libyaml",
+      "vulnerabilities": [
+        {
+          "id": "OSV-2020-1611",
+          "severity": "MEDIUM",
+          "summary": "Heap-buffer-overflow in yaml_emitter_emit_flow_mapping_key",
+          "aliases": [],
+          "fixed_versions": []
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "net-snmp",
+      "version": "5.9.5.2",
+      "tag": "5.9.5.2",
+      "repo_url": "https://github.com/net-snmp/net-snmp",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-138295",
+          "severity": "UNKNOWN",
+          "summary": "Net-SNMP snmpd through 5.9.5.2 and 5.10.pre1 before 5.10.pre3 Heap Out-of-Bounds Write via view_parse_oid()",
+          "aliases": [],
+          "fixed_versions": [
+            "6f07130f37376d7ee9ebd5081858921cb73dc444",
+            "e96e212a101d4c4beb51cf7cd7d89f1e342f9eed",
+            "11a86c9aeb31f3cf07d6cc9259fcae34de6b3474",
+            "b44e7f15bdb9014e5cb199c81f787ce9398c7d14"
+          ]
+        },
+        {
+          "id": "CVE-2026-89147",
+          "severity": "UNKNOWN",
+          "summary": "Net-SNMP through 5.9.5.2 Denial of Service via Blocking Unauthenticated SMUX Read",
+          "aliases": [],
+          "fixed_versions": []
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "onigmo",
+      "version": "6.2.0",
+      "tag": "Onigmo-6.2.0",
+      "repo_url": "https://github.com/k-takata/onigmo",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2019-16161",
+          "severity": "HIGH",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": [
+            "9827d5a0298ee766f6041db9c0080166ff6cdce8"
+          ]
+        },
+        {
+          "id": "CVE-2019-16162",
+          "severity": "HIGH",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "yarn",
+      "version": "1.22.22",
+      "tag": "v1.22.22",
+      "repo_url": "https://github.com/yarnpkg/yarn",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2025-8262",
+          "severity": "UNKNOWN",
+          "summary": "yarnpkg Yarn hosted-git-resolver.js explodeHostedGitFragment redos",
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2025-9308",
+          "severity": "UNKNOWN",
+          "summary": "yarnpkg Yarn request-manager.js setOptions redos",
+          "aliases": [],
+          "fixed_versions": []
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "emacs",
+      "version": "31.1",
+      "tag": "31.1",
+      "repo_url": "https://github.com/emacs-mirror/emacs",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-96442",
+          "severity": "HIGH",
+          "summary": "Emacs: emacs: arbitrary code execution in flymake mode",
+          "aliases": [],
+          "fixed_versions": [
+            "135e6f63f08fee3d374fa1a5187bce941a2d3e3c",
+            "abc802ee2eb0b1663349ddf22a461f8e54a383fb"
+          ]
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "openssl@3",
+      "version": "3.5.9",
+      "tag": "openssl-3.5.9",
+      "repo_url": "https://github.com/openssl/openssl",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-107494",
+          "severity": "HIGH",
+          "summary": "Unbounded QUIC RETIRE_CONNECTION_ID Frame Sending Queue",
+          "aliases": [],
+          "fixed_versions": [
+            "dec00b87a89e8f81cef0e50cbbecdfad4d377849",
+            "c94e74a0d6273109ac86ad98ce42354c60499d1d",
+            "734c6cd7444bdbf589bfec917e47598c1b21ddd3"
+          ]
+        },
+        {
+          "id": "CVE-2026-121482",
+          "severity": "HIGH",
+          "summary": "Relative CRL Distribution Point Names Rebuilt per CRL in X.509 Verification",
+          "aliases": [],
+          "fixed_versions": [
+            "14a9f9ad6e8a17437fb75545f33e4fc56e9d41f6",
+            "c37874e29c43e86f5ed94d02275f1c31cf68afb3",
+            "468c287cf451a834b370b69ab321b8ffdfac23aa"
+          ]
+        },
+        {
+          "id": "CVE-2026-124709",
+          "severity": "HIGH",
+          "summary": "Unbounded Memory Retention in QUIC Server for Rejected Streams",
+          "aliases": [],
+          "fixed_versions": [
+            "ead311df1037e7994a6d86c7e862d71ad59c52c7",
+            "22291a6af12f158fbb13bfbd572a33dbdbf290d2",
+            "f3acb0a3328046741479482c51cec815839e1b05"
+          ]
+        },
+        {
+          "id": "CVE-2026-35190",
+          "severity": "MEDIUM",
+          "summary": "Out-of-Bounds Read in TLS 1.3 Key-Share Processing with Suite B Certificate Flag",
+          "aliases": [],
+          "fixed_versions": [
+            "ade64619df04056b3e5fd1c1befe9425a7c80eb6",
+            "9a812981b927c5714b7c2e5d138618105cea2152",
+            "9491b0d9cc7950af1f3dc89499bd5433b9cd4f43"
+          ]
+        },
+        {
+          "id": "CVE-2026-84785",
+          "severity": "UNKNOWN",
+          "summary": "Unbounded Out-of-Order Fragment Reassembly in QUIC Streams",
+          "aliases": [],
+          "fixed_versions": [
+            "fead004f52d6e5efffa62019ea451218c0aa79e9",
+            "05bfccf68184665b989dc7001fc5f1f885f84194",
+            "7a14b6e410c881365881596231ea6f88e7d27c6e"
+          ]
+        },
+        {
+          "id": "CVE-2026-88822",
+          "severity": "MEDIUM",
+          "summary": "QUIC Uses Uninitialized Stack Bytes During Automated Peer Detection",
+          "aliases": [],
+          "fixed_versions": [
+            "7b4f5344aa0401e7b777640050b5257ed2a70e88",
+            "911eee8eb7550b95a206f1ad8cbdb986098982f3",
+            "1a73dc590cbad62d6f0329ea4779eadaa8d8fd75"
+          ]
+        },
+        {
+          "id": "CVE-2026-88823",
+          "severity": "HIGH",
+          "summary": "AES-GCM-SIV AAD Forgery After Zero-length Incremental AAD Update",
+          "aliases": [],
+          "fixed_versions": [
+            "6747b1a278816dd7db46438040a70b0b5e5e0a90",
+            "2f5fc833ff9b5bfe00b32f8b5c74f73c5773c682",
+            "159e1de0c448d7b9f09ad768c8e141def4aa1eb4"
+          ]
+        },
+        {
+          "id": "CVE-2026-95691",
+          "severity": "HIGH",
+          "summary": "Retransmitted QUIC CRYPTO Frames Can Cause DoS or One-byte Disclosure",
+          "aliases": [],
+          "fixed_versions": [
+            "dd90ceb99a3c2ddba336bb4a00be9ebabd84c2a1",
+            "ec9d4de9d03989b29db5a3d7efdb4c285deaf386",
+            "f6244675833e097c2429a40d1b206d95385bd42f"
+          ]
+        },
+        {
+          "id": "CVE-2026-95692",
+          "severity": "HIGH",
+          "summary": "Out-of-Bounds Read and Incorrect IV Length Handling in AES-GCM-SIV",
+          "aliases": [],
+          "fixed_versions": [
+            "70a47ac78b6f3be1b22fb1551bd0bfcff4f29613",
+            "510872388f5d145cf870868b3d288a23822cb776",
+            "257a3427aa0ef8d9dd2ef5b3e2d1c021a221b116"
+          ]
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "libssh2",
+      "version": "1.11.1",
+      "tag": "1.11.1",
+      "repo_url": "https://github.com/libssh2/libssh2",
+      "vulnerabilities": [
+        {
+          "id": "OSV-2025-433",
+          "severity": "UNKNOWN",
+          "summary": "Null-dereference READ in _libssh2_packet_add",
+          "aliases": [],
+          "fixed_versions": []
+        }
+      ],
+      "patched": [
+        {
+          "id": "CVE-2025-15661",
+          "severity": "UNKNOWN",
+          "summary": "libssh2 - Heap Buffer Over-read via sftp_symlink() in sftp.c",
+          "aliases": [],
+          "fixed_versions": [
+            "2dae3024897e1898d389835151f4e9606227721d"
+          ]
+        },
+        {
+          "id": "CVE-2026-55199",
+          "severity": "UNKNOWN",
+          "summary": "libssh2 - Pre-Authentication DoS via SSH_MSG_EXT_INFO Handler",
+          "aliases": [],
+          "fixed_versions": [
+            "17626857d20b3c9a1addfa45979dadcee1cd84a4"
+          ]
+        },
+        {
+          "id": "CVE-2026-55200",
+          "severity": "UNKNOWN",
+          "summary": "libssh2 - Out-of-Bounds Write via Unchecked packet_length in transport.c",
+          "aliases": [],
+          "fixed_versions": [
+            "97acf3dfda80c91c3a8c9f2372546301d4a1a7a8"
+          ]
+        },
+        {
+          "id": "CVE-2026-58050",
+          "severity": "UNKNOWN",
+          "summary": "libssh2 - Integer Overflow in publickey Subsystem Attribute Allocation",
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2026-58051",
+          "severity": "UNKNOWN",
+          "summary": "libssh2 - Free of Uninitialized Pointer in publickey List Cleanup",
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2026-66032",
+          "severity": "UNKNOWN",
+          "summary": "libssh2 Double-Free Heap Corruption via sftp_open()",
+          "aliases": [],
+          "fixed_versions": [
+            "5e4776146552d898b9c0e1b313cd093fa8dc92d0"
+          ]
+        },
+        {
+          "id": "CVE-2026-66033",
+          "severity": "UNKNOWN",
+          "summary": "libssh2 Integer Underflow DoS via AES-GCM Cipher Negotiation",
+          "aliases": [],
+          "fixed_versions": [
+            "a2ed82d40964bbc0d64cd717aa0a5a892117d2e6"
+          ]
+        },
+        {
+          "id": "CVE-2026-66034",
+          "severity": "UNKNOWN",
+          "summary": "libssh2 Heap Out-of-Bounds Read via publickey subsystem",
+          "aliases": [],
+          "fixed_versions": [
+            "a13bb6c773f0d55ad1628cede57e99803cd898d9"
+          ]
+        },
+        {
+          "id": "CVE-2026-66035",
+          "severity": "UNKNOWN",
+          "summary": "libssh2 Heap Buffer Overflow via ETM Cipher Negotiation",
+          "aliases": [],
+          "fixed_versions": [
+            "42e33d81577ed4b95d4b4f6f845e5ee8efe5eeb4"
+          ]
+        },
+        {
+          "id": "CVE-2026-7598",
+          "severity": "UNKNOWN",
+          "summary": "libssh2 userauth.c userauth_password integer overflow",
+          "aliases": [],
+          "fixed_versions": [
+            "256d04b60d80bf1190e96b0ad1e91b2174d744b1"
+          ]
+        },
+        {
+          "id": "OSV-2022-24",
+          "severity": "UNKNOWN",
+          "summary": "Null-dereference READ in session_startup",
+          "aliases": [],
+          "fixed_versions": [
+            "b89858b83d68d7e29e0c5b0bb803f8a68271710c"
+          ]
+        },
+        {
+          "id": "OSV-2024-847",
+          "severity": "UNKNOWN",
+          "summary": "Null-dereference READ in _libssh2_packet_add",
+          "aliases": [],
+          "fixed_versions": [
+            "b89858b83d68d7e29e0c5b0bb803f8a68271710c"
+          ]
+        },
+        {
+          "id": "OSV-2025-90",
+          "severity": "UNKNOWN",
+          "summary": "Null-dereference READ in ubsan_GetStackTrace",
+          "aliases": [],
+          "fixed_versions": [
+            "631e2f82a32ef016299ebb1af66efeae0161f68e"
+          ]
+        },
+        {
+          "id": "OSV-2025-92",
+          "severity": "UNKNOWN",
+          "summary": "Null-dereference READ in session_startup",
+          "aliases": [],
+          "fixed_versions": [
+            "631e2f82a32ef016299ebb1af66efeae0161f68e"
+          ]
+        }
+      ]
+    },
+    {
+      "formula": "openssl@4",
+      "version": "4.1.0",
+      "tag": "openssl-4.1.0",
+      "repo_url": "https://github.com/openssl/openssl",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-107494",
+          "severity": "HIGH",
+          "summary": "Unbounded QUIC RETIRE_CONNECTION_ID Frame Sending Queue",
+          "aliases": [],
+          "fixed_versions": [
+            "dec00b87a89e8f81cef0e50cbbecdfad4d377849",
+            "c94e74a0d6273109ac86ad98ce42354c60499d1d",
+            "734c6cd7444bdbf589bfec917e47598c1b21ddd3"
+          ]
+        },
+        {
+          "id": "CVE-2026-121482",
+          "severity": "HIGH",
+          "summary": "Relative CRL Distribution Point Names Rebuilt per CRL in X.509 Verification",
+          "aliases": [],
+          "fixed_versions": [
+            "14a9f9ad6e8a17437fb75545f33e4fc56e9d41f6",
+            "c37874e29c43e86f5ed94d02275f1c31cf68afb3",
+            "468c287cf451a834b370b69ab321b8ffdfac23aa"
+          ]
+        },
+        {
+          "id": "CVE-2026-124709",
+          "severity": "HIGH",
+          "summary": "Unbounded Memory Retention in QUIC Server for Rejected Streams",
+          "aliases": [],
+          "fixed_versions": [
+            "ead311df1037e7994a6d86c7e862d71ad59c52c7",
+            "22291a6af12f158fbb13bfbd572a33dbdbf290d2",
+            "f3acb0a3328046741479482c51cec815839e1b05"
+          ]
+        },
+        {
+          "id": "CVE-2026-35190",
+          "severity": "MEDIUM",
+          "summary": "Out-of-Bounds Read in TLS 1.3 Key-Share Processing with Suite B Certificate Flag",
+          "aliases": [],
+          "fixed_versions": [
+            "ade64619df04056b3e5fd1c1befe9425a7c80eb6",
+            "9a812981b927c5714b7c2e5d138618105cea2152",
+            "9491b0d9cc7950af1f3dc89499bd5433b9cd4f43"
+          ]
+        },
+        {
+          "id": "CVE-2026-84785",
+          "severity": "UNKNOWN",
+          "summary": "Unbounded Out-of-Order Fragment Reassembly in QUIC Streams",
+          "aliases": [],
+          "fixed_versions": [
+            "fead004f52d6e5efffa62019ea451218c0aa79e9",
+            "05bfccf68184665b989dc7001fc5f1f885f84194",
+            "7a14b6e410c881365881596231ea6f88e7d27c6e"
+          ]
+        },
+        {
+          "id": "CVE-2026-88822",
+          "severity": "MEDIUM",
+          "summary": "QUIC Uses Uninitialized Stack Bytes During Automated Peer Detection",
+          "aliases": [],
+          "fixed_versions": [
+            "7b4f5344aa0401e7b777640050b5257ed2a70e88",
+            "911eee8eb7550b95a206f1ad8cbdb986098982f3",
+            "1a73dc590cbad62d6f0329ea4779eadaa8d8fd75"
+          ]
+        },
+        {
+          "id": "CVE-2026-88823",
+          "severity": "HIGH",
+          "summary": "AES-GCM-SIV AAD Forgery After Zero-length Incremental AAD Update",
+          "aliases": [],
+          "fixed_versions": [
+            "6747b1a278816dd7db46438040a70b0b5e5e0a90",
+            "2f5fc833ff9b5bfe00b32f8b5c74f73c5773c682",
+            "159e1de0c448d7b9f09ad768c8e141def4aa1eb4"
+          ]
+        },
+        {
+          "id": "CVE-2026-95691",
+          "severity": "HIGH",
+          "summary": "Retransmitted QUIC CRYPTO Frames Can Cause DoS or One-byte Disclosure",
+          "aliases": [],
+          "fixed_versions": [
+            "dd90ceb99a3c2ddba336bb4a00be9ebabd84c2a1",
+            "ec9d4de9d03989b29db5a3d7efdb4c285deaf386",
+            "f6244675833e097c2429a40d1b206d95385bd42f"
+          ]
+        },
+        {
+          "id": "CVE-2026-95692",
+          "severity": "HIGH",
+          "summary": "Out-of-Bounds Read and Incorrect IV Length Handling in AES-GCM-SIV",
+          "aliases": [],
+          "fixed_versions": [
+            "70a47ac78b6f3be1b22fb1551bd0bfcff4f29613",
+            "510872388f5d145cf870868b3d288a23822cb776",
+            "257a3427aa0ef8d9dd2ef5b3e2d1c021a221b116"
+          ]
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "librsvg",
+      "version": "2.63.4",
+      "tag": "2.63.4",
+      "repo_url": "https://gitlab.gnome.org/GNOME/librsvg",
+      "vulnerabilities": [
+        {
+          "id": "OSV-2025-202",
+          "severity": "MEDIUM",
+          "summary": "UNKNOWN READ in _blit_xrgb32_lerp_spans",
+          "aliases": [],
+          "fixed_versions": []
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "tidy-html5",
+      "version": "5.8.0",
+      "tag": "5.8.0",
+      "repo_url": "https://github.com/htacg/tidy-html5",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2025-6496",
+          "severity": "UNKNOWN",
+          "summary": "HTACG tidy-html5 parser.c InsertNodeAsParent null pointer dereference",
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2025-6497",
+          "severity": "UNKNOWN",
+          "summary": "HTACG tidy-html5 parser.c prvTidyParseNamespace assertion",
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2025-6498",
+          "severity": "UNKNOWN",
+          "summary": "HTACG tidy-html5 alloc.c defaultAlloc memory leak",
+          "aliases": [],
+          "fixed_versions": []
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "leptonica",
+      "version": "1.87.0",
+      "tag": "1.87.0",
+      "repo_url": "https://github.com/danbloomberg/leptonica",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-137063",
+          "severity": "UNKNOWN",
+          "summary": "Leptonica 1.79.0 through 1.87.0 Heap Buffer Overflow via l_byteaInitFromStream()",
+          "aliases": [],
+          "fixed_versions": [
+            "c493a776e6bc6cfb1d8d15152a0b74f3d15b33fd"
+          ]
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "jpeg-xl",
+      "version": "0.13.0",
+      "tag": "v0.13.0",
+      "repo_url": "https://github.com/libjxl/libjxl",
+      "vulnerabilities": [
+        {
+          "id": "OSV-2022-608",
+          "severity": "HIGH",
+          "summary": "Heap-use-after-free in jxl::WriteToPixelCallbackStage::ProcessRow",
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "OSV-2022-725",
+          "severity": "HIGH",
+          "summary": "Heap-buffer-overflow in jxl::N_EMU128::WriteToU8Stage::ProcessRow",
+          "aliases": [],
+          "fixed_versions": []
+        }
+      ],
+      "patched": []
+    },
+    {
+      "formula": "libsndfile",
+      "version": "1.2.2",
+      "tag": "1.2.2",
+      "repo_url": "https://github.com/libsndfile/libsndfile",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2024-50612",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2024-50613",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2025-52194",
+          "severity": "HIGH",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2025-56226",
+          "severity": "MEDIUM",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2026-109828",
+          "severity": "UNKNOWN",
+          "summary": "libsndfile WAV Parsing wavlike.c wavlike_subchunk_parse uninitialized variable",
+          "aliases": [],
+          "fixed_versions": []
+        },
+        {
+          "id": "CVE-2026-37555",
+          "severity": "HIGH",
+          "summary": null,
+          "aliases": [],
+          "fixed_versions": [
+            "9a829113c88a51e57c1e46473e90609e4b7df151"
+          ]
+        }
+      ],
+      "patched": []
+    }
+  ],
+  "skipped_formulae": [
+    "lame",
+    "libtiff",
+    "libtool",
+    "aribb24",
+    "xcb-proto",
+    "libiconv",
+    "xorgproto",
+    "xvid",
+    "python-packaging",
+    "libxau",
+    "little-cms2",
+    "xtrans",
+    "python-setuptools",
+    "nettle",
+    "pixman",
+    "mariadb",
+    "gdbm",
+    "mpdecimal",
+    "libxdmcp",
+    "freetype",
+    "docutils",
+    "python@3.14",
+    "gts",
+    "mpg123",
+    "libunistring",
+    "apr-util",
+    "gdk-pixbuf",
+    "phpmyadmin",
+    "maven",
+    "unzip",
+    "composer",
+    "python@3.15",
+    "glib",
+    "libxcb",
+    "readline",
+    "libarchive",
+    "util-macros",
+    "sqlite",
+    "libgpg-error",
+    "gobject-introspection",
+    "libedit",
+    "libpthread-stubs",
+    "libgcrypt",
+    "gradle",
+    "giflib",
+    "mecab-ipadic",
+    "krb5",
+    "gnu-sed",
+    "httpd",
+    "libxrender",
+    "source-highlight",
+    "ca-certificates",
+    "gettext",
+    "libmicrohttpd",
+    "tcl-tk",
+    "dav1d",
+    "apr",
+    "autoconf",
+    "libpq",
+    "opencore-amr",
+    "aspell",
+    "libxext",
+    "libthai",
+    "m4",
+    "libtasn1",
+    "postgresql@18",
+    "pcre",
+    "libidn",
+    "mecab",
+    "libsoxr",
+    "texinfo",
+    "jpeg",
+    "libzip",
+    "openldap",
+    "bison",
+    "libev",
+    "libx11",
+    "automake",
+    "lzo",
+    "bzip2",
+    "libudfread",
+    "gnutls",
+    "dnsmasq"
+  ],
+  "checked": 188,
+  "complete": false,
+  "outdated_without_sbom": [],
+  "unscanned_formulae": {}
+}
