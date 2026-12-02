@@ -1,22 +1,34 @@
+// swiftlint:disable file_length
 import Foundation
 
 /// Homebrew パッケージの基本型
 public protocol BrewPackage: Codable, Identifiable {
+    /// 一意識別子
     var id: String { get }
+    /// 短い名前
     var name: String { get }
+    /// tap 付き等の正式名
     var fullName: String { get }
+    /// 一行説明
     var desc: String? { get }
+    /// ホームページ URL
     var homepage: String? { get }
+    /// 現在のバージョン文字列
     var version: String? { get }
+    /// インストール済みバージョンの一覧
     var installed: [InstalledVersion]? { get }
 }
 
 /// インストール済みバージョン情報
 public struct InstalledVersion: Codable {
+    /// インストールされているバージョン
     public let version: String
+    /// ユーザーが明示的にインストールしたか
     public let installedOnRequest: Bool
+    /// 依存として入ったか
     public let installedAsDependency: Bool
 
+    /// フィールドを保持する
     public init(version: String, installedOnRequest: Bool, installedAsDependency: Bool) {
         self.version = version
         self.installedOnRequest = installedOnRequest
@@ -29,6 +41,7 @@ public struct InstalledVersion: Codable {
         case installedAsDependency = "installed_as_dependency"
     }
 
+    /// Homebrew JSON からゆるくデコードする
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         version = JSONLenient.decodeString(from: container, forKey: .version) ?? ""
@@ -37,10 +50,12 @@ public struct InstalledVersion: Codable {
     }
 }
 
-/// `brew info` の `versions` オブジェクト
+/// `brew info` の `versions` オブジェクト（stable のみ使用）
 private struct BrewVersionSpec: Codable {
+    /// stable チャンネル
     let stable: String?
 
+    /// JSON から stable を読み取る
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         stable = JSONLenient.decodeString(from: container, forKey: .stable)
@@ -51,6 +66,7 @@ private struct BrewVersionSpec: Codable {
     }
 }
 
+/// Tap と Ruby パスから表示用 URL を組み立てる
 enum HomebrewMetadata {
     /// `tap` + `ruby_source_path` から Formula 定義の GitHub URL を組み立てる
     static func formulaSourceURL(tap: String?, rubySourcePath: String?) -> String? {
@@ -69,31 +85,54 @@ enum HomebrewMetadata {
 
 /// Formula (ソースからビルドするパッケージ)
 public struct Formula: BrewPackage {
+    /// 一意 ID（無い場合は name）
     public let id: String
+    /// 短い名前
     public let name: String
+    /// 正式名
     public let fullName: String
+    /// 説明
     public let desc: String?
+    /// ホームページ
     public let homepage: String?
+    /// バージョン
     public let version: String?
+    /// インストール済みバージョン
     public let installed: [InstalledVersion]?
+    /// 実行時依存
     public let dependencies: [String]?
+    /// ビルド時依存
     public let buildDependencies: [String]?
+    /// 競合する Formula
     public let conflictsWith: [String]?
+    /// ピン留めされているか
     public let pinned: Bool?
+    /// 更新待ちか
     public let outdated: Bool?
+    /// 非推奨か
     public let deprecated: Bool?
+    /// 非推奨理由
     public let deprecationReason: String?
+    /// 無効化されているか
     public let disabled: Bool?
+    /// 無効化理由
     public let disableReason: String?
+    /// ライセンス表記
     public let license: String?
+    /// 属する Tap
     public let tap: String?
+    /// Formula 定義 Ruby の相対パス
     public let rubySourcePath: String?
+    /// インストール後の注意（caveats）
     public let caveats: String?
+    /// リンクされている Keg のバージョン
     public let linkedKeg: String?
+    /// stable / HEAD / bottle 情報
     public let versions: BrewFormulaVersions?
     /// `brew info --json=v2` の `installed` (runtime_dependencies を含む行)
     public let installedKegRecords: [FormulaInstalledKegRecord]?
 
+    /// 全フィールドを明示して Formula を組み立てる
     public init(
         id: String,
         name: String,
@@ -178,6 +217,7 @@ public struct Formula: BrewPackage {
         case versions
     }
 
+    /// list / info / outdated 各 JSON 形状を統合してデコードする
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let outdatedContainer = try decoder.container(keyedBy: OutdatedJSONKeys.self)
@@ -242,23 +282,40 @@ public struct Formula: BrewPackage {
 
 /// Cask (バイナリ配布パッケージ)
 public struct Cask: BrewPackage {
+    /// 一意 ID（token 等）
     public let id: String
+    /// 表示名
     public let name: String
+    /// 正式名
     public let fullName: String
+    /// 説明
     public let desc: String?
+    /// ホームページ
     public let homepage: String?
+    /// バージョン
     public let version: String?
+    /// インストール済みバージョン
     public let installed: [InstalledVersion]?
+    /// Cask トークン
     public let token: String
+    /// 更新待ちか
     public let outdated: Bool?
+    /// 非推奨か
     public let deprecated: Bool?
+    /// 非推奨理由
     public let deprecationReason: String?
+    /// 無効化されているか
     public let disabled: Bool?
+    /// 無効化理由
     public let disableReason: String?
+    /// appcast URL
     public let appcast: String?
+    /// ダウンロード URL
     public let url: String?
+    /// インストール後の注意
     public let caveats: String?
 
+    /// 全フィールドを明示して Cask を組み立てる
     public init(
         id: String,
         name: String,
@@ -319,6 +376,7 @@ public struct Cask: BrewPackage {
         case currentVersion = "current_version"
     }
 
+    /// list / info / outdated 各 JSON 形状を統合してデコードする
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let outdatedContainer = try decoder.container(keyedBy: OutdatedJSONKeys.self)
@@ -382,6 +440,7 @@ public struct Cask: BrewPackage {
 
 /// 一覧のクライアント側フィルタ
 public enum PackageListFilter {
+    /// 名前・fullName・説明にクエリが含まれるか判定する
     public static func matches(_ package: Package, query: String) -> Bool {
         let needle = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !needle.isEmpty else { return true }
@@ -400,6 +459,7 @@ public enum PackageListFilter {
 
 /// `brew tap` テキスト一覧のパース
 public enum BrewTapParsing {
+    /// `brew tap` のプレーン出力を `Tap` 配列にする
     public static func parsePlainList(_ stdout: String) -> [Tap] {
         stdout
             .split(whereSeparator: \.isNewline)
@@ -419,16 +479,26 @@ public enum BrewTapParsing {
 
 /// Tap (リポジトリ)
 public struct Tap: Codable, Identifiable {
+    /// 一覧識別子
     public let id: String
+    /// `user/repo` 形式の名前
     public let name: String
+    /// GitHub ユーザー等
     public let user: String
+    /// リポジトリ名
     public let repo: String
+    /// ローカル clone パス
     public let path: String
+    /// リモート URL
     public let remote: String?
+    /// 公式 Tap か
     public let official: Bool?
+    /// カスタム remote か
     public let customRemote: Bool?
+    /// ピン留めされているか
     public let pinned: Bool?
 
+    /// Tap メタデータを保持する
     public init(
         id: String,
         name: String,
@@ -454,9 +524,12 @@ public struct Tap: Codable, Identifiable {
 
 /// brew info --json=v2 のレスポンス構造
 public struct BrewInfoResponse: Codable {
+    /// 返却された Formula 行
     public let formulae: [Formula]?
+    /// 返却された Cask 行
     public let casks: [Cask]?
 
+    /// 応答ボディを保持する
     public init(formulae: [Formula]? = nil, casks: [Cask]? = nil) {
         self.formulae = formulae
         self.casks = casks
@@ -465,9 +538,12 @@ public struct BrewInfoResponse: Codable {
 
 /// brew list --json=v2 のレスポンス構造
 public struct BrewListResponse: Codable {
+    /// インストール済み Formula
     public let formulae: [Formula]?
+    /// インストール済み Cask
     public let casks: [Cask]?
 
+    /// 応答ボディを保持する
     public init(formulae: [Formula]? = nil, casks: [Cask]? = nil) {
         self.formulae = formulae
         self.casks = casks
@@ -476,12 +552,18 @@ public struct BrewListResponse: Codable {
 
 /// Homebrew 7+ の `brew list --versions --json` レスポンス (Formula 行)
 public struct BrewInstalledFormulaVersions: Codable, Sendable {
+    /// Formula 名
     public let name: String
+    /// インストールされているバージョン一覧
     public let versions: [String]
+    /// 通常リンクされているバージョン
     public let linkedVersion: String?
+    /// optional でリンクされているバージョン
     public let optlinkedVersion: String?
+    /// ピン留めされているバージョン
     public let pinnedVersion: String?
 
+    /// フィールドを保持する
     public init(
         name: String,
         versions: [String],
@@ -504,6 +586,7 @@ public struct BrewInstalledFormulaVersions: Codable, Sendable {
         case pinnedVersion = "pinned_version"
     }
 
+    /// 型混在 JSON からデコードする
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
@@ -516,10 +599,14 @@ public struct BrewInstalledFormulaVersions: Codable, Sendable {
 
 /// Homebrew 7+ の `brew list --versions --json` レスポンス (Cask 行)
 public struct BrewInstalledCaskVersions: Codable, Sendable {
+    /// Cask トークン
     public let token: String
+    /// インストールされているバージョン一覧
     public let versions: [String]
+    /// ピン留めされているバージョン
     public let pinnedVersion: String?
 
+    /// フィールドを保持する
     public init(token: String, versions: [String], pinnedVersion: String? = nil) {
         self.token = token
         self.versions = versions
@@ -532,6 +619,7 @@ public struct BrewInstalledCaskVersions: Codable, Sendable {
         case pinnedVersion = "pinned_version"
     }
 
+    /// 型混在 JSON からデコードする
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         token = try container.decode(String.self, forKey: .token)
@@ -542,9 +630,12 @@ public struct BrewInstalledCaskVersions: Codable, Sendable {
 
 /// `brew list --versions --json` のレスポンス構造
 public struct BrewInstalledVersionsResponse: Codable, Sendable {
+    /// インストール済み Formula 行
     public let formulae: [BrewInstalledFormulaVersions]
+    /// インストール済み Cask 行
     public let casks: [BrewInstalledCaskVersions]
 
+    /// 応答ボディを保持する
     public init(
         formulae: [BrewInstalledFormulaVersions] = [],
         casks: [BrewInstalledCaskVersions] = []
@@ -587,16 +678,23 @@ public struct BrewInstalledVersionsResponse: Codable, Sendable {
 
 /// `brew services list --json` の 1 行
 public struct BrewManagedService: Codable, Sendable, Identifiable, Hashable {
+    /// サービス名（Formula 名）
     public let name: String
+    /// `started` / `stopped` 等
     public let status: String
+    /// ユーザー名
     public let user: String?
+    /// plist パス
     public let file: String?
+    /// 終了コード（error 時）
     public let exitCode: Int?
 
+    /// 一覧の識別子（名前と同じ）
     public var id: String {
         name
     }
 
+    /// 表示用に文字列を正規化して保持する
     public init(
         name: String,
         status: String,
@@ -619,6 +717,7 @@ public struct BrewManagedService: Codable, Sendable, Identifiable, Hashable {
         case exitCode = "exit_code"
     }
 
+    /// `brew services list --json` 1 行をデコードする
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = PackageText.normalizeRequired(JSONLenient.decodeString(from: container, forKey: .name) ?? "")
@@ -636,8 +735,10 @@ public struct BrewManagedService: Codable, Sendable, Identifiable, Hashable {
 
 /// brew tap --json のレスポンス構造
 public struct BrewTapResponse: Codable {
+    /// 登録されている Tap 一覧
     public let taps: [Tap]
 
+    /// 応答ボディを保持する
     public init(taps: [Tap]) {
         self.taps = taps
     }
@@ -645,36 +746,54 @@ public struct BrewTapResponse: Codable {
 
 /// パッケージの種類
 public enum PackageType: Sendable {
+    /// ソースビルドの Formula
     case formula
+    /// バイナリ配布の Cask
     case cask
 }
 
 /// パッケージの統一表現 (UI 表示用)
 public struct Package: Identifiable, Hashable, Sendable {
+    /// 一意 ID
     public let id: String
+    /// 短い名前
     public let name: String
+    /// 正式名
     public let fullName: String
+    /// Formula か Cask か
     public let type: PackageType
+    /// 説明
     public let desc: String?
+    /// ホームページ
     public let homepage: String?
+    /// 表示用バージョン（更新先含む場合あり）
     public let version: String?
     /// インストール済みのバージョン (`brew outdated` の `installed_versions` 等)
     public let installedVersion: String?
+    /// ローカルにインストール済みか
     public let isInstalled: Bool
+    /// 更新待ちか
     public let isOutdated: Bool
+    /// 非推奨か
     public let isDeprecated: Bool
+    /// 実行時依存名
     public let dependencies: [String]?
+    /// ビルド時依存名
     public let buildDependencies: [String]?
+    /// ライセンス表記
     public let license: String?
+    /// Formula 定義の GitHub URL
     public let formulaSourceURL: String?
-    /// `brew info` の installed_on_request / installed_as_dependency 由来
+    /// `brew info` の installed_on_request 由来（ユーザーが明示インストールしたか）
     public let installedOnRequest: Bool?
+    /// `brew info` の installed_as_dependency 由来（依存として入ったか）
     public let installedAsDependency: Bool?
     /// `brew info` の caveats、または README フォールバック (Markdown テキスト)
     public let infoMarkdown: String?
     /// Keg / Options / Analytics 等 (`brew info` CLI 寄せ)
     public let infoExtras: PackageInfoExtras?
 
+    /// UI 表示用の全フィールドで `Package` を組み立てる
     public init(
         id: String,
         name: String,
@@ -717,6 +836,7 @@ public struct Package: Identifiable, Hashable, Sendable {
         self.infoExtras = infoExtras
     }
 
+    /// `infoExtras` だけ差し替えたコピーを返す
     public func withInfoExtras(_ extras: PackageInfoExtras?) -> Package {
         Package(
             id: id,
@@ -741,6 +861,7 @@ public struct Package: Identifiable, Hashable, Sendable {
         )
     }
 
+    /// README 等の Markdown 説明を差し替えたコピーを返す
     public func withInfoMarkdown(_ markdown: String?) -> Package {
         guard let markdown, !markdown.isEmpty else { return self }
         return Package(
@@ -766,7 +887,6 @@ public struct Package: Identifiable, Hashable, Sendable {
         )
     }
 
-    /// `brew info` 風のインストール区分ラベル
     /// `List` 用の安定 ID (Formula / Cask と full_name の衝突を避ける)
     public var listRowID: String {
         let kind = type == .formula ? "formula" : "cask"
@@ -804,6 +924,7 @@ public struct Package: Identifiable, Hashable, Sendable {
         )
     }
 
+    /// `brew info` 風のインストール区分ラベルを返す
     public var installationKindLabel: String? {
         guard isInstalled else { return nil }
         if installedAsDependency == true {
@@ -862,6 +983,7 @@ public struct Package: Identifiable, Hashable, Sendable {
         )
     }
 
+    /// 一覧・詳細・インストール済みバージョンから表示用バージョンを決める
     private static func mergedLatestVersion(
         listVersion: String?,
         detailVersion: String?,

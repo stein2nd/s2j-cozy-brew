@@ -12,11 +12,13 @@ public enum BrewUserMessage {
     public static let appManagementSettingsURL =
         URL(string: "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?AppMgmt")
 
+    /// App Management 設定への誘導文
     public static let appManagementGuidance = """
     System Settings → Privacy & Security → App Management: turn on CozyBrew \
     (required for some Cask upgrades that modify other apps).
     """
 
+    /// アップグレード失敗時の stderr を読みやすい日本語／英語メッセージに変換する
     public static func upgradeFailure(from stderr: String, packageType: PackageType) -> String {
         let detail = stderr.trimmingCharacters(in: .whitespacesAndNewlines)
         let lower = detail.lowercased()
@@ -65,6 +67,7 @@ public enum BrewUserMessage {
         return detail
     }
 
+    /// Cask が macOS によりブロックされた場合の説明文を組み立てる
     private static func caskUpgradeBlockedOrPermissionHint(detail: String?) -> String {
         var message = """
         macOS may have blocked CozyBrew from updating another app (Privacy & Security notification).

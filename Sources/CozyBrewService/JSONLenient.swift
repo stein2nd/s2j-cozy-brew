@@ -2,6 +2,7 @@ import Foundation
 
 /// Homebrew JSON で文字列と数値が混在するフィールド向けのデコード補助
 enum JSONLenient {
+    /// 単一値コンテナから文字列として読み取る（数値・真偽値も許容）
     static func decodeString(from container: SingleValueDecodingContainer) -> String? {
         if let value = try? container.decode(String.self) {
             return value
@@ -24,6 +25,7 @@ enum JSONLenient {
         return nil
     }
 
+    /// キー付きコンテナの 1 フィールドを文字列として読み取る
     static func decodeString<K: CodingKey>(
         from container: KeyedDecodingContainer<K>,
         forKey key: K
@@ -47,6 +49,7 @@ enum JSONLenient {
         return nil
     }
 
+    /// 配列フィールドの各要素を文字列として読み取る
     static func decodeStringArray<K: CodingKey>(
         from container: KeyedDecodingContainer<K>,
         forKey key: K

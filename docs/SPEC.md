@@ -297,7 +297,7 @@ struct BrewCommand {
 ### 4.3.6. CozyBrew App Target `{@spec:s4-3-6}`
 
 * **責務**
-  * アプリケーションメニュー、環境設定、アプリケーションレベルの権限設定と Info.plist を管理します。
+  * アプリケーション・メニュー、環境設定、アプリケーション・レベルの権限設定と Info.plist を管理します。
   * ビルド設定として、配布用のコード署名 / notarize などを実施します。
   * ローカルユーザーデータの保存 (UserDefaults や App Group 選択に伴う設計) を実装します。
 
@@ -405,7 +405,7 @@ let package = Package(
 ### 4.5. アクセシビリティとローカライズ `{@spec:s4-5}`
 
 * 初期ロケール:
-  * 英語 (en) / 日本語 (ja)。`Localizable.strings`、`Localizable.stringsdict` を用意します。
+  * 英語 (en) / 日本語 (ja)。`Localizable.strings` を `CozyBrewUIComponents` に配置 (`CozyBrewL10n`)。macOS **優先する言語** に UI を追従 ([security_spec.md §4.1](security_spec.md#41-ローカライズ-security_specs4-1))。`Localizable.stringsdict` は未。
 * UI (すべてのインタラクティブ要素) には、VoiceOver 対応の AccessibilityLabel を必ず設定します。
 * コントラストとフォントサイズ可変 (Dynamic Type 相当) を考慮した配色とレイアウト (macOS システム設定に準拠します)。
 
@@ -475,7 +475,7 @@ let package = Package(
   * ✅ `swift-tools-version: 6.0` に更新済み (Swift v6.3.x 対応)
 * ✅ 依存関係の管理 (`s2j-source-list` / `s2j-about-window` とも **`main` 追従**、`Package.resolved` で revision 固定)
 * ✅ 依存関係の更新スクリプト (`swift:ncu` / `swift:ncu:update` / `swift:install`、`scripts/swift-deps.sh`、手順は [dependency_updates.md](dependency_updates.md))
-* ✅ ローカル Swift 品質チェック (`package.json` の `lint:swift` / `lint:build`、`CozyBrewApp` スキーム、`.swiftlint.yml` / `.periphery.yml` / `.swift-version`)。`lint:periphery` は開発 Mac の `PATH` 上の Periphery (多くは Homebrew formula) を使用。CI とは導入経路が異なる (§11.1.7)
+* ✅ ローカル Swift 品質チェック (`package.json` の `lint:swift` / `lint:build`、`CozyBrewApp` スキーム、`.swiftlint.yml` / `.periphery.yml` / `.swift-version`)。`lint:swift` は `lint:maintenance-app-group` (App Group 正本) を含む。`lint:periphery` は開発 Mac の `PATH` 上の Periphery (多くは Homebrew formula) を使用。CI とは導入経路が異なる (§11.1.7)
 * ✅ ビルド成功確認
 
 #### 11.1.2. CozyBrewCore モジュール `{@spec:s11-1-2}`
@@ -556,7 +556,7 @@ let package = Package(
     * `maxim-lobanov/setup-xcode@v1` (`latest-stable`) のあと、`DYLD_LIBRARY_PATH` に `$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/lib` を設定 (Periphery が IndexStore を読むため)
     * Homebrew: `xcodegen` / `swiftlint` / `swiftformat`
     * Periphery **3.8.0**: [GitHub Release](https://github.com/peripheryapp/periphery/releases) zip を `$(brew --prefix)/bin/periphery` に配置。Homebrew core formula は upstream アーカイブで deprecated 注釈が出るほか、Release 直置きだけでは runner 上で `libIndexStore.dylib` が解決できないことがあるため、formula/cask/`/usr/local/bin` 直置きは CI では採用しない
-    * `npm ci` → `npm run lint:swift` (`xcode:generate` → SwiftLint → SwiftFormat → Periphery scan)
+    * `npm ci` → `npm run lint:swift` (`xcode:generate` → `lint:maintenance-app-group` → SwiftLint → SwiftFormat → Periphery scan)
 * ✅ `scripts/test-local.sh` - ローカル・テスト実行スクリプト (統合版)
   * ✅ macOS/iPadOS 対応の汎用スクリプト
   * ✅ Swift Package テストの実行
@@ -574,8 +574,8 @@ let package = Package(
 
 #### 11.3.1. ローカライズ `{@spec:s11-3-1}`
 * ✅ 英語 (en) / 日本語 (ja) — `Sources/CozyBrewUIComponents/Resources/{en,ja}.lproj/Localizable.strings`
-* ✅ `CozyBrewL10n` 経由で主要 UI 文言を参照 (`Package.swift` `defaultLocalization: "en"`)
-* ⚠️ `Localizable.stringsdict`・複数形・残存の英語ハードコード (メニュー About 等) は Backlog
+* ✅ `CozyBrewL10n` 経由で主要 UI 文言を参照。macOS **優先する言語** (`Locale.preferredLanguages`) + `CFBundleLocalizations` (`en`,`ja`) + framework 内 locale 解決 ([security_spec.md §4.1](security_spec.md#41-ローカライズ-security_specs4-1))
+* ⚠️ `Localizable.stringsdict`・複数形・残存の英語ハードコード (`CozyBrewApp` メニュー About / brew 未導入手順、外部 SPM) は Backlog
 
 #### 11.3.2. CI/CD `{@spec:s11-3-2}`
 * ✅ `.github/workflows/` ディレクトリを作成済み
@@ -622,7 +622,7 @@ let package = Package(
 | CozyBrewUIComponents | 100% | サイドバー フェーズ2、`InstallFlowView` (Install)、`Upgrade All` 確認 |
 | CozyBrewApp Target | 100% | S2J `AboutView` (SwiftUI `Window`)、App Icon、`AppDelegate`、Homebrew 未導入フロー |
 | テストコード | 100% | UT + `BrewServiceIntegrationTests` + `UISnapshotRenderTests` + ローカル XCUITest ([testing_spec.md](testing_spec.md)) |
-| ローカライズ | 100% | en/ja `Localizable.strings` + `CozyBrewL10n` |
+| ローカライズ | 100% | en/ja `Localizable.strings` + `CozyBrewL10n` (システム優先言語に追従。一部英語は §11.3.1 `Backlog`) |
 | CI/CD | 100% | `swift-test` + `docs-lint` + `swift-quality` (`version:check` / `lint:swift`、Periphery は Release + IndexStore) |
 | Xcode プロジェクト | 100% | XcodeGen、`CozyBrewApp` スキーム、リソース一式、`npm run xcode:generate` |
 
@@ -680,7 +680,8 @@ let package = Package(
 
 #### 12.1.2. ローカライズ (初期対応) `{@spec:s12-1-2}`
 * ✅ en / ja `Localizable.strings` (`CozyBrewUIComponents/Resources`)
-* **残り**: メニューバー、`stringsdict`、翻訳カバレッジ拡大
+* ✅ 実行時の言語選択 (システム優先言語 + `CFBundleLocalizations`、§11.3.1)
+* **残り**: メニューバー英語直書き、`stringsdict`、外部 SPM / 翻訳カバレッジ拡大
 
 #### 12.1.3. CI/CD ワークフロー `{@spec:s12-1-3}`
 * ✅ `.github/workflows/swift-test.yml` の作成 (完了)

@@ -46,6 +46,9 @@ settingGroups:
     MARKETING_VERSION: 1.0.2
 
 packages:
+  s2j-maintenance-store:
+    url: https://github.com/stein2nd/s2j-maintenance-store.git
+    revision: ee037e154dc7f3733dd8fbc106b1f76b5217f6a1
   s2j-source-list:
     url: https://github.com/stein2nd/s2j-source-list.git
     branch: main
@@ -75,6 +78,10 @@ targets:
       path: CozyBrewApp/Info.plist
       properties:
         CFBundleDevelopmentRegion: en
+        CFBundleAllowMixedLocalizations: true
+        CFBundleLocalizations:
+          - en
+          - ja
         CFBundleExecutable: $(EXECUTABLE_NAME)
         CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
         CFBundleInfoDictionaryVersion: "6.0"
@@ -95,36 +102,37 @@ targets:
           - CFBundleURLName: com.s2j.CozyBrew
             CFBundleURLSchemes:
               - s2j-cozy-brew
+    # App Group は properties を正本とし xcodegen generate で entitlements に同期
     entitlements:
       path: CozyBrewApp/CozyBrewApp.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.s2j.maintenance
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.s2j.CozyBrew
       PRODUCT_NAME: $(TARGET_NAME)
       SWIFT_VERSION: "6.0"
       MACOSX_DEPLOYMENT_TARGET: "15.0"
       CODE_SIGN_ENTITLEMENTS: CozyBrewApp/CozyBrewApp.entitlements
+      CODE_SIGN_STYLE: Automatic
+      CODE_SIGNING_ALLOWED: YES
+      DEVELOPMENT_TEAM: PJWXCWS5U5
       ENABLE_HARDENED_RUNTIME: true
       ENABLE_APP_SANDBOX: false
-      MARKETING_VERSION: "1.1.0"
-      CURRENT_PROJECT_VERSION: "5"
+      MARKETING_VERSION: "1.1.1"
+      CURRENT_PROJECT_VERSION: "6"
       VERSIONING_SYSTEM: "apple-generic"
     dependencies:
-      - target: S2JMaintenanceStore
       - target: CozyBrewCore
       - target: CozyBrewService
       - target: CozyBrewUIComponents
-
-  S2JMaintenanceStore:
-    type: framework
-    platform: macOS
-    deploymentTarget: "15.0"
-    sources:
-      - path: Sources/S2JMaintenanceStore
-    settings:
-      groups: [embeddedFramework]
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.s2j.S2JMaintenanceStore
-        PRODUCT_NAME: S2JMaintenanceStore
+      # 中間 framework 経由の @rpath 依存 SPM をアプリが直接リンク (Xcode が Package 埋め込みを 1 系統で行う)
+      - package: s2j-maintenance-store
+        product: S2JMaintenanceStore
+      - package: s2j-source-list
+        product: S2JSourceList
+      - package: s2j-about-window
+        product: S2JAboutWindow
 
   CozyBrewCore:
     type: framework
@@ -133,7 +141,8 @@ targets:
     sources:
       - path: Sources/CozyBrewCore
     dependencies:
-      - target: S2JMaintenanceStore
+      - package: s2j-maintenance-store
+        product: S2JMaintenanceStore
     settings:
       groups: [embeddedFramework]
       base:
@@ -148,7 +157,8 @@ targets:
       - path: Sources/CozyBrewService
     dependencies:
       - target: CozyBrewCore
-      - target: S2JMaintenanceStore
+      - package: s2j-maintenance-store
+        product: S2JMaintenanceStore
     settings:
       groups: [embeddedFramework]
       base:
@@ -198,7 +208,6 @@ schemes:
     build:
       targets:
         CozyBrewApp: all
-        S2JMaintenanceStore: all
         CozyBrewCore: all
         CozyBrewService: all
         CozyBrewUIComponents: all

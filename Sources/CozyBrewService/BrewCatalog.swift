@@ -10,19 +10,23 @@ public enum CatalogPageRange: String, CaseIterable, Identifiable, Sendable {
     case oneThroughFive = "1 – 5"
     case sixThroughZero = "6 – 0"
 
+    /// SwiftUI 等の識別子として表示ラベルを返す
     public var id: String {
         rawValue
     }
 
+    /// パッケージ名の先頭文字がこのページ範囲に含まれるか判定する
     public func matches(_ package: Package) -> Bool {
         Self.page(for: package) == self
     }
 
+    /// パッケージが属するカタログページを返す
     public static func page(for package: Package) -> CatalogPageRange? {
         guard let character = bucketCharacter(for: package) else { return nil }
         return CatalogPageRange.allCases.first { $0.contains(character) }
     }
 
+    /// 先頭文字がこのページ範囲に入るか判定する
     private func contains(_ character: Character) -> Bool {
         if let scalar = character.unicodeScalars.first, CharacterSet.decimalDigits.contains(scalar) {
             switch self {
@@ -55,10 +59,12 @@ public enum CatalogPageRange: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// ページ分けに使う先頭の英数字を取り出す
     private static func bucketCharacter(for package: Package) -> Character? {
         firstBucketCharacter(in: package.name) ?? firstBucketCharacter(in: package.fullName)
     }
 
+    /// 文字列からページ分け用の最初の英数字を探す
     private static func firstBucketCharacter(in text: String) -> Character? {
         for scalar in text.unicodeScalars {
             if CharacterSet.letters.contains(scalar) || CharacterSet.decimalDigits.contains(scalar) {
@@ -71,10 +77,12 @@ public enum CatalogPageRange: String, CaseIterable, Identifiable, Sendable {
 
 /// formulae.brew.sh カタログとローカルインストール状態の合成
 public enum BrewCatalog {
+    /// Formula 配列を UI 用 `Package` に変換する
     public static func packages(from formulae: [Formula]) -> [Package] {
         formulae.map { Package.from($0) }
     }
 
+    /// Cask 配列を UI 用 `Package` に変換する
     public static func packages(from casks: [Cask]) -> [Package] {
         casks.map { Package.from($0) }
     }
@@ -97,6 +105,7 @@ public enum BrewCatalog {
         }
     }
 
+    /// 名前の昇順（大文字小文字を無視）で並べ替える
     public static func sortedByName(_ packages: [Package]) -> [Package] {
         packages.sorted {
             $0.name.lowercased() < $1.name.lowercased()
@@ -119,6 +128,7 @@ public enum BrewCatalog {
         return buckets
     }
 
+    /// 名前・fullName・id からローカル行を引ける辞書を作る
     private static func localPackageLookup(_ packages: [Package]) -> [String: Package] {
         var map: [String: Package] = [:]
         for package in packages {

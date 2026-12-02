@@ -69,10 +69,12 @@ public extension BrewManager {
         CakebrewMigration.markMigrationCompleted()
     }
 
+    /// Cakebrew 移行をスキップし、今後プロンプトを出さない
     func skipCakebrewMigration() {
         CakebrewMigration.markMigrationCompleted()
     }
 
+    /// 操作履歴に 1 件追記してメモリ上の履歴も更新する
     internal func recordOperation(kind: BrewOperationRecord.Kind, title: String, detail: String? = nil) {
         let record = BrewOperationRecord(kind: kind, title: title, detail: detail)
         if let updated = try? operationHistoryStore.append(record, to: operationHistory) {

@@ -2,22 +2,36 @@ import Foundation
 
 /// CozyBrew が記録する操作履歴 (インストール・Tap 等)
 public struct BrewOperationRecord: Codable, Identifiable, Sendable, Hashable {
+    /// 操作の種類
     public enum Kind: String, Codable, Sendable {
+        /// パッケージのインストール
         case install
+        /// パッケージのアンインストール
         case uninstall
+        /// 単体アップグレード
         case upgrade
+        /// 一括アップグレード
         case upgradeAll
+        /// Tap の追加
         case tap
+        /// Tap の削除
         case untap
+        /// 他アプリからの移行
         case migration
     }
 
+    /// レコードの一意 ID
     public let id: UUID
+    /// 操作日時
     public let date: Date
+    /// 操作種別
     public let kind: Kind
+    /// 一覧用の短いタイトル
     public let title: String
+    /// 補足説明（任意）
     public let detail: String?
 
+    /// 新しい操作履歴行を作る
     public init(
         id: UUID = UUID(),
         date: Date = Date(),
@@ -38,10 +52,12 @@ public struct BrewOperationHistoryStore: Sendable {
     private static let maxEntries = 500
     private let fileURL: URL
 
+    /// 履歴 JSON の保存先 URL
     public var persistenceFileURL: URL {
         fileURL
     }
 
+    /// 既定または指定パスでストアを初期化する
     public init(fileURL: URL? = nil) {
         if let fileURL {
             self.fileURL = fileURL
@@ -53,6 +69,7 @@ public struct BrewOperationHistoryStore: Sendable {
         }
     }
 
+    /// ディスクから履歴を読み込み、新しい順に並べる
     public func load() -> [BrewOperationRecord] {
         guard let data = try? Data(contentsOf: fileURL) else {
             return []
@@ -65,6 +82,7 @@ public struct BrewOperationHistoryStore: Sendable {
         return records.sorted { $0.date > $1.date }
     }
 
+    /// 件数上限を守りつつ履歴をディスクへ保存する
     public func save(_ records: [BrewOperationRecord]) throws {
         let directory = fileURL.deletingLastPathComponent()
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -76,6 +94,7 @@ public struct BrewOperationHistoryStore: Sendable {
         try data.write(to: fileURL, options: [.atomic])
     }
 
+    /// 先頭に 1 件追加して保存し、再読込した配列を返す
     public func append(
         _ record: BrewOperationRecord,
         to existing: [BrewOperationRecord]
@@ -85,6 +104,7 @@ public struct BrewOperationHistoryStore: Sendable {
         return load()
     }
 
+    /// Cakebrew 由来の履歴を重複なくマージして保存する
     public func mergeCakebrewImported(
         _ imported: [BrewOperationRecord],
         into existing: [BrewOperationRecord]

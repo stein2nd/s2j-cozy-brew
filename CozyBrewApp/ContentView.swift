@@ -3,7 +3,7 @@ import CozyBrewService
 import CozyBrewUIComponents
 import SwiftUI
 
-/// メインコンテンツビュー
+/// brew の有無に応じてメイン UI か未導入案内を切り替え、起動時ウィンドウ配置を整えるルートビュー。
 struct ContentView: View {
     @ObservedObject var manager: BrewManager
 

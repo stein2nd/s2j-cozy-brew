@@ -2,6 +2,7 @@ import Foundation
 
 /// formulae.brew.sh カタログ JSON を `NSDictionary` 経由で安全にパースする (NSNumber → String)
 enum BrewCatalogAPIParsing {
+    /// Formula カタログ JSON から `Package` 一覧を組み立てる
     static func packagesFromFormulaCatalog(_ data: Data) throws -> [Package] {
         let rows = try jsonObjectArray(from: data)
         var packages: [Package] = []
@@ -13,6 +14,7 @@ enum BrewCatalogAPIParsing {
         return packages
     }
 
+    /// Cask カタログ JSON から `Package` 一覧を組み立てる
     static func packagesFromCaskCatalog(_ data: Data) throws -> [Package] {
         let rows = try jsonObjectArray(from: data)
         var packages: [Package] = []
@@ -24,6 +26,7 @@ enum BrewCatalogAPIParsing {
         return packages
     }
 
+    /// トップレベルがオブジェクト配列か検証して取り出す
     private static func jsonObjectArray(from data: Data) throws -> [[String: Any]] {
         let object = try JSONSerialization.jsonObject(with: data)
         guard let array = object as? [[String: Any]] else {
@@ -32,6 +35,7 @@ enum BrewCatalogAPIParsing {
         return array
     }
 
+    /// カタログ JSON の Formula 1 行を `Package` に変換する
     private static func parseFormulaRow(_ row: [String: Any]) -> Package? {
         guard let name = anyToString(row["name"]), !name.isEmpty else { return nil }
         let fullName = anyToString(row["full_name"]) ?? name
@@ -55,6 +59,7 @@ enum BrewCatalogAPIParsing {
         )
     }
 
+    /// カタログ JSON の Cask 1 行を `Package` に変換する
     private static func parseCaskRow(_ row: [String: Any]) -> Package? {
         let token = anyToString(row["token"])
         let name: String? = if let names = row["name"] as? [Any] {
@@ -77,6 +82,7 @@ enum BrewCatalogAPIParsing {
         )
     }
 
+    /// JSON 由来の任意型を表示用 `String` に正規化する
     static func anyToString(_ value: Any?) -> String? {
         switch value {
         case let string as String:
@@ -100,6 +106,7 @@ enum BrewCatalogAPIParsing {
         }
     }
 
+    /// 真偽値フィールドを `Bool` に変換する
     private static func anyToBool(_ value: Any?) -> Bool? {
         switch value {
         case let flag as Bool:
@@ -111,6 +118,7 @@ enum BrewCatalogAPIParsing {
         }
     }
 
+    /// ライセンス文字列または配列を 1 本の文字列にまとめる
     private static func anyToLicenseString(_ value: Any?) -> String? {
         switch value {
         case let string as String:

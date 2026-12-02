@@ -45,7 +45,7 @@ S2J CozyBrew (Swift Package 名: `s2j-cozy-brew`) は、AppKit で実装され�
 | サイドバー S2J | Source List 統合 | ✅ フェーズ2 (`SourceItem.group` 階層) |
 | About / License | GPL 系のオフライン表示 | ✅ S2J `AboutView` (SwiftUI ウィンドウ)。License / Acknowledgements はバンドル |
 | Settings / Homebrew 環境 | 設定確認・診断 | ✅ **A** Settings (⌘,) + **B** Homebrew 環境 ([ux_flows_spec §6](ux_flows_spec.md)) |
-| ローカライズ en/ja | 初期二言語 | ✅ `CozyBrewL10n` + `Localizable.strings` (主要 UI。メニュー等は一部英語) |
+| ローカライズ en/ja | 初期二言語 | ✅ システム優先言語に追従 (`CozyBrewL10n` + `Localizable.strings`。メニュー About 等・外部 SPM は一部英語) |
 | テスト (エクステンション) | UT / 統合 / UI | ✅ `swift test` + [testing_spec.md](testing_spec.md)。XCUITest はローカル |
 
 ### 2.2. 非機能要件 `{@overview:s2-2}`
@@ -74,6 +74,7 @@ S2J CozyBrew (Swift Package 名: `s2j-cozy-brew`) は、AppKit で実装され�
 ### 3.3. 国際化・ローカライズ `{@overview:s3-3}`
 
 * [COMMON_SPEC.md](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/COMMON_SPEC.md) に準拠します。
+* CozyBrew 固有: [security_spec.md §4.1](security_spec.md#41-ローカライズ-security_specs4-1) — `CozyBrewL10n` + en/ja `Localizable.strings`。macOS の **優先する言語** に自動追従 (`CFBundleLocalizations`、framework 内 locale 解決)。
 
 ### 3.4. コーディング規約 `{@overview:s3-4}`
 

@@ -10,7 +10,7 @@
 "sidebar.taps" = "Tap";
 "sidebar.formulae" = "Formula";
 "sidebar.casks" = "Cask";
-"sidebar.group.installed_packages" = "インストール済み";
+"sidebar.group.installed_packages" = "インストール済みパッケージ";
 "sidebar.group.catalog" = "カタログ";
 "app.navigation_title" = "CozyBrew";
 
@@ -48,10 +48,10 @@
 "detail.section.readme" = "README / 注意事項";
 "detail.section.brew_version" = "バージョン";
 "detail.section.installed_kegs" = "インストール済みバージョン";
-"detail.section.recursive_runtime" = "Recursive Runtime (実行時依存)";
-"detail.section.options" = "Options";
-"detail.section.analytics" = "Analytics";
-"detail.runtime.direct" = "direct";
+"detail.section.recursive_runtime" = "再帰的ランタイム依存";
+"detail.section.options" = "オプション";
+"detail.section.analytics" = "アナリティクス";
+"detail.runtime.direct" = "直接";
 "detail.section.status" = "状態";
 "detail.status.not_installed" = "未インストール";
 "detail.status.installed_update" = "インストール済み (更新あり)";
@@ -72,6 +72,7 @@
 "upgrade_all.overlay.title" = "すべてのパッケージをアップグレード中…";
 
 /* Doctor */
+"doctor.scanning" = "brew doctor を実行中…";
 "doctor.could_not_run" = "brew doctor を実行できませんでした";
 "doctor.no_warnings" = "警告はありません";
 "security.vulns_unavailable.title" = "brew vulns に非対応";
@@ -119,7 +120,7 @@
 "history.kind.upgrade" = "アップグレード";
 "history.kind.upgrade_all" = "一括アップグレード";
 "history.kind.tap" = "Tap";
-"history.kind.untap" = "untap";
+"history.kind.untap" = "Untap";
 "history.kind.migration" = "移行";
 
 /* Cakebrew migration */
@@ -134,7 +135,7 @@
 "settings.tab.general" = "一般";
 "settings.tab.migration" = "移行";
 "settings.tab.privacy" = "プライバシー";
-"settings.section.application" = "CozyBrew";
+"settings.section.application" = "アプリケーション";
 "settings.section.environment" = "環境";
 "settings.section.cakebrew" = "Cakebrew";
 "settings.app_version" = "バージョン";
@@ -169,10 +170,10 @@
 "environment.copy.config" = "設定をコピー";
 "environment.reveal_in_finder" = "Finder";
 "environment.open_terminal_config" = "ターミナルで brew config";
-"environment.show_warnings" = "メインウィンドウで Warnings を表示";
+"environment.show_warnings" = "メインウィンドウで警告を表示";
 "a11y.environment.refresh" = "環境情報を更新";
 "a11y.environment.terminal_config" = "ターミナルで brew config を開く";
-"a11y.environment.show_warnings" = "メインウィンドウで Warnings を表示";
+"a11y.environment.show_warnings" = "メインウィンドウで警告を表示";
 "a11y.environment.reveal" = "Finder で %@ を表示";
 
 /* Accessibility */

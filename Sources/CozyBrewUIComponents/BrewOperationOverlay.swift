@@ -14,6 +14,7 @@ struct BrewOperationOverlay: View {
     var footnote: String?
     var style: BrewOperationOverlayStyle = .blocking
 
+    /// 操作スタイルに応じた進行中オーバーレイを表示する
     var body: some View {
         switch style {
         case .blocking:
@@ -23,6 +24,7 @@ struct BrewOperationOverlay: View {
         }
     }
 
+    /// スピナーとタイトルを載せたカード UI
     private var progressCard: some View {
         VStack(spacing: 12) {
             ProgressView()
@@ -42,6 +44,7 @@ struct BrewOperationOverlay: View {
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
+    /// 画面全体を暗くして操作をブロックするオーバーレイ
     private var blockingOverlay: some View {
         ZStack {
             Color.black.opacity(0.25)
@@ -56,6 +59,7 @@ struct BrewOperationOverlay: View {
         .accessibilityAddTraits(.isModal)
     }
 
+    /// 管理者ダイアログを邪魔しない右上オーバーレイ
     private var passwordFriendlyOverlay: some View {
         VStack {
             HStack {

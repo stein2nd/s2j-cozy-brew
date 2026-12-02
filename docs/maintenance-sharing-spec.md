@@ -1,14 +1,14 @@
 # S2J CozyBrew — Issue `#21`: メンテナンス状態の共有 (`#22` vulns 軸を含む契約)
 
-> **状態:** **確定** (正本 `docs/`)。GitHub [#21](https://github.com/stein2nd/s2j-cozy-brew/issues/21)。  
+> **状態:** **確定**。契約・型・merge の **正本** は [s2j-maintenance-store `docs/maintenance-sharing-spec.md`](https://github.com/stein2nd/s2j-maintenance-store/blob/main/docs/maintenance-sharing-spec.md) (本ファイルは **ミラー**、リンク互換用)。GitHub [#21](https://github.com/stein2nd/s2j-cozy-brew/issues/21)。  
 > **関連:** [#22 `brew vulns`](brew-vulns-spec.md) — `slices.brew` に **初版から vulns フィールドを予約** し、手戻りを避ける。  
 > **表記:** 製品名は本文 **CozyBrew** (タイトルの S2J CozyBrew と同義)。用語・実装順は [docs_mod/README.md](../docs_mod/README.md)。
 
 ### 方針確定 (#21) `{@maintenance-sharing-spec:s-h001}`
 
-* **同一 Mac 上の S2J アプリ間で共有する「メンテナンス状態」の正本** は **App Group コンテナ** とする (状態マシンの実体 = コンテナ内 JSON の読み書き・バージョン遷移)。
+* **同一 Mac 上の S2J アプリケーション間で共有する「メンテナンス状態」の正本** は **App Group コンテナ** とする (状態マシンの実体 = コンテナ内 JSON の読み書き・バージョン遷移)。
 * 共有基盤の概念名・共有 SPM は **S2J Maintenance Store** (`S2JMaintenanceStore`) とする (§1.1)。
-* `maintenance-snapshot.json` は **スライス単位の主管** (`brew` / `npm` / `composer`) を持ち、friend アプリは **自分のスライスのみ** merge して書く。権限上は friend 同士 **対等**、操作の正本は **系ごとに分離** (§1.2、§5)。
+* `maintenance-snapshot.json` は **スライス単位の主管** (`brew` / `npm` / `composer`) を持ち、friend アプリケーションは **自分のスライスのみ** merge して書く。権限上は friend 同士 **対等**、操作の正本は **系ごとに分離** (§1.2、§5)。
 * 本文の **App Group ID、URL スキーム、一部型名** は引き続き調整余地あり。確定表は §1.1。
 
 ---
@@ -31,7 +31,7 @@
 | 区分 | 名称 | 備考 |
 | --- | --- | --- |
 | 概念 | **S2J Maintenance Store** | ユーザー向け説明、Issue 用 |
-| Swift Package / モジュール | **`S2JMaintenanceStore`** | 共有 SPM (将来 `s2j-maintenance-store` リポ) |
+| Swift Package / モジュール | **`S2JMaintenanceStore`** | [s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) |
 | App Group ID (案) | `group.com.s2j.maintenance` | Store 名と独立でよい |
 | コンテナ内ディレクトリ (案) | `S2JMaintenance/` | `…/Group Containers/<App Group ID>/S2JMaintenance/` |
 | スナップショットファイル | `maintenance-snapshot.json` | ルートは `MaintenanceSnapshot`、中身は `slices.*` |
@@ -41,9 +41,9 @@
 | `producer` (スライス内) | `"com.s2j.cozyBrew"` 等 | **スライスごと** (`brew` / `npm` / `composer`) |
 | Custom URL スキーム | `s2j-cozy-brew://` | 例: `…/open/security` (**仮**) |
 
-### 1.2. Friend アプリと書き込み契約 (v1) `{@maintenance-sharing-spec:s1-2}`
+### 1.2. Friend アプリケーションと書き込み契約 (v1) `{@maintenance-sharing-spec:s1-2}`
 
-**Friend** = 同一 Developer Team で **当該 App Group に参加** し、`S2JMaintenanceStore` の **`@_spi(S2JFriend)`** を利用する契約アプリ (v1: **CozyBrew** + **[S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager)**)。
+**Friend** = 同一 Developer Team で **当該 App Group に参加** し、`S2JMaintenanceStore` の **`@_spi(S2JFriend)`** を利用する契約アプリケーション (v1: **CozyBrew** + **[S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager)**)。
 
 | 対象 | CozyBrew | CLI Manager | 非 friend (v1) |
 | --- | --- | --- | --- |
@@ -53,7 +53,7 @@
 | `user-state.json` R/W | ○ | ○ | 不可 |
 | Custom URL 起動 | 提供元 / 受信 | 主に送信側 | 契約外 |
 
-CozyBrew と [S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager) は **ファイルに対する OS 権限は同型** (いずれも Group 内 R/W) だが、**アプリ契約でスライスを分離** します。他スライスを書き換える実装はバグとみなします (Merger の slice + Bundle ID ガード、§5.3)。
+CozyBrew と [S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager) は **ファイルに対する OS 権限は同型** (いずれも Group 内 R/W) だが、**アプリケーション契約でスライスを分離** します。他スライスを書き換える実装はバグとみなします (Merger の slice + Bundle ID ガード、§5.3)。
 
 | 主管 (鮮度、canonical) | 駆動元 |
 | --- | --- |
@@ -68,7 +68,7 @@ Apple の App Group は **メンバー間の共有コンテナ資格** であり
 | 層 | v1方針 | 備考 |
 | --- | --- | --- |
 | **OS (Entitlement)** | friend のみ Group **参加**。非 friend はコンテナ **不可視** (= Read も CUD も不可) | 最小権限・実装単純。Apple が推奨する「明示的メンバーリスト」に合致 |
-| **アプリ契約 (Store)** | friend は Merger で **担当スライスのみ** CUD。decode は全スライス Read | SPI + slice key。セキュリティ境界ではない |
+| **アプリケーション契約 (Store)** | friend は Merger で **担当スライスのみ** CUD。decode は全スライス Read | SPI + slice key。セキュリティ境界ではない |
 | **将来 (v1.1+)** | 非 friend に Read が必要なら **XPC ヘルパ** 等で Team ID / Bundle ID 検証のうえ **スナップショットのコピーを返す** | Group に非 friend を入れて「Read だけ」は **実現不能** に近い |
 
 **採用しない (v1):** 非 friend に App Group を付与して **SPI だけで CUD 禁止** と信じる設計 (コンテナ直たたきを防げない)。
@@ -83,7 +83,7 @@ Swift の **SPI はコンパイル時の公開範囲** であり、**サンド�
 | **Public** | `MaintenanceSnapshot` / 各スライス DTO の **decode**、コンテナパス、**read-only** ヘルパ、`MaintenanceUserState` |
 | **SPI 名** | **`@_spi(S2JFriend)`** — 短い **利用者 (first-party friend)** 軸。モジュール名の繰り返し (`…StoreSPI`) は避ける |
 | **SPI 配下** | `MaintenanceSnapshotMerger`、delta / fingerprint 算出、原子的書き込み |
-| **安定性** | SPI 名は **リネーム禁止** 前提で選ぶ。friend アプリは `@_spi(S2JFriend) import S2JMaintenanceStore` ([Swift SPI](https://www.swift.org/documentation/server/guides/libraries.spi.html)) |
+| **安定性** | SPI 名は **リネーム禁止** 前提で選ぶ。friend アプリケーションは `@_spi(S2JFriend) import S2JMaintenanceStore` ([Swift SPI](https://www.swift.org/documentation/server/guides/libraries.spi.html)) |
 | **代替 (規模が大きくなった場合)** | 同一 Package の第二プロダクト `S2JMaintenanceStoreFriend` に **Merger** を分離 (SPI 乱立より明確な場合) |
 
 `S2JMaintenanceAccess` は **ドキュメント上の節名** (friend 専用 API 束) として使ってよいが、**SPI リテラル名としては使いません** (型名と混同しやすい)。
@@ -109,7 +109,7 @@ Swift の **SPI はコンパイル時の公開範囲** であり、**サンド�
     user-state.json              # ユーザー acknowledged baseline (両アプリ対等 R/W)
 ```
 
-* **読取:** friend アプリは **`S2JMaintenanceStore` (Public)** でパス解決、decode。
+* **読取:** friend アプリケーションは **`S2JMaintenanceStore` (Public)** でパス解決、decode。
 * **書込:** `maintenance-snapshot.json` は friend が **`MaintenanceSnapshotMerger` (`@_spi(S2JFriend)`)** で **担当スライスのみ** merge (§5)。`user-state.json` は friend 同士が **対等** に R/W。
 
 ### 2.2. 状態マシンとしての解釈 `{@maintenance-sharing-spec:s2-2}`
@@ -120,10 +120,10 @@ CozyBrew 未起動でも **最後に書かれたスナップショットが状�
 | --- | --- |
 | **状態** | 直近の `maintenance-snapshot.json` + 参照される `user-state.json` |
 | **遷移** | 各系の成功 Refresh → **当該スライス** merge → 原子的 replace (`maintenance-snapshot.json` 全体ファイル) |
-| **観測** | 他アプリはファイル mtime、`slices.*.generatedAt`、`slices.brew.freshness.*At` 等を読む (プロセス間通知は v1必須ではない) |
+| **観測** | 他アプリケーションはファイル mtime、`slices.*.generatedAt`、`slices.brew.freshness.*At` 等を読む (プロセス間通知は v1必須ではない) |
 | **「新規」表示** | Refresh 由来の `delta` が canonical、staleness プローブは provisional (§1) |
 
-### 2.3. Entitlements (両アプリ) `{@maintenance-sharing-spec:s2-3}`
+### 2.3. Entitlements (両アプリケーション) `{@maintenance-sharing-spec:s2-3}`
 
 * 仮 App Group ID は §1.1。CozyBrew と [S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager) の **同一 Team、同一 Group ID** を契約条件とする。
 * 詳細な provisioning / sandbox 例外は、実装 Issue で追記 (本ドラフトでは ID の仮置きのみ)。
@@ -226,7 +226,7 @@ P1〜 P3で **App Group 前** に `MaintenanceSnapshotMerger` を検証するた
 
 ### 3.4. `MaintenanceUserState` (`user-state.json` v1) `{@maintenance-sharing-spec:s3-4}`
 
-friend アプリが **対等** に R/W する acknowledged baseline。スナップショットの `fingerprints` と対で使います。
+friend アプリケーションが **対等** に R/W する acknowledged baseline。スナップショットの `fingerprints` と対で使います。
 
 * **`schemaVersion`:** `1`
 * 書き込み: merge または置換 (実装は Store パッケージ)。**Merger とは別 API** (同時実行は §5.4)
@@ -257,7 +257,7 @@ friend アプリが **対等** に R/W する acknowledged baseline。スナッ�
 
 ## 4. fingerprint 算出 (`@_spi(S2JFriend)`) `{@maintenance-sharing-spec:s4}`
 
-同一ロジックを **friend アプリがコピーしません** (§1.4)。
+同一ロジックを **friend アプリケーションがコピーしません** (§1.4)。
 
 | 段階 | 置き場 |
 | --- | --- |
@@ -300,7 +300,7 @@ friend アプリが **対等** に R/W する acknowledged baseline。スナッ�
 
 | 項目 | 仕様 |
 | --- | --- |
-| 入口 | `@_spi(S2JFriend)` のみ。呼び出しは **friend アプリから Store 経由** (生のファイル直書き禁止) |
+| 入口 | `@_spi(S2JFriend)` のみ。呼び出しは **friend アプリケーションから Store 経由** (生のファイル直書き禁止) |
 | 1呼び出し | **`slice`** (`brew` / `npm` / `composer`) + **`axis`** (スライス内の更新単位。brew は `outdated` / `doctor` / `vulns`) + **当該軸の payload** |
 | アルゴリズム | 1. 現行 JSON を decode →2. 担当スライスのみ部分更新 →3. スライス `generatedAt` 更新 →4. 原子的 replace |
 | slice ガード | 呼び出し元 **Bundle ID** と slice の許可表 (§1.2) を Merger 内で検証。不一致は **エラー** (テストで固定) |

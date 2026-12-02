@@ -137,6 +137,7 @@ Uninstall / 単体 Upgrade は従来どおり直実行 (オーバーレイは Up
 * サイドバー: **Warnings** (トップレベル)、**Installed packages** グループ (Installed / Outdated)、**Taps**、**Catalog** グループ (Formulae / Casks)。`SourceItem.group` 階層 (`S2JSourceListAdapter`)
 * **Outdated** 選択時: ツールバー **Upgrade All** (確認ダイアログ → `brew upgrade --yes`)
 * **Warnings**: `brew doctor` の出力をパースして表示。起動時とタブ選択時に `refreshDoctorWarnings()`。Warning ブロック数をオレンジのバッジで表示。検索バーは非表示。ツールバー Refresh で再実行。
+  * **ローカライズ:** タブ名・空状態・ロード中は `CozyBrewL10n`。本文 (前置き・見出し・箇条書き) は **Homebrew が返す英語テキストをそのまま表示** (`BrewDoctorParser` → `DoctorWarningsView`)。`Localizable.strings` の対象外。
 * **それ以外のセクション**: ツールバー Refresh は `BrewManager.refreshApplicationState()` (`brew update` → インストール済み、Outdated 再取得、`isLoading` で一覧にスピナー)。ターミナルで行った Cask Upgrade 後の Outdated 反映に使う。
 * S2J Source List を用いた分類表示
 * 選択に応じてコンテンツエリアを切り替え
@@ -192,7 +193,7 @@ Uninstall / 単体 Upgrade は従来どおり直実行 (オーバーレイは Up
   2. **`brew --version`**
   3. **`brew config`** — 等幅テキスト、全文コピー
   4. **主要パス** — `brew --prefix` 等から得た prefix / Cellar / Repository (Finder 表示・クリップボード)
-  5. **Cozy Brew データ** — 操作履歴ストア、キャッシュの場所、アプリバンドルパス (サポート用)
+  5. **Cozy Brew データ** — 操作履歴ストア、キャッシュの場所、アプリケーション・バンドルパス (サポート用)
   6. **ショートカット** — ターミナルで `brew config` を開く、**Warnings** タブに (`brew doctor`)
 * **アクセシビリティ:** コピー、Finder、ターミナルボタンに `accessibilityLabel` ([security_spec.md §4](security_spec.md))。
 

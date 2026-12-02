@@ -40,7 +40,7 @@
 
 **完了条件列:** 100% 到達用チェックリスト。`[x]` = 満たし済み、`[ ]` = 未。各§のアンカーが正本。実装％は当該§の `[x]` 数 ÷ 全項目数 ([§ゲート外](#status-gates) を除く)。
 
-## 機能一覧 `{@status:s-features}`
+## 機能一覧 `{@status:s-h005}`
 
 | 機能名 | 実装済み/未実装 | 実装％ | 完了条件 (100%) |
 | --- | --- | --- | --- |
@@ -51,7 +51,7 @@
 | CozyBrewApp ターゲット (Must) | 実装済み | 100 | [§App ターゲット](#status-app) (6/6) |
 | 日常 brew GUI (Must) | 実装済み | 100 | [§brew GUI](#status-brew-gui) (8/8) |
 | CozyBrewUIComponents | 実装済み | 100 | [§UI コンポーネント](#status-ui) (9/9) |
-| CI ・ローカル品質 | 実装済み | 100 | [§CI・品質](#status-s-status-ci) (9/9) |
+| CI、ローカル品質 | 実装済み | 100 | [§CI・品質](#status-s-status-ci) (9/9) |
 | ローカライズ・アクセシビリティ | 実装済み | 100 | [§ローカライズ・アクセシビリティ](#status-l10n-a11y) (4/4) |
 | テストエクステンション (UI / 統合) | 実装済み | 100 | [§テスト拡張](#status-quality-ui) (4/4) |
 | プロダクトゴール (Should) | 実装済み | 100 | [§プロダクト Should](#status-should-product) (7/7) |
@@ -67,7 +67,7 @@
 
 [s2j-about-window `docs/status.md`](https://github.com/stein2nd/s2j-about-window/blob/main/docs/status.md) 同型。検証は `npm run test:local:macOS` / GitHub Actions (`swift-test.yml`、`docs-lint.yml`、`swift-quality.yml`) を正本とする。
 
-### 仕様・ドキュメント `{@status:s-status-spec-docs}`
+### 仕様・ドキュメント `{@status:s-h007}`
 
 * [x] [specs.md](specs.md) 索引
 * [x] [status.md](status.md) 実装状況の入口と本チェックリスト
@@ -79,7 +79,7 @@
 * [x] [brew-vulns-spec.md](brew-vulns-spec.md) (Issue [#22](https://github.com/stein2nd/s2j-cozy-brew/issues/22)、`brew vulns`)
 * [x] [maintenance-sharing-spec.md](maintenance-sharing-spec.md) (Issue [#21](https://github.com/stein2nd/s2j-cozy-brew/issues/21)、Maintenance Store)
 
-### Maintenance Store & brew vulns (Issue #21 / #22) `{@status:s-status-issue-21-22}`
+### Maintenance Store & brew vulns (Issue #21 / #22) `{@status:s-h008}`
 
 正本: [brew-vulns-spec.md](brew-vulns-spec.md)、[maintenance-sharing-spec.md](maintenance-sharing-spec.md)。**手戻り最小化の実装順 (P0– P5)** は [docs_mod/README.md](../docs_mod/README.md) と [maintenance-sharing-spec §8](maintenance-sharing-spec.md) と対応します。
 
@@ -117,16 +117,17 @@
 
 **P4: App Group 本番ストア**
 
-* [x] App Group Entitlement + `S2JMaintenanceStore` (friend: CozyBrew + [CLI Manager](https://github.com/stein2nd/s2j-cli-manager)) — CozyBrew 側 SPM、Entitlement 済み。CLI Manager は別途
+* [x] App Group Entitlement + `S2JMaintenanceStore` (friend: CozyBrew + [CLI Manager](https://github.com/stein2nd/s2j-cli-manager)) — Store は [s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) pin、署名済みビルドに Group 反映
 * [x] Public decode による `maintenance-snapshot.json` 読取
 * [x] Custom URL 受信 (仮スキーム §1.1) — 少なくとも `…/open/security`
+* [x] 手順・検証: [apple-developer-app-group-setup.md](apple-developer-app-group-setup.md)、`lint:maintenance-app-group` / `verify:maintenance-app-group`
 
 **P5: user-state**
 
 * [x] `MaintenanceUserState` / `user-state.json` R/W (§3.4)
 * [x] brew 系 acknowledged + fingerprint 連携 (CozyBrew UI)
 
-### Swift Package 基盤 (Must) `{@status:s-status-spm-base}`
+### Swift Package 基盤 (Must) `{@status:s-swift-package-must}`
 
 正本: [architecture.md](architecture.md)、[Package.swift](../Package.swift)
 
@@ -134,11 +135,12 @@
 * [x] `Package.resolved` と Xcode 側 pin をコミット同期
 * [x] `npm run swift:ncu` / `swift:install` ([`scripts/swift-deps.sh`](../scripts/swift-deps.sh))
 * [x] `npm run version:sync` / `version:check` / `version:bump-build`
-* [x] `npm run lint:swift` (xcodegen → SwiftLint / SwiftFormat / Periphery)
+* [x] `npm run lint:swift` (xcodegen → `lint:maintenance-app-group` → SwiftLint / SwiftFormat / Periphery)
+* [x] `lint:maintenance-app-group` / `verify:maintenance-app-group` ([apple-developer-app-group-setup.md](apple-developer-app-group-setup.md))
 * [x] `project.yml` + `npm run xcode:generate`
 * [x] 外部 SPM: `s2j-source-list` / `s2j-about-window` (`main` 追従)
 
-### CozyBrewCore (Must) `{@status:s-status-core}`
+### CozyBrewCore (Must) `{@status:s-cozybrewcore-must}`
 
 正本: [brew_integration_spec.md](brew_integration_spec.md)
 
@@ -148,7 +150,7 @@
 * [x] `BrewResult`
 * [x] `BrewBinaryLocatorTests` / `BrewProcessTests`
 
-### CozyBrewService (Must) `{@status:s-status-service}`
+### CozyBrewService (Must) `{@status:s-cozybrewservice-must}`
 
 正本: [models_spec.md](models_spec.md)、[SPEC.md §11.1.3](SPEC.md)
 
@@ -161,7 +163,7 @@
 * [x] `brew services` 操作 ([brew_integration_spec.md](brew_integration_spec.md))
 * [x] Service ユニットテスト (Models / Cache / Catalog / doctor 等)
 
-### CozyBrewApp ターゲット (Must) `{@status:s-status-app}`
+### CozyBrewApp ターゲット (Must) `{@status:s-cozybrewapp-must}`
 
 * [x] `BrewNotAvailableView` + opt-in 自動インストール ([ux_flows_spec.md](ux_flows_spec.md) §1)
 * [x] About / License / Acknowledgements ([design_spec.md](design_spec.md)、S2J `AboutView` + `Window(id: about-cozy-brew)`)
@@ -171,7 +173,7 @@
 * [x] `MARKETING_VERSION` / `buildNumber` → `Info.plist`
 * [x] Ack 生成 (`ack:doctor` / `ack:generate`、Release `.app` 前提)
 
-### 日常 brew GUI (Must) `{@status:s-status-brew-gui}`
+### 日常 brew GUI (Must) `{@status:s-brew-gui-must}`
 
 正本: [ux_flows_spec.md](ux_flows_spec.md)、[overview §2.1.1](overview.md)
 
@@ -187,7 +189,7 @@
 * [x] Formulae/Casks カタログページ分割
 * [x] `brew doctor` Warnings + バッジ
 
-### CozyBrewUIComponents `{@status:s-status-ui}`
+### CozyBrewUIComponents `{@status:s-cozybrewuicomponents}`
 
 * [x] `MainWindowView` (`NavigationSplitView`、カタログ・検索)
 * [x] `S2JSourceListAdapter` / `CozyBrewSourceListSidebar`
@@ -199,7 +201,7 @@
 * [x] S2J Source List **フェーズ2** (`SourceItem.group`: Installed packages / Catalog)
 * [x] **Upgrade All** 確認 UI (Outdated 時ツールバー + `confirmationDialog` → `BrewManager.upgradeAll`)
 
-### CI、ローカル品質 `{@status:s-status-ci}`
+### CI、ローカル品質 `{@status:s-ci}`
 
 * [x] `.github/workflows/swift-test.yml` (`swift test`、release ビルド artifact)
 * [x] `.github/workflows/docs-lint.yml`
@@ -211,23 +213,24 @@
 * [x] CI で `npm run lint:swift`
 * [x] CI で `npm run version:check`
 
-### ローカライズ・アクセシビリティ `{@status:s-status-l10n-a11y}`
+### ローカライズ・アクセシビリティ `{@status:s-h016}`
 
 正本: [security_spec.md](security_spec.md)、[SPEC.md §11.3.1](SPEC.md)
 
 * [x] `Localizable.strings` (en) — `Sources/CozyBrewUIComponents/Resources/en.lproj/Localizable.strings`
 * [x] `Localizable.strings` (ja) — `Sources/CozyBrewUIComponents/Resources/ja.lproj/Localizable.strings`
-* [x] 主要 UI のローカライズ適用 (`CozyBrewL10n`、サイドバー/一覧/詳細/Install/Upgrade All/brew 未導入)
+* [x] 主要 UI のローカライズ適用 (`CozyBrewL10n`、サイドバー/一覧/詳細/Install/Upgrade All 等)
+* [x] macOS **優先する言語** への追従 (`CFBundleLocalizations`、`CozyBrewL10n` の locale 解決 — [security_spec.md §4.1](security_spec.md#41-ローカライズ-security_specs4-1))
 * [x] VoiceOver / アクセシビリティ — ツールバー、検索、一覧行、操作ボタン、オーバーレイ、Install フローに `accessibilityLabel` 等
 
-### テストエクステンション (UI / 統合) `{@status:s-status-quality-ui}`
+### テストエクステンション (UI / 統合) `{@status:s-ui}`
 
 * [x] Core / Service ユニットテスト (現状の主テスト、`BrewInfoTextParserTests` / `BrewTapInfoTests` 含む)
 * [x] UI テスト (macOS) — `Tests/CozyBrewUITests/` (起動・ウィンドウスモーク、ローカル `xcodebuild test`)
 * [x] brew 連携の統合テスト — `BrewServiceIntegrationTests` + [testing_spec.md](testing_spec.md) で CI 範囲を明文化
 * [x] UI スナップショット — `UISnapshotRenderTests` (ビットマップ/レイアウトメトリクス、CI の `swift test`)
 
-### プロダクトゴール (Should) `{@status:s-status-should-product}`
+### プロダクトゴール (Should) `{@status:s-should}`
 
 正本: [overview.md §2.1](overview.md) (ゴール列)
 
@@ -240,7 +243,7 @@
 * [x] untap 確認に `brew tap-info --json` 要約 (`BrewTapInfo` / `tapRemovalSummary`)
 * [x] Cakebrew 設定移行 — `CakebrewMigration` 検出シート + 履歴取り込み
 
-## ゲート外・任意 `{@status:s-status-gates}`
+## ゲート外・任意 `{@status:s-h019}`
 
 **100% 分母外** (未完了でも `Must` 100% は維持)。
 
@@ -258,7 +261,7 @@
 
 ---
 
-## 全体スナップショット (カテゴリー別) `{@status:s-h005}`
+## 全体スナップショット (カテゴリー別) `{@status:s-h020}`
 
 [SPEC.md §11.4](SPEC.md) と同期 (2026-11-22時点)。完了条件の機械集計は [§100% チェックリスト](#status-s100) を参照。
 
@@ -270,7 +273,7 @@
 | CozyBrewUIComponents | 100% | サイドバー フェーズ2階層、`InstallFlowView`、`Upgrade All` 確認 |
 | CozyBrewApp Target | 100% | About、brew 未導入ガイド、App Icon |
 | テストコード | 100% | SPM UT + 統合 + UI レンダリング。XCUITest はローカル |
-| ローカライズ | 100% | `CozyBrewL10n` + en/ja `Localizable.strings` |
+| ローカライズ | 100% | `CozyBrewL10n` + en/ja `Localizable.strings` (システム優先言語) |
 | CI/CD | 100% | `swift-test` + `docs-lint` + `swift-quality` (`version:check` / `lint:swift`、Periphery は Release + IndexStore) |
 | Xcode プロジェクト | 100% | XcodeGen、署名用土台 |
 
@@ -278,7 +281,7 @@
 
 ---
 
-## 機能スナップショット `{@status:s-h006}`
+## 機能スナップショット `{@status:s-h021}`
 
 | 領域 | 状態 | メモ |
 | --- | --- | --- |
@@ -302,7 +305,7 @@
 
 ---
 
-## 進行中の focus (短期) `{@status:s-h007}`
+## 進行中の focus (短期) `{@status:s-focus}`
 
 [SPEC.md §12.1](SPEC.md) と同期。優先は上から検討。
 
@@ -318,7 +321,7 @@
 
 ---
 
-## 直近までに完了したもの (参考) `{@status:s-h008}`
+## 直近までに完了したもの (参考) `{@status:s-h023}`
 
 詳細は [CHANGELOG.md](../CHANGELOG.md) / [SPEC.md §11.1](SPEC.md) を参照。
 
@@ -333,7 +336,7 @@
 
 ---
 
-## 関連リンク `{@status:s-h009}`
+## 関連リンク `{@status:s-h024}`
 
 * [specs.md](specs.md) — 仕様書一覧
 * [dependency_updates.md](dependency_updates.md) — 依存更新・リリースチェックリスト

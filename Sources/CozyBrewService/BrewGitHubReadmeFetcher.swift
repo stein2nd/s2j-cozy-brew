@@ -2,6 +2,7 @@ import Foundation
 
 /// GitHub ホームページ URL から README を取得 (フォールバック)
 public enum BrewGitHubReadmeFetcher {
+    /// ホームページ URL が GitHub リポジトリなら README 本文を返す
     public static func fetch(homepage: String?) async -> String? {
         guard let homepage,
               let repo = GitHubRepositoryReference.parse(homepage: homepage)
@@ -37,11 +38,13 @@ public enum BrewGitHubReadmeFetcher {
     }
 }
 
+/// GitHub リポジトリ URL の owner / name / ブランチ
 struct GitHubRepositoryReference {
     let owner: String
     let name: String
     let branch: String
 
+    /// `https://github.com/...` 形式のホームページ URL を分解する
     static func parse(homepage: String) -> GitHubRepositoryReference? {
         let trimmed = homepage.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let components = URLComponents(string: trimmed), components.host?.contains("github.com") == true else {

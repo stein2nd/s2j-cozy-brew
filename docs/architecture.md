@@ -29,8 +29,8 @@
   * SPM の推奨: `npm run swift:ncu` で確認 → `npm run swift:ncu:update` で最新化 → `swift build` で確認。
   * 現在は `Package.swift` で各リポジトリの `main` を参照し、確定 revision は `Package.resolved` に記録します。
   * サイドバー利用時は **`s2j-source-list` v2.0.14以降** を前提とします (SwiftUI の選択警告を修正。詳細は [dependency_updates.md](dependency_updates.md))。
-  * ローカル Swift lint: `npm run lint:swift` (先頭で `npm run xcode:generate` を実行。Periphery は PATH 依存。CI の導入手順は [dependency_updates.md §Periphery](dependency_updates.md#periphery-ローカル-vs-ci) / `swift-quality.yml`)。
-  * ローカライズ: `CozyBrewL10n` + `Resources/{en,ja}.lproj/Localizable.strings` (CozyBrewUIComponents、`Package.swift` `resources:`)。
+  * ローカル Swift lint: `npm run lint:swift` (`xcode:generate` → `lint:maintenance-app-group` → SwiftLint / SwiftFormat / Periphery。Periphery は PATH 依存。CI は [dependency_updates.md §Periphery](dependency_updates.md#periphery-ローカル-vs-ci) / `swift-quality.yml`)。
+  * ローカライズ: `CozyBrewL10n` + `Resources/{en,ja}.lproj/Localizable.strings` (CozyBrewUIComponents)。実行時は `Locale.preferredLanguages` と framework の `bundle.localizations` を突き合わせて解決。アプリケーション `Info.plist` は `CFBundleLocalizations` (`en`,`ja`)。正本は [security_spec.md §4.1](security_spec.md#41-ローカライズ-security_specs4-1)。
 
 ---
 
@@ -42,22 +42,34 @@
 ├─ README.md
 ├─ Package.swift  # Swift Package 定義
 ├─ Package.resolved  # 依存関係解決結果
-├─ package.json  # Docs Linter 設定
+├─ package.json
 ├┬─ docs/  # ドキュメント類
-│├─ specs.md  # 仕様の起点
-│├─ overview.md
+│├─ apple-developer-app-group-setup.md
 │├─ architecture.md
 │├─ brew_integration_spec.md
-│├─ models_spec.md
-│├─ ux_flows_spec.md
-│├─ security_spec.md
+│├─ brew-vulns-spec.md
+│├─ dependency_updates.md
 │├─ design_spec.md
-│└─ SPEC.md  # 実装状況サマリ・Backlog 等
-├┬─ tools/
-│└─ docs-linter  # Git サブモジュール『Docs Linter』
+│├─ maintenance-sharing-spec.md
+│├─ models_spec.md
+│├─ overview.md
+│├─ security_spec.md
+│├─ SPEC_STRUCTURE.md
+│├─ SPEC.md  # 実装状況サマリ・Backlog 等
+│├─ specs.md  # 仕様の起点
+│├─ status.md
+│├─ ux_flows_spec.md
+│└─ testing_spec.md
 ├┬─ scripts/
+│├─ apply-heading-tags.py
+│├─ install-applications.sh
+│├─ release-milestones.sh
+│├─ spm-pin-diff.sh
+│├─ swift-deps.sh
+│├─ sync-app-version.mjs
 │├─ test-local_macOS.sh
-│└─ test-local.sh
+│├─ test-local.sh
+│└─ verify-maintenance-app-group.sh
 ├┬─ CozyBrew.xcodeproj  # Xcode プロジェクト (XcodeGen で生成済み)
 │├─ project.pbxproj
 │└┬─ project.xcworkspace/
@@ -71,13 +83,17 @@
 │　　└┬─ xcschemes/
 │　　　└─ CozyBrewApp.xcscheme
 ├┬─ CozyBrewApp/  # アプリケーション・プロジェクト (SwiftUI App Target `CozyBrew.app`)
-│├─ CozyBrewApp.swift  # アプリケーション・エントリーポイント (Homebrew 未検出時のインストール・フロー含む)
+│├─ CozyBrewApp.entitlements  # アプリケーション・リソース
+│├─ ContentView.swift  # ルートビュー
 │├─ CozyBrewAbout.swift  # S2J `AboutView` 用本文・リソース名
-│├─ CozyBrewApp.entitlements  # アプリケーション・リソース (作成済み)
-│├─ ContentView.swift  # メイン・コンテンツ・ビュー
-│├─ Info.plist  # アプリケーション・リソース (作成済み)
-│└┬─ Assets.xcassets/  # アプリケーション・リソース (作成済み)
-│　├┬─ AppIcon.appiconset
+│├─ CozyBrewApp.swift  # アプリケーション・エントリーポイント (Homebrew 未検出時のインストール・フロー含む)
+│├─ Info.plist  # アプリケーション・リソース
+│├┬─ Resources/
+││├─ ACKNOWLEDGEMENTS.md
+││├─ AppIcon-source.jpg
+││└─ LICENSE.txt
+│└┬─ Assets.xcassets/  # アプリケーション・リソース
+│　├┬─ AppIcon.appiconset/
 │　│└─ Contents.json
 │　└─ Contents.json
 ├┬ Sources/  # Swift Package ソースコード
@@ -85,48 +101,64 @@
 ││├─ BrewBinaryLocator.swift  # brew バイナリ検出 (Apple Silicon/Intel 対応)
 ││├─ BrewInstaller.swift  # Homebrew インストール補助
 ││├─ BrewProcess.swift  # 非同期 brew コマンド実行ラッパー
-││└─ BrewResult.swift  # 実行結果の型定義
+││├─ BrewResult.swift  # 実行結果の型定義
+││└─ S2JMaintenanceStoreExport.swift
 │├┬─ CozyBrewService/  # サービス・モジュール (モデル、ViewModel、キャッシュ)
-││├─ BrewCache.swift  # JSON キャッシュ機構 (TTL 対応)
-││├─ BrewManager.swift  # ObservableObject ViewModel (パッケージ管理、`refreshApplicationState`)
-││├─ BrewManager+PackageInfo.swift  # `packageInfo` / `brew info` 補完
-││├─ BrewManager+TapAndMigration.swift  # tap/untap、tap-info 要約、Cakebrew 移行、操作履歴記録
-││├─ BrewEnvironmentInfo.swift  # `brew config` 等の環境スナップショット取得
-││├─ CozyBrewAppSettings.swift  # アプリ Settings 用 `UserDefaults`
-││├─ BrewInfoTextParser.swift / BrewTapInfo.swift  # 詳細表示・untap 確認の CLI テキスト・JSON 補完
-││├─ FormulaDecoding.swift  # `Formula` の JSON デコード補助
-││├─ BrewCaskTerminalFallback.swift / BrewUserMessage.swift  # Cask 失敗・ターミナル委譲
-││├─ BrewCatalog.swift / BrewFormulaeAPIClient.swift  # formulae.brew.sh カタログ
-││├─ BrewDoctorParser.swift  # `brew doctor` パース
-││├─ BrewOperationHistory.swift  # 操作履歴 JSON 永続化
-││├─ CakebrewMigration.swift  # Cakebrew plist 検出・履歴取り込み
-││├─ BrewGitHubReadmeFetcher.swift  # 詳細 README フォールバック
-││└─ Models.swift  # Formula、Cask、Tap、Package モデル定義
+││├─ BrewCache.swift
+││├─ BrewCaskTerminalFallback.swift
+││├─ BrewCatalog.swift
+││├─ BrewCatalogAPIParsing.swift
+││├─ BrewDoctorParser.swift
+││├─ BrewEnvironmentInfo.swift
+││├─ BrewFormulaeAPIClient.swift
+││├─ BrewGitHubReadmeFetcher.swift
+││├─ BrewInfoTextParser.swift
+││├─ BrewMaintenanceSnapshotCoordinator.swift
+││├─ BrewManager.swift
+││├─ BrewManager+MaintenanceAndSecurity.swift
+││├─ BrewManager+PackageInfo.swift
+││├─ BrewManager+TapAndMigration.swift
+││├─ BrewOperationHistory.swift
+││├─ BrewTapInfo.swift
+││├─ BrewUserMessage.swift
+││├─ BrewVulnsModels.swift
+││├─ BrewVulnsParser.swift
+││├─ BrewVulnsSummary.swift
+││├─ CakebrewMigration.swift
+││├─ CozyBrewAppSettings.swift
+││├─ FormulaDecoding.swift
+││├─ JSONLenient.swift
+││├─ Models.swift
+││└─ PackageText.swift
 │└┬─ CozyBrewUIComponents/  # UI コンポーネント・モジュール
-│　├─ MainWindowView.swift  # メイン・ウィンドウ (macOS 15.0+)
-│　├─ S2JSourceListAdapter.swift  # S2J Source List 橋渡し (サイドバー)
-│　├─ BrewOperationOverlay.swift  # Upgrade 等のオーバーレイ
-│　├─ BrewAlertView.swift  # エラー表示
-│　├─ CozyBrewL10n.swift  # ローカライズ
 │　├─ Resources/  # en/ja Localizable.strings
-│　├─ InstallFlowView.swift  # Install 確認シート
-│　├─ ProductShouldViews.swift  # History 一覧・Cakebrew 移行シート
-│　├─ InstallProgressView.swift  # インストール進捗表示
-│　├─ CozyBrewSettingsView.swift  # Settings (⌘,、`CozyBrewAppSettings`)
+│　├─ BrewAlertView.swift  # エラー表示
 │　├─ BrewEnvironmentView.swift  # Homebrew 環境 (read-only、`brew config` 等)
+│　├─ BrewOperationOverlay.swift  # Upgrade 等のオーバーレイ
+│　├─ BrewTerminalLauncher.swift
+│　├─ BrewUpgradeTerminalFallbackView.swift
+│　├─ CozyBrewL10n.swift  # ローカライズ
+│　├─ CozyBrewSettingsView.swift  # Settings (⌘,、`CozyBrewAppSettings`)
+│　├─ InstallFlowView.swift  # Install 確認シート
+│　├─ InstallProgressView.swift  # インストール進捗表示
+│　├─ MainWindowView.swift  # メイン・ウィンドウ (macOS 15.0+)
 │　├─ PackageDetailView.swift  # パッケージ詳細 (`brew info` セクション + README / caveats)
 │　├─ PackageRowView.swift  # パッケージ一覧の行表示
 │　├─ PackageUpgradeFailurePanel.swift  # Upgrade 失敗 UI (行下)
-│　├─ BrewUpgradeTerminalFallbackView.swift / BrewTerminalLauncher.swift
+│　├─ ProductShouldViews.swift  # History 一覧・Cakebrew 移行シート
+│　└─ S2JSourceListAdapter.swift  # S2J Source List 橋渡し (サイドバー)
 └┬─ Tests/
-　├─ CozyBrewCoreTests/ / CozyBrewServiceTests/ (`BrewServiceIntegrationTests`)
-　├─ CozyBrewUIComponentsTests/ (`UISnapshotRenderTests`)
-　└─ CozyBrewUITests/  # Xcode UI テスト ([testing_spec.md](testing_spec.md))
+　├─ CozyBrewCoreTests/
+　├─ CozyBrewServiceTests/
+　├─ CozyBrewUIComponentsTests/
+　├─ CozyBrewUITests/
+　└─ Fixtures/
 ```
 
 **依存パッケージ** (Package.swift で定義)
-* `s2j-source-list` - サイドバー実装用 (GitHub から取得)
 * `s2j-about-window` - About ウィンドウ実装用 (GitHub から取得)
+* `s2j-source-list` - サイドバー実装用 (GitHub から取得)
+* `s2j-maintenance-store` (GitHub から取得)
 
 ---
 

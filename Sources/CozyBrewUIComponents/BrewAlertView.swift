@@ -7,6 +7,7 @@ public struct BrewAlertView: View {
     let rawLog: String?
     let onDismiss: () -> Void
 
+    /// エラー表示のタイトル・メッセージと閉じる処理を受け取る
     public init(
         title: String,
         message: String,
@@ -19,6 +20,7 @@ public struct BrewAlertView: View {
         self.onDismiss = onDismiss
     }
 
+    /// 画面のレイアウトと子ビューを組み立てる
     public var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {

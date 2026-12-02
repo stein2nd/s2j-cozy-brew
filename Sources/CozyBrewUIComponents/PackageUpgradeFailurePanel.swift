@@ -12,6 +12,7 @@ struct PackageUpgradeFailurePanel: View {
         return BrewCaskTerminalFallback.suggestsTerminalFallback(stderr: stderr, packageType: package.type)
     }
 
+    /// アップグレード失敗メッセージとターミナル案内を表示する
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Label(CozyBrewL10n.upgradeFailed, systemImage: "exclamationmark.triangle.fill")

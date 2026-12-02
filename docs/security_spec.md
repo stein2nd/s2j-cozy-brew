@@ -39,8 +39,21 @@
 
 ### 4.1. ローカライズ `{@security_spec:s4-1}`
 
-* 初期ロケール: 英語 (en) / 日本語 (ja)
-* `Localizable.strings` (en / ja) を `CozyBrewUIComponents/Resources` に配置済み (`CozyBrewL10n`)。`Localizable.stringsdict` は未。
+**対応言語:** 英語 (`en`) / 日本語 (`ja`)。開発言語・フォールバックは `en` (`Package.swift` `defaultLocalization`、`CFBundleDevelopmentRegion`)。
+
+**リソース:** `Sources/CozyBrewUIComponents/Resources/{en,ja}.lproj/Localizable.strings`。アプリケーション UI 文言は `CozyBrewL10n` 経由で参照 (ハードコード文字列は Backlog)。`Localizable.stringsdict` は未。
+
+**システム連動 (macOS):**
+
+| 項目 | 実装 |
+| --- | --- |
+| ユーザー設定 | **システム設定 → 一般 → 言語と地域 → 優先する言語** (`Locale.preferredLanguages`) |
+| アプリケーション宣言 | `project.yml` → `CozyBrewApp` `Info.plist`: `CFBundleLocalizations` (`en`,`ja`)、`CFBundleAllowMixedLocalizations: true` (外部 SPM 等との混在) |
+| 解決ロジック | `CozyBrewL10n` が `CozyBrewUIComponents` の `Bundle` に対し、優先言語と `bundle.localizations` の交差から `Locale` を決め、`String(localized:bundle:locale:)` で `Localizable.strings` を読む |
+| ビルド形態 | SPM (`swift test`): `Bundle.module`。Xcode / XcodeGen framework: `Bundle(for: BundleLocator.self)` (いずれも同一 framework 内の `*.lproj`) |
+
+**未対応、Backlog:** メニューバー About 等の `CozyBrewApp` 直書き英語、`s2j-source-list` / `s2j-about-window` の文言、複数形 (`stringsdict`)。
+
 * [COMMON_SPEC.md](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/COMMON_SPEC.md) に準拠します。
 
 ### 4.2. VoiceOver `{@security_spec:s4-2}`

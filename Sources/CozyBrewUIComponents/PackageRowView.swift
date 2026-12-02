@@ -9,6 +9,7 @@ public struct PackageRowView: View {
     let onUninstall: (() -> Void)?
     let onUpgrade: (() -> Void)?
 
+    /// 行に表示するパッケージと各操作コールバックを受け取る
     public init(
         package: Package,
         brewServiceStatus: String? = nil,
@@ -23,6 +24,7 @@ public struct PackageRowView: View {
         self.onUpgrade = onUpgrade
     }
 
+    /// パッケージ名・バッジ・操作ボタンを1行に並べる
     public var body: some View {
         let displayName = String(package.name)
         let displayDesc = package.desc.map { String($0) }

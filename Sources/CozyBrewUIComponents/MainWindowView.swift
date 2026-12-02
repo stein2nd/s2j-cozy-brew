@@ -1,3 +1,4 @@
+// swiftlint:disable file_length
 import AppKit
 import CozyBrewService
 import SwiftUI
@@ -12,10 +13,12 @@ public struct MainWindowView: View {
     @State private var showsCakebrewMigration = false
     @State private var cakebrewLegacy: CakebrewLegacyPreferences?
 
+    /// 画面全体で参照する BrewManager を受け取る
     public init(manager: BrewManager) {
         self.manager = manager
     }
 
+    /// 分割サイドバーと詳細、ツールバー、移行シートを組み立てる
     public var body: some View {
         NavigationSplitView {
             CozyBrewSourceListSidebar(adapter: sourceListAdapter, manager: manager)
@@ -166,6 +169,7 @@ public struct MainWindowView: View {
         )
     }
 
+    /// 確認後に全 outdated パッケージの一括アップグレードを実行する
     private func performUpgradeAll() async {
         isUpgradingAll = true
         upgradeAllErrorMessage = nil
@@ -189,10 +193,12 @@ public enum SidebarItem: String, CaseIterable, Identifiable, Sendable {
     case formulae = "Formulae"
     case casks = "Casks"
 
+    /// サイドバー項目の一意識別子
     public var id: String {
         rawValue
     }
 
+    /// サイドバーに表示する SF Symbol 名
     public var icon: String {
         switch self {
         case .warnings: "exclamationmark.triangle.fill"
@@ -206,6 +212,7 @@ public enum SidebarItem: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// サイドバーに表示するローカライズ済みタイトル
     public var localizedTitle: String {
         switch self {
         case .warnings: CozyBrewL10n.sidebarWarnings
@@ -228,6 +235,7 @@ struct ContentAreaView: View {
     @State private var searchText: String = ""
     @State private var selectedPackage: Package?
 
+    /// 画面のレイアウトと子ビューを組み立てる
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
@@ -427,6 +435,7 @@ struct PackageListView: View {
         return manager.sortedForDisplay(annotated)
     }
 
+    /// 画面のレイアウトと子ビューを組み立てる
     var body: some View {
         VStack(spacing: 0) {
             if isCatalogSidebar, !isSearchActive {
@@ -530,6 +539,7 @@ struct PackageListView: View {
         }
     }
 
+    /// カタログ一覧の1行（行タップ・失敗パネル付き）
     private func catalogPackageRow(_ package: Package) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             PackageRowView(
@@ -565,6 +575,7 @@ struct PackageListView: View {
         }
     }
 
+    /// 指定パッケージに対するアップグレード失敗 UI を出すか
     private func showsUpgradeFailure(for package: Package) -> Bool {
         guard upgradeErrorMessage != nil,
               let failed = upgradeFailurePackage,
@@ -582,6 +593,7 @@ struct PackageListView: View {
         return "No packages found"
     }
 
+    /// 一覧から単一パッケージのアップグレードを実行する
     private func performUpgrade(_ package: Package) async {
         isUpgrading = true
         upgradeErrorMessage = nil
@@ -617,6 +629,7 @@ struct PackageListView: View {
 struct CatalogPageRangeBar: View {
     @Binding var selection: CatalogPageRange
 
+    /// 画面のレイアウトと子ビューを組み立てる
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
@@ -652,6 +665,7 @@ struct CatalogPageRangeBar: View {
 struct BrewSecurityView: View {
     @ObservedObject var manager: BrewManager
 
+    /// 画面のレイアウトと子ビューを組み立てる
     var body: some View {
         Group {
             if !manager.securityVulnsCommandAvailable {
@@ -736,10 +750,11 @@ struct BrewSecurityView: View {
 struct DoctorWarningsView: View {
     @ObservedObject var manager: BrewManager
 
+    /// 画面のレイアウトと子ビューを組み立てる
     var body: some View {
         Group {
             if manager.doctorIsLoading, manager.doctorWarnings.isEmpty {
-                ProgressView("Running brew doctor…")
+                ProgressView(CozyBrewL10n.doctorScanning)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if let error = manager.doctorErrorMessage {
                 VStack(spacing: 16) {
@@ -832,6 +847,7 @@ struct TapListView: View {
         }
     }
 
+    /// 画面のレイアウトと子ビューを組み立てる
     var body: some View {
         Group {
             if manager.isLoading, manager.taps.isEmpty {
@@ -974,6 +990,7 @@ struct TapListView: View {
         }
     }
 
+    /// 入力された Tap 名で `brew tap` を実行する
     private func submitAddTap() async {
         isTapActionRunning = true
         defer { isTapActionRunning = false }
@@ -985,6 +1002,7 @@ struct TapListView: View {
         }
     }
 
+    /// 選択した Tap を `brew untap` で削除する
     private func submitUntap(_ tap: Tap) async {
         isTapActionRunning = true
         defer { isTapActionRunning = false }

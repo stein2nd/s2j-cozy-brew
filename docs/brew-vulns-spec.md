@@ -2,7 +2,7 @@
 
 > **状態:** **確定** (正本 `docs/`)。GitHub [#22](https://github.com/stein2nd/s2j-cozy-brew/issues/22)。  
 > **表記:** 製品名 **CozyBrew** ([docs_mod 用語・実装順](../docs_mod/README.md))。  
-> **関連:** [#21 他アプリ連携](maintenance-sharing-spec.md) — 件数、`delta`、fingerprint は **`slices.brew.*`** 経由で公開 (`MaintenanceSnapshotMerger` / `@_spi(S2JFriend)`)。
+> **関連:** [#21 他アプリケーション連携](maintenance-sharing-spec.md) — 件数、`delta`、fingerprint は **`slices.brew.*`** 経由で公開 (`MaintenanceSnapshotMerger` / `@_spi(S2JFriend)`)。
 
 ---
 

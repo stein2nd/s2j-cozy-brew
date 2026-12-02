@@ -1,5 +1,5 @@
 {
-  "originHash" : "a69359b0643b1f3b9d5c52abb1f83270daa38d72f4b58dd9df8268dcfc011f60",
+  "originHash" : "998cd8ec189f8008682831353f115f700c1d37e3828626ae199fd87d51e8cdae",
   "pins" : [
     {
       "identity" : "s2j-about-window",
@@ -8,6 +8,14 @@
       "state" : {
         "branch" : "main",
         "revision" : "c923dfc1b6523a3c004b12aeecf4e4a0eb738fff"
+      }
+    },
+    {
+      "identity" : "s2j-maintenance-store",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/stein2nd/s2j-maintenance-store.git",
+      "state" : {
+        "revision" : "ee037e154dc7f3733dd8fbc106b1f76b5217f6a1"
       }
     },
     {

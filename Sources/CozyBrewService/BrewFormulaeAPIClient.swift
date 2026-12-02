@@ -2,9 +2,12 @@ import Foundation
 
 /// Homebrew 公式カタログ API (formulae.brew.sh)
 public enum BrewFormulaeAPIClient {
+    /// Formula 全件カタログの URL
     public static let formulaCatalogURL = URL(string: "https://formulae.brew.sh/api/formula.json")!
+    /// Cask 全件カタログの URL
     public static let caskCatalogURL = URL(string: "https://formulae.brew.sh/api/cask.json")!
 
+    /// 長時間ダウンロード向けの共有 URLSession
     private static let session: URLSession = {
         let config = URLSessionConfiguration.default
         config.timeoutIntervalForRequest = 120
@@ -18,6 +21,7 @@ public enum BrewFormulaeAPIClient {
         return URLSession(configuration: config)
     }()
 
+    /// HTTP リクエスト用 User-Agent 文字列を組み立てる
     private static func cozyBrewUserAgent() -> String {
         let bundle = Bundle.main
         let name = (bundle.object(forInfoDictionaryKey: "CFBundleName") as? String) ?? "CozyBrew"
@@ -26,6 +30,7 @@ public enum BrewFormulaeAPIClient {
         return "\(name)/\(version) (build \(build); macOS) CozyBrew"
     }
 
+    /// Info.plist の値を安全に文字列化する
     private static func stringBundleValue(_ key: String) -> String? {
         guard let raw = bundle.object(forInfoDictionaryKey: key) else { return nil }
         if let string = raw as? String {
@@ -38,14 +43,19 @@ public enum BrewFormulaeAPIClient {
         return String(describing: raw)
     }
 
+    /// メインバンドル（アプリ本体）を参照する
     private static var bundle: Bundle {
         .main
     }
 
+    /// カタログ取得時のエラー種別
     public enum FetchError: Error, LocalizedError {
+        ///  HTTP レスポンスを解釈できない
         case invalidResponse
+        /// HTTP ステータスが 2xx 以外
         case httpStatus(Int)
 
+        /// ユーザー向け説明文
         public var errorDescription: String? {
             switch self {
             case .invalidResponse:
@@ -56,14 +66,17 @@ public enum BrewFormulaeAPIClient {
         }
     }
 
+    /// Formula カタログ JSON をダウンロードする
     public static func fetchFormulaCatalogData() async throws -> Data {
         try await fetchCatalogData(from: formulaCatalogURL)
     }
 
+    /// Cask カタログ JSON をダウンロードする
     public static func fetchCaskCatalogData() async throws -> Data {
         try await fetchCatalogData(from: caskCatalogURL)
     }
 
+    /// 指定 URL からカタログ JSON を取得し HTTP 成否を検証する
     private static func fetchCatalogData(from url: URL) async throws -> Data {
         let (data, response) = try await session.data(from: url)
         guard let http = response as? HTTPURLResponse else {

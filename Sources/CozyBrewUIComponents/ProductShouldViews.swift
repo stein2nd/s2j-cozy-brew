@@ -22,6 +22,7 @@ struct OperationHistoryView: View {
         return formatter
     }()
 
+    /// 画面のレイアウトと子ビューを組み立てる
     var body: some View {
         Group {
             if filteredRecords.isEmpty {
@@ -71,6 +72,7 @@ struct CakebrewMigrationSheet: View {
 
     @State private var errorMessage: String?
 
+    /// 画面のレイアウトと子ビューを組み立てる
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text(CozyBrewL10n.cakebrewMigrationTitle)

@@ -11,6 +11,7 @@ public struct CozyBrewSettingsView: View {
     @State private var migrationMessage: String?
     @State private var migrationIsError = false
 
+    /// BrewManager と環境ウィンドウを開く処理を受け取る
     public init(
         manager: BrewManager,
         openHomebrewEnvironment: @escaping () -> Void
@@ -20,6 +21,7 @@ public struct CozyBrewSettingsView: View {
         _telemetryOptIn = State(initialValue: CozyBrewAppSettings.isTelemetryOptIn)
     }
 
+    /// 一般・移行・プライバシーの設定タブを表示する
     public var body: some View {
         TabView {
             generalTab
@@ -113,10 +115,12 @@ public struct CozyBrewSettingsView: View {
         }
     }
 
+    /// Cakebrew 移行状態の表示を最新に更新する
     private func refreshCakebrewStatus() {
         cakebrewStatus = CakebrewMigration.currentStatus()
     }
 
+    /// 設定画面から Cakebrew 履歴の取り込みを実行する
     private func runCakebrewImport() {
         migrationIsError = false
         migrationMessage = nil

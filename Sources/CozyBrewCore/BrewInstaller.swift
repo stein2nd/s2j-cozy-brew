@@ -104,10 +104,12 @@ private final class InstallStreamCollector: @unchecked Sendable {
     private var errorData = Data()
     private let handler: (@Sendable (String) -> Void)?
 
+    /// オプションのリアルタイム出力コールバック付きでコレクターを作る。
     init(handler: (@Sendable (String) -> Void)?) {
         self.handler = handler
     }
 
+    /// 標準出力の断片を蓄積し、設定されていればハンドラへ渡す。
     func appendStdout(_ data: Data) {
         guard !data.isEmpty else { return }
         lock.lock()
@@ -118,6 +120,7 @@ private final class InstallStreamCollector: @unchecked Sendable {
         }
     }
 
+    /// 標準エラーの断片を蓄積し、設定されていればハンドラへ渡す。
     func appendStderr(_ data: Data) {
         guard !data.isEmpty else { return }
         lock.lock()
@@ -128,6 +131,7 @@ private final class InstallStreamCollector: @unchecked Sendable {
         }
     }
 
+    /// いままで蓄積した標準出力・標準エラーのコピーを返す。
     func snapshot() -> (Data, Data) {
         lock.lock()
         defer { lock.unlock() }

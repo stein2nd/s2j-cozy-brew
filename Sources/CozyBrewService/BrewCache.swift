@@ -8,17 +8,27 @@ public final class BrewCache {
 
     /// キャッシュキー
     public enum CacheKey: String {
+        /// インストール済み Formula 一覧のキャッシュ
         case installedFormulae = "installed_formulae.json"
+        /// インストール済み Cask 一覧のキャッシュ
         case installedCasks = "installed_casks.json"
+        /// 更新待ち Formula 一覧のキャッシュ
         case outdatedFormulae = "outdated_formulae.json"
+        /// 更新待ち Cask 一覧のキャッシュ
         case outdatedCasks = "outdated_casks.json"
+        /// Tap 一覧のキャッシュ
         case taps = "taps.json"
+        /// formulae.brew.sh の Formula カタログ JSON
         case catalogFormulaeAPIJSON = "catalog_formulae_api.json"
+        /// formulae.brew.sh の Cask カタログ JSON
         case catalogCasksAPIJSON = "catalog_casks_api.json"
+        /// 検索結果のキャッシュ
         case searchResults = "search_results"
+        /// `brew vulns --json` スキャン結果のキャッシュ
         case securityVulnsJSON = "security_vulns_scan.json"
     }
 
+    /// キャッシュファイルを置くディレクトリの URL
     public var directoryURL: URL {
         cacheDirectory
     }
@@ -47,6 +57,7 @@ public final class BrewCache {
         try metadataData.write(to: metadataURL)
     }
 
+    /// 生データを読み込み、TTL を超えていれば削除して `nil` を返す
     public func loadData(forKey key: CacheKey, ttl: TimeInterval? = nil) -> Data? {
         let url = cacheDirectory.appendingPathComponent(key.rawValue)
         let metadataURL = cacheDirectory.appendingPathComponent("\(key.rawValue).meta")
@@ -135,7 +146,8 @@ public final class BrewCache {
     }
 }
 
-/// キャッシュメタデータ
+/// キャッシュ保存時刻を記録するメタデータ
 private struct CacheMetadata: Codable {
+    /// ディスクへ書き込んだ日時
     let timestamp: Date
 }

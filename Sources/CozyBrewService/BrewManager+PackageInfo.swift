@@ -24,6 +24,7 @@ public extension BrewManager {
         return listed
     }
 
+    /// JSON とプレーンテキストの `brew info` を並列実行する
     private func fetchBrewInfoOutputs(
         for package: Package
     ) async throws -> (String, BrewInfoTextParser.ParsedSections) {
@@ -51,6 +52,7 @@ public extension BrewManager {
         return (result.stdout, parsedText)
     }
 
+    /// `brew info` 応答とテキスト解析から詳細 `Package` を組み立てる
     private func enrichedPackage(
         from response: BrewInfoResponse,
         seed listSeed: Package,
@@ -90,6 +92,7 @@ public extension BrewManager {
         }
     }
 
+    /// Formula 用の `PackageInfoExtras` を JSON とテキストから組み立てる
     func buildFormulaInfoExtras(
         formula: Formula,
         parsed: BrewInfoTextParser.ParsedSections

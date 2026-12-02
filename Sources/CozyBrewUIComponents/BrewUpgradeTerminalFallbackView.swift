@@ -11,10 +11,12 @@ public struct BrewUpgradeTerminalFallbackView: View {
         BrewCaskTerminalFallback.upgradeShellCommand(for: package)
     }
 
+    /// アップグレード対象パッケージを受け取る
     public init(package: Package) {
         self.package = package
     }
 
+    /// ターミナルで続行するためのコマンド表示と操作ボタン
     public var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(CozyBrewL10n.continueInTerminal)

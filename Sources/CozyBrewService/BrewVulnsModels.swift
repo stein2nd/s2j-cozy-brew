@@ -1,11 +1,18 @@
 import Foundation
 
+/// `brew vulns --json` のスキャン結果全体
 public struct BrewVulnsScanResult: Codable, Sendable, Equatable {
+    /// Formula ごとの脆弱性所見
     public let findings: [BrewVulnFinding]
+    /// スキップされた Formula 名
     public let skippedFormulae: [String]?
+    /// スキャンした Formula 数
     public let checked: Int?
+    /// スキャンが完了したか
     public let complete: Bool?
+    /// 未スキャン Formula と理由
     public let unscannedFormulae: [String: String]?
+    /// SBOM が無く outdated の Formula
     public let outdatedWithoutSBOM: [String]?
 
     enum CodingKeys: String, CodingKey {
@@ -18,15 +25,22 @@ public struct BrewVulnsScanResult: Codable, Sendable, Equatable {
     }
 }
 
+/// 1 Formula 分の脆弱性スキャン結果
 public struct BrewVulnFinding: Codable, Sendable, Equatable, Identifiable {
+    /// 一覧の識別子（Formula 名）
     public var id: String {
         formula
     }
 
+    /// Formula 名
     public let formula: String
+    /// インストールされているバージョン
     public let version: String?
+    /// リリースタグ等
     public let tag: String?
+    /// 上流リポジトリ URL
     public let repoURL: String?
+    /// 検出された脆弱性一覧
     public let vulnerabilities: [BrewVulnerability]?
     /// パッチ済み脆弱性 ID。Homebrew 7+ では `patched` が ID 文字列列または vulnerability オブジェクト列のどちらにもなる。
     public let patched: [String]?
@@ -37,6 +51,7 @@ public struct BrewVulnFinding: Codable, Sendable, Equatable, Identifiable {
         case vulnerabilities, patched
     }
 
+    /// フィールドを明示的に渡して保持する
     public init(
         formula: String,
         version: String? = nil,
@@ -53,6 +68,7 @@ public struct BrewVulnFinding: Codable, Sendable, Equatable, Identifiable {
         self.patched = patched
     }
 
+    /// Homebrew の混在 JSON 形式からデコードする
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         formula = try container.decode(String.self, forKey: .formula)
@@ -63,6 +79,7 @@ public struct BrewVulnFinding: Codable, Sendable, Equatable, Identifiable {
         patched = Self.decodePatchedIDs(from: container)
     }
 
+    /// エンコード時も `patched` をそのまま書き出す
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(formula, forKey: .formula)
@@ -73,6 +90,7 @@ public struct BrewVulnFinding: Codable, Sendable, Equatable, Identifiable {
         try container.encodeIfPresent(patched, forKey: .patched)
     }
 
+    /// `patched` フィールドを ID 文字列配列に正規化する
     private static func decodePatchedIDs(from container: KeyedDecodingContainer<CodingKeys>) -> [String]? {
         guard container.contains(.patched) else { return nil }
         if let ids = try? container.decode([String].self, forKey: .patched) {
@@ -85,11 +103,17 @@ public struct BrewVulnFinding: Codable, Sendable, Equatable, Identifiable {
     }
 }
 
+/// CVE 等 1 件分の脆弱性レコード
 public struct BrewVulnerability: Codable, Sendable, Equatable, Identifiable {
+    /// 脆弱性 ID（CVE 等）
     public var id: String
+    /// 深刻度ラベル
     public let severity: String?
+    /// 概要文
     public let summary: String?
+    /// 別名 ID
     public let aliases: [String]?
+    /// 修正済みバージョン
     public let fixedVersions: [String]?
 
     enum CodingKeys: String, CodingKey {

@@ -2,8 +2,10 @@ import Foundation
 
 /// `Formula` の `Decodable` 補助 (`Models.swift` の行数制限のため分割)
 enum FormulaDecoding {
+    /// インストール済み Keg レコードとバージョン配列の組
     typealias InstalledFields = (kegRecords: [FormulaInstalledKegRecord]?, versions: [InstalledVersion]?)
 
+    /// `installed` と outdated JSON からインストール情報を取り出す
     static func installedFields(
         from container: KeyedDecodingContainer<Formula.CodingKeys>,
         outdatedContainer: KeyedDecodingContainer<Formula.OutdatedJSONKeys>
@@ -32,6 +34,7 @@ enum FormulaDecoding {
         return (decodedKegRecords, decodedInstalled)
     }
 
+    /// `license` フィールドを文字列または配列から 1 本の文字列にする
     static func license(from container: KeyedDecodingContainer<Formula.CodingKeys>) -> String? {
         if let licenseString = try? container.decodeIfPresent(String.self, forKey: .license) {
             return licenseString

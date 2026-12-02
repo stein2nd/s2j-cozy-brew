@@ -8,11 +8,14 @@ public enum BrewBinaryLocator {
     /// Intel Mac での Homebrew の標準パス
     private static let intelPath = "/usr/local/bin/brew"
 
-    /// 検出された brew バイナリのパス
+    /// 見つかった `brew` 実行ファイルのパスとアーキテクチャ種別。
     public struct BrewPath {
+        /// `brew` バイナリのファイルシステム上のパス。
         public let path: String
+        /// そのパスが属する Homebrew インストールの種類。
         public let architecture: Architecture
 
+        /// Homebrew が入っているマシンの CPU／インストール形態の区分。
         public enum Architecture {
             case appleSilicon
             case intel

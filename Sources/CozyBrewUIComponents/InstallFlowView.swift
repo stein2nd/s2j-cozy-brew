@@ -11,6 +11,7 @@ public struct InstallFlowView: View {
     @State private var logOutput = ""
     @State private var errorMessage: String?
 
+    /// インストール対象と確認・キャンセル処理を受け取る
     public init(
         package: Package,
         onConfirm: @escaping () async throws -> Void,
@@ -21,6 +22,7 @@ public struct InstallFlowView: View {
         self.onCancel = onCancel
     }
 
+    /// 確認・進行・失敗のインストール UI を切り替える
     public var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             if isInstalling {
@@ -94,6 +96,7 @@ public struct InstallFlowView: View {
         .frame(minWidth: 400, minHeight: 200)
     }
 
+    /// インストール処理を実行し成功時はシートを閉じる
     private func performInstall() async {
         isInstalling = true
         errorMessage = nil

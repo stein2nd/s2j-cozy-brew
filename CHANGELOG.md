@@ -2,6 +2,18 @@
 
 ## unreleased
 
+## 1.1.1 - 2026-12-02
+
+* SPM pin: `s2j-about-window` → `c923dfc`、`s2j-source-list` → `83dcf0` (`main`)、`s2j-maintenance-store` → `ee037e15` (`v0.0.1` revision)
+* **Maintenance Store:** 内蔵 `S2JMaintenanceStore` を削除し [s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) **`v0.0.1`** (`ee037e15…`) を SPM 依存に差し替え。Merger ユニットテストは Store リポに移管。
+* **ビルド (Xcode Run):** `CozyBrewApp` から外部 SPM 製品を直接リンクし、起動時の `S2JMaintenanceStore` dyld / Team ID エラーを回避 (`project.yml`)。
+* **App Group:** `MaintenanceStorePaths.activeBackend` / `appGroupContainerURL`。署名済みビルドに `group.com.s2j.maintenance` を反映 (`project.yml` / `CozyBrewApp.entitlements`)。手順は `docs/apple-developer-app-group-setup.md`
+* **品質:** `lint:swift` に `lint:maintenance-app-group` (entitlements 正本チェック)。ローカル用 `verify:maintenance-app-group` (署名・コンテナ確認、`scripts/verify-maintenance-app-group.sh`)
+* **コード:** `Sources/`、`CozyBrewApp/` のクラス / 関数 / public 定義に日本語ドキュメントコメント (SwiftLint `docComments` 準拠)
+* **開発:** `package.json` **1.1.1** (build: 6)
+* **ローカライズ:** macOS 優先言語に追従 (`CFBundleLocalizations`、`CozyBrewL10n` の locale 解決)
+* **docs:** `security_spec` / `SPEC` / `status` / `dependency_updates` / `overview` / `README` を上記に同期
+
 ## 1.1.0 - 2026-11-29
 
 * SPM pin: `s2j-about-window` → `c923dfc`、`s2j-source-list` → `83dcf0` (`main`)

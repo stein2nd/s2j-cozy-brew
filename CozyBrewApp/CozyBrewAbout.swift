@@ -1,17 +1,19 @@
 import Foundation
 
+/// About ウィンドウに渡す文言・バンドル内リソース名・外部リンクをまとめる。
 enum CozyBrewAbout {
-    /// バンドル内 GPL 全文（`CozyBrewApp/Resources/LICENSE.txt`、ルート LICENSE と同期）
+    /// About 画面で表示する GPL 全文のリソース名。
     static let licenseResourceName = "LICENSE.txt"
 
-    /// OSS Notice（`ack:generate` → `CozyBrewApp/Resources/ACKNOWLEDGEMENTS.md` をバンドル同梱）
+    /// 同梱 OSS 一覧（Acknowledgements）のリソース名。
     static let acknowledgementsResourceName = "ACKNOWLEDGEMENTS.md"
 
-    /// 下段プライマリ外部リンク（`AboutHeaderOptions.primaryLink*`）
+    /// About ヘッダー下段リンクの表示タイトル。
     static let primaryLinkTitle = "GitHub Repository"
+    /// About ヘッダー下段リンクの URL。
     static let primaryLinkURL = URL(string: "https://github.com/stein2nd/s2j-cozy-brew")!
 
-    /// About 本文（アプリ名・バージョン・著作権は `AboutView` ヘッダー、GitHub は `primaryLink`）
+    /// About 本文（Markdown）。アプリ名・バージョン等は `AboutView` 側で表示する。
     static let markdown = """
     A modern SwiftUI app for managing Homebrew packages.
     """

@@ -16,6 +16,7 @@ public struct PackageDetailView: View {
     @State private var upgradeFailureStderr: String?
     @State private var showsInstallFlow = false
 
+    /// 編集対象パッケージと BrewManager を受け取る
     public init(package: Binding<Package>, manager: BrewManager) {
         _package = package
         self.manager = manager
@@ -25,6 +26,7 @@ public struct PackageDetailView: View {
         displayedPackage ?? package
     }
 
+    /// 詳細情報とインストール・アップグレード等の操作 UI
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
@@ -421,6 +423,7 @@ public struct PackageDetailView: View {
         }
     }
 
+    /// 詳細画面からパッケージのアップグレードを実行する
     private func performUpgrade() async {
         let isCask = activePackage.type == .cask
         await runBrewAction(
@@ -438,6 +441,7 @@ public struct PackageDetailView: View {
         }
     }
 
+    /// 詳細画面からパッケージのアンインストールを実行する
     private func performUninstall() async {
         await runBrewAction(title: "Uninstalling…") {
             try await manager.uninstall(activePackage)
@@ -461,6 +465,7 @@ public struct PackageDetailView: View {
         }
     }
 
+    /// brew 操作の共通オーバーレイ表示とエラー処理
     private func runBrewAction(
         title: String,
         footnote: String? = nil,
@@ -489,6 +494,7 @@ public struct PackageDetailView: View {
         }
     }
 
+    /// brew 操作失敗をユーザー向けメッセージに変換する
     private func brewActionErrorMessage(_ error: Error) -> String {
         if case let BrewManagerError.upgradeFailed(stderr) = error {
             return BrewUserMessage.upgradeFailure(from: stderr, packageType: activePackage.type)
@@ -496,6 +502,7 @@ public struct PackageDetailView: View {
         return error.localizedDescription
     }
 
+    /// `brew info` 相当の詳細情報を取得して表示を更新する
     private func loadPackageInfo() async {
         isLoadingInfo = true
         infoErrorMessage = nil
@@ -509,6 +516,7 @@ public struct PackageDetailView: View {
         }
     }
 
+    /// ホームページ文字列を開ける URL に変換する
     private func homepageURL(_ string: String) -> URL? {
         let trimmed = string.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }

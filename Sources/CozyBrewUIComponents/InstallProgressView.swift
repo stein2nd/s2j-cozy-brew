@@ -7,6 +7,7 @@ public struct InstallProgressView: View {
     let onCancel: (() -> Void)?
     let isCancellable: Bool
 
+    /// 進行タイトルとログ表示の設定を受け取る
     public init(
         title: String,
         logOutput: String,
@@ -19,6 +20,7 @@ public struct InstallProgressView: View {
         self.isCancellable = isCancellable
     }
 
+    /// スピナーとログ開閉 UI でインストール中であることを示す
     public var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {

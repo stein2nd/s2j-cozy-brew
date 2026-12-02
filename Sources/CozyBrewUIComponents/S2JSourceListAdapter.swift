@@ -9,6 +9,7 @@ private let sidebarItemsWithCountBadge: [SidebarItem] = [
     .installed, .outdated, .taps, .formulae, .casks,
 ]
 
+/// SidebarItem と Source List の固定 UUID を管理する
 enum SidebarItemSourceListRegistry {
     /// アプリ更新ごとに不変。再ビルドで選択が飛ばないよう固定 UUID を使う。
     private static let idsByItem: [SidebarItem: UUID] = [
@@ -31,6 +32,7 @@ enum SidebarItemSourceListRegistry {
         uniqueKeysWithValues: idsByItem.map { ($0.value, $0.key) }
     )
 
+    /// サイドバー項目に対応する Source List の UUID を返す
     static func id(for item: SidebarItem) -> UUID {
         guard let id = idsByItem[item] else {
             preconditionFailure("Unknown SidebarItem: \(item)")
@@ -38,11 +40,14 @@ enum SidebarItemSourceListRegistry {
         return id
     }
 
+    /// UUID からサイドバー項目を逆引きする
     static func sidebarItem(for id: UUID) -> SidebarItem? {
         itemByID[id]
     }
 
+    /// サイドバー用の Source List ツリー構造を生成する
     static func makeRootItems() -> [SourceItem] {
+        /// 1つのサイドバー項目用の葉ノードを作る
         func leaf(_ item: SidebarItem) -> SourceItem {
             SourceItem(
                 id: id(for: item),
@@ -78,14 +83,18 @@ enum SidebarItemSourceListRegistry {
 /// 仕様どおり S2J Source List を CozyBrew のサイドバー選択に橋渡しする。
 @MainActor
 public final class S2JSourceListAdapter: ObservableObject {
+    /// S2J Source List のツリーとバッジ更新に使うサービス
     public let service: SourceListService
+    /// サイドバー行の選択状態を管理するオブジェクト
     public let selectionManager: SelectionManager
 
+    /// 現在選ばれているサイドバー項目（Installed / Outdated など）
     @Published public private(set) var selectedSidebarItem: SidebarItem? = .installed
 
     private var isSyncingSelection = false
     private var cancellables = Set<AnyCancellable>()
 
+    /// Source List サービスと選択状態を初期化する
     public init() {
         service = SourceListService(rootItems: SidebarItemSourceListRegistry.makeRootItems())
         // `SidebarView` の `allowsMultipleSelection: false` と一致（#10: ライブラリ側でモード同期しない）
@@ -110,6 +119,7 @@ public final class S2JSourceListAdapter: ObservableObject {
         selectSidebarItem(.installed)
     }
 
+    /// プログラムからサイドバー選択を同期する
     public func selectSidebarItem(_ item: SidebarItem?, sendToManager: Bool = true) {
         guard let item, sendToManager else {
             Task { @MainActor in
@@ -129,6 +139,7 @@ public final class S2JSourceListAdapter: ObservableObject {
         }
     }
 
+    /// SwiftUI からサイドバー選択を双方向バインドする
     public var selectedSidebarItemBinding: Binding<SidebarItem?> {
         Binding(
             get: { self.selectedSidebarItem },
@@ -157,6 +168,7 @@ public final class S2JSourceListAdapter: ObservableObject {
         }
     }
 
+    /// Security 行のタイトルと脆弱性バッジを描画する
     func securityRowContent(
         item: SourceItem,
         vulnerableCount: Int,
@@ -186,6 +198,7 @@ public final class S2JSourceListAdapter: ObservableObject {
         )
     }
 
+    /// 脆弱性件数またはスキャン結果に応じたバッジ
     @ViewBuilder
     private func securitySidebarBadge(
         vulnerableCount: Int,
@@ -215,6 +228,7 @@ public final class S2JSourceListAdapter: ObservableObject {
         }
     }
 
+    /// Security 行の VoiceOver ラベル
     private func securitySidebarAccessibilityLabel(
         vulnerableCount: Int,
         lastRefreshSucceeded: Bool
@@ -228,6 +242,7 @@ public final class S2JSourceListAdapter: ObservableObject {
         return CozyBrewL10n.a11ySidebarSecurityUnconfirmed
     }
 
+    /// Warnings 行のタイトルと警告件数バッジ
     func warningsRowContent(item: SourceItem, warningCount: Int, isSelected: Bool) -> AnyView {
         AnyView(
             HStack {
@@ -249,6 +264,7 @@ public final class S2JSourceListAdapter: ObservableObject {
         )
     }
 
+    /// 件数バッジなしの通常サイドバー行
     func defaultRowContent(item: SourceItem, isSelected: Bool) -> AnyView {
         AnyView(
             Text(item.title)
@@ -263,6 +279,7 @@ struct CozyBrewSourceListSidebar: View {
     @ObservedObject var adapter: S2JSourceListAdapter
     @ObservedObject var manager: BrewManager
 
+    /// Source List サイドバーとバッジ同期を表示する
     var body: some View {
         S2JSourceList.SidebarView(
             service: adapter.service,

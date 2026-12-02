@@ -1,7 +1,7 @@
 {
   "name": "s2j-cozy-brew",
-  "version": "1.1.0",
-  "buildNumber": 5,
+  "version": "1.1.1",
+  "buildNumber": 6,
   "description": "Using SwiftUI, reimplement the AppKit-based \"Cakebrew\".",
   "type": "module",
   "author": "Koutarou ISHIKAWA",
@@ -25,8 +25,12 @@
   ],
   "scripts": {
     "lint:docs": "s2j-docs-linter ./README.md ./CHANGELOG.md ./docs/*.md ./docs/**/*.md ./docs_mod/*.md ./docs_mod/**/*.md",
+    "l10n:check-ja": "python3 scripts/sync-localizable-strings.py --check",
+    "l10n:sync-ja": "python3 scripts/sync-localizable-strings.py --write",
     "docs:heading-tags": "python3 scripts/apply-heading-tags.py",
-    "lint:swift": "npm run xcode:generate && npm run lint:swiftlint && npm run lint:swiftformat && npm run lint:periphery",
+    "lint:swift": "npm run xcode:generate && npm run lint:maintenance-app-group && npm run lint:swiftlint && npm run lint:swiftformat && npm run lint:periphery",
+    "lint:maintenance-app-group": "./scripts/verify-maintenance-app-group.sh --sources-only",
+    "verify:maintenance-app-group": "./scripts/verify-maintenance-app-group.sh",
     "lint:swiftlint": "swiftlint lint --strict Sources Tests CozyBrewApp Package.swift",
     "lint:swiftformat": "swiftformat --lint .",
     "lint:periphery": "periphery scan --strict",

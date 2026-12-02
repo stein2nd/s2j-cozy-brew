@@ -64,20 +64,6 @@
                ReferencedContainer = "container:CozyBrew.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
-            buildForRunning = "YES"
-            buildForProfiling = "YES"
-            buildForArchiving = "YES"
-            buildForAnalyzing = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "BC5C67AD265A4D3BD360E305"
-               BuildableName = "S2JMaintenanceStore.framework"
-               BlueprintName = "S2JMaintenanceStore"
-               ReferencedContainer = "container:CozyBrew.xcodeproj">
-            </BuildableReference>
-         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction

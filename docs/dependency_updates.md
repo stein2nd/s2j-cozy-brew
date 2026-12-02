@@ -16,7 +16,9 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 | スクリプト | 用途 |
 | --- | --- |
 | `npm run xcode:generate` | `project.yml` から `CozyBrew.xcodeproj` を再生成 (`Sources/` に `.swift` を追加したあと必須) |
-| `npm run lint:swift` | `xcode:generate` → SwiftLint → SwiftFormat → Periphery (`lint:periphery`) |
+| `npm run lint:swift` | `xcode:generate` → `lint:maintenance-app-group` → SwiftLint → SwiftFormat → Periphery |
+| `npm run lint:maintenance-app-group` | App Group 正本チェック (`verify-maintenance-app-group.sh --sources-only`、`CozyBrewApp.entitlements` + `project.yml`) |
+| `npm run verify:maintenance-app-group` | ローカル: 署名済み `.app` の entitlements と Group コンテナ ([apple-developer-app-group-setup.md](apple-developer-app-group-setup.md)) |
 | `npm run lint:periphery` | `periphery scan --strict` (`.periphery.yml`)。PATH 上の `periphery` バイナリが必要 |
 | `npm run test:local:macOS` | `swift test` 等 ([testing_spec.md](testing_spec.md) の層どおり) |
 | `npm run swift:install` | SPM の入れ直し (`Package.resolved` 更新 + Xcode 側にコピー)。**lint のたびには実行しない** |
@@ -56,6 +58,10 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 
 `CozyBrewUIComponents` の `Localizable.strings` を更新したあとは **`npm run xcode:generate`** で Xcode プロジェクトにリソースを反映してください。
 
+**en → ja の追随:** 正本は `en.lproj/Localizable.strings`。キー追加・並び替え後は **`npm run l10n:sync-ja`** で `ja.lproj` を同期し、日本語訳を追記します。CI 向け確認は **`npm run l10n:check-ja`** (`scripts/sync-localizable-strings.py`)。
+
+**表示言語 (en/ja):** macOS の **システム設定 → 一般 → 言語と地域 → 優先する言語** に従い、`CozyBrewL10n` が `CozyBrewUIComponents` 内の `Localizable.strings` を解決します。アプリケーションは `project.yml` の `CFBundleLocalizations` (`en` / `ja`) と `CFBundleAllowMixedLocalizations` で日本語をサポート宣言しています (開発言語・フォールバックは `en`)。詳細は [security_spec.md §4.1](security_spec.md#41-ローカライズ-security_specs4-1)。
+
 ### 署名 (Team / Configuration) `{@dependency_updates:s-team-configuration}`
 
 * **正本:** `project.yml` の `settings.base` に `CODE_SIGN_STYLE: Automatic` と `DEVELOPMENT_TEAM` を置きます。`CozyBrewApp` ターゲットに **空の** `DEVELOPMENT_TEAM: ""` を書くと、Project の Configuration を Debug ↔ Release で切り替えたときに Xcode の **Signing** が None に見えることがあります (ターゲット側の空値が Project より優先されるため)。
@@ -63,6 +69,7 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 * **Framework の Signing Certificate:** 埋め込み framework (Core / Service / UIComponents) は Xcode 推奨どおり **`Don't Code Sign`** (`CODE_SIGNING_ALLOWED: NO`、`CODE_SIGN_IDENTITY: "-"`)。**Signing UI が None / Don't Code Sign / Sign to Run Locally でも正常**です。実際の署名は `CozyBrew.app` への **Embed Frameworks (CodeSignOnCopy)** で行います。Team は Project 共通の `DEVELOPMENT_TEAM` を参照します。
 * **`xcodegen generate` の Unknown key:** 正本は [XcodeGen ProjectSpec](https://github.com/yonaskolb/XcodeGen/blob/master/Docs/ProjectSpec.md) に合わせる。`LastUpgradeCheck` はルート `attributes`、`resources` は `sources` + `buildPhase: resources`、framework の `PRODUCT_*` は `settings.base`(`groups` と併用時)。`s2j-about-window` の `project.yml` も同型。
 * **Release で `bundle format unrecognized` (CodeSign):** 埋め込み framework に **`Versions/A/Resources/Info.plist` がない** と失敗します。`settingGroups.embeddedFramework` に `GENERATE_INFOPLIST_FILE: YES` を含めること (XcodeGen で `groups` のみにしたとき plist 生成が落ちることがある)。修正後は **Clean Build Folder** または `rm -rf build/DerivedData` を推奨。
+* **Run 時 `Library not loaded: @rpath/S2JMaintenanceStore_…PackageProduct` / Team ID 不一致:** 自前 framework (Core / Service / UI) **だけ** が SPM をリンクしていると、Package 製品がアプリケーションに埋め込まれず dyld が DerivedData 内を探して署名不一致になることがあります。`CozyBrewApp` ターゲットから **`S2JMaintenanceStore` / `S2JSourceList` / `S2JAboutWindow` を直接リンク** する (`project.yml` 参照)。Xcode が Package 埋め込みを担うため **`embed: true` は付けない** (二重コピーで `Unexpected duplicate tasks` になる)。変更後は **Product → Clean Build Folder** を推奨。
 * **「Update to recommended settings」:** ダイアログの主な内容は次のとおり。**Perform Changes する前に** `project.yml` と重複しないか確認し、正本は `npm run xcode:generate` を推奨します。
   * **Disable Code Signing** (各 framework) — 上記と同じ。`settingGroups.embeddedFramework` で吸収済み。
   * **モジュール Verifier の有効化** — `ENABLE_MODULE_VERIFIER: YES` と `MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS: gnu11 gnu++14` (framework グループ)。
@@ -88,6 +95,17 @@ Xcode のオレンジ表示は **Git / 未保存** 向けで、「このサー�
 | **Cursor / Git** | `Package.resolved` を開くと行単位の diff (npm の lock と同様) |
 
 `swift:ncu` は **今この瞬間に更新可能か**、`pin-diff` は **いつ・どの identity が変わったか** の確認向けです。ack の前は **`swift:ncu` が通ること** をゲートにしてください。
+
+### `S2JMaintenanceStore` (`s2j-maintenance-store`) `{@dependency_updates:s-s2jmaintenancestore-s2j-maintenance-store}`
+
+Maintenance JSON / Merger SPI は **[s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store)** が正本です。CozyBrew は **`revision` 固定** (`Package.swift` と `project.yml` を同一に保つ)。
+
+| 項目 | 値 |
+| --- | --- |
+| URL | `https://github.com/stein2nd/s2j-maintenance-store.git` |
+| pin (現行) | `ee037e154dc7f3733dd8fbc106b1f76b5217f6a1` (`v0.0.1`) |
+
+Store API 変更時は [s2j-maintenance-store CHANGELOG](https://github.com/stein2nd/s2j-maintenance-store/blob/main/CHANGELOG.md) を確認してから pin を上げます。Periphery / Merger ユニットテストの正本は Store リポの `lint:periphery` です。
 
 ### `s2j-source-list` の最低バージョン `{@dependency_updates:s-s2j-source-list}`
 
@@ -134,7 +152,7 @@ npm / Composer と同じ考え方を、`scripts/swift-deps.sh` と `package.json
 | 要件を最新にして入れ直し | `ncu -u` のあと `npm install` | `npm run swift:ncu:update` |
 | ロックを捨て、入れ直し | `rm -rf node_modules package-lock.json && npm install` | `npm run swift:install` |
 
-### 推奨フロー `{@dependency_updates:s-h009}`
+### 推奨フロー `{@dependency_updates:s-h010}`
 
 ```zsh
 # 1. 更新があるか (更新ありなら終了コード 1)
@@ -162,7 +180,7 @@ swift build
 
 semver で pin したい場合は、`Package.swift` をたとえば `.package(url: "...", from: "2.0.0")` に変更すると、`swift:ncu:update` が最新 tag への `from` 更新も試みます。
 
-### その他のコマンド `{@dependency_updates:s-h011}`
+### その他のコマンド `{@dependency_updates:s-h012}`
 
 ```zsh
 npm run swift:update      # swift package update のみ (クリーン入れ直しなし)
@@ -193,7 +211,7 @@ Xcode の Package Dependencies パネルでは、`main` 指定でも **近い ta
 
 ---
 
-## 更新後 `{@dependency_updates:s-h013}`
+## 更新後 `{@dependency_updates:s-h014}`
 
 * `swift build` または Xcode でビルド・テスト
 * 変更した lock (`package-lock.json` / `Package.resolved` および Xcode 側) をコミット
@@ -201,7 +219,7 @@ Xcode の Package Dependencies パネルでは、`main` 指定でも **近い ta
 
 ---
 
-## 関連 `{@dependency_updates:s-h014}`
+## 関連 `{@dependency_updates:s-h015}`
 
 * [architecture.md](architecture.md) — モジュール構成と外部パッケージの位置付け
 * [README.md](../README.md) — ビルド手順

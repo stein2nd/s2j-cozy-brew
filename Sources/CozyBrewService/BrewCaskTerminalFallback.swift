@@ -35,6 +35,7 @@ public enum BrewCaskTerminalFallback {
         return false
     }
 
+    /// シェル用に引数をエスケープする
     private static func shellEscape(_ argument: String) -> String {
         if argument.isEmpty {
             return "''"

@@ -5,7 +5,9 @@ import CozyBrewUIComponents
 import S2JAboutWindow
 import SwiftUI
 
+/// macOS 起動時の前面表示と、Dock 再クリック時のウィンドウ復帰を担当する。
 class AppDelegate: NSObject, NSApplicationDelegate {
+    /// 起動直後にアプリをアクティブにし、メインウィンドウを前面へ出す。
     func applicationDidFinishLaunching(_: Notification) {
         // アプリ起動時にウィンドウを前面に表示
         NSApplication.shared.setActivationPolicy(.regular)
@@ -20,6 +22,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    /// Dock アイコンクリックでウィンドウが隠れているとき、再表示する。
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         // Dockアイコンをクリックしたときにウィンドウを表示
         if !flag {
@@ -31,6 +34,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
+/// Cozy Brew のエントリポイント。メイン・環境情報・About・設定の各シーンを定義する。
 @main
 struct CozyBrewApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
@@ -89,7 +93,7 @@ struct CozyBrewApp: App {
     }
 }
 
-/// Homebrew が利用できない場合のビュー
+/// Homebrew が未導入・未検出のときに、案内と自動インストールを表示する画面。
 struct BrewNotAvailableView: View {
     @ObservedObject var manager: BrewManager
     @State private var isInstalling = false
@@ -163,6 +167,7 @@ struct BrewNotAvailableView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
+    /// 公式インストーラを実行し、成功時は brew の再検出と一覧の再読み込みを試みる。
     private func installHomebrew() async {
         isInstalling = true
         installError = nil

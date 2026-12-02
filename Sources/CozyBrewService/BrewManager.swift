@@ -42,21 +42,28 @@ public final class BrewManager: ObservableObject {
     /// `brew doctor` の Warning 一覧
     @Published public private(set) var doctorWarnings: [BrewDoctorWarning] = []
 
+    /// `brew doctor` 実行中かどうか
     @Published public private(set) var doctorIsLoading: Bool = false
 
+    /// `brew doctor` 取得エラーメッセージ
     @Published public private(set) var doctorErrorMessage: String?
 
     /// `brew vulns` スキャン結果 (Security タブ)
     @Published public internal(set) var securityFindings: [BrewVulnFinding] = []
 
+    /// 脆弱性スキャン実行中かどうか
     @Published public internal(set) var securityIsLoading: Bool = false
 
+    /// 脆弱性スキャンのエラーメッセージ
     @Published public internal(set) var securityErrorMessage: String?
 
+    /// 脆弱性スキャンが最後まで完了したか
     @Published public internal(set) var securityScanComplete: Bool = false
 
+    /// スキャン対象にした Formula 数
     @Published public internal(set) var securityCheckedFormulaCount: Int?
 
+    /// `brew vulns` コマンドが使えるか
     @Published public internal(set) var securityVulnsCommandAvailable: Bool = true
 
     /// `user-state.json` の brew.vulns 確認済み fingerprint (P5)
@@ -76,10 +83,14 @@ public final class BrewManager: ObservableObject {
     /// Casks カタログ更新の世代
     @Published public private(set) var catalogCasksGeneration: Int = 0
 
+    /// Formula カタログ取得中かどうか
     @Published public private(set) var catalogFormulaeIsLoading: Bool = false
+    /// Cask カタログ取得中かどうか
     @Published public private(set) var catalogCasksIsLoading: Bool = false
 
+    /// Formula カタログ取得のエラー
     @Published public private(set) var catalogFormulaeErrorMessage: String?
+    /// Cask カタログ取得のエラー
     @Published public private(set) var catalogCasksErrorMessage: String?
 
     /// install / upgrade / tap 等の操作履歴 (最新順)
@@ -100,26 +111,32 @@ public final class BrewManager: ObservableObject {
     private var catalogCasksByPage: [CatalogPageRange: [Package]] = [:]
     private let catalogCacheTTL: TimeInterval = 6 * 3600
 
+    /// 画面表示用の Formula カタログ全体（オーバーレイ適用後）を返す
     public func catalogFormulaeSnapshot() -> [Package] {
         catalogFormulaeOverlay
     }
 
+    /// 画面表示用の Cask カタログ全体（オーバーレイ適用後）を返す
     public func catalogCasksSnapshot() -> [Package] {
         catalogCasksOverlay
     }
 
+    /// 指定したページ範囲の Formula カタログ行を返す
     public func catalogFormulaePage(_ range: CatalogPageRange) -> [Package] {
         catalogFormulaeByPage[range] ?? []
     }
 
+    /// 指定したページ範囲の Cask カタログ行を返す
     public func catalogCasksPage(_ range: CatalogPageRange) -> [Package] {
         catalogCasksByPage[range] ?? []
     }
 
+    /// Formula カタログが少なくとも1件読み込まれているか
     public var hasCatalogFormulae: Bool {
         !catalogFormulaeOverlay.isEmpty
     }
 
+    /// Cask カタログが少なくとも1件読み込まれているか
     public var hasCatalogCasks: Bool {
         !catalogCasksOverlay.isEmpty
     }
@@ -136,13 +153,19 @@ public final class BrewManager: ObservableObject {
 
     /// サイドバー項目の件数バッジ（Installed / Outdated / Taps / Formulae / Casks）
     public struct SidebarBadgeCounts: Equatable, Sendable {
+        /// インストール済みパッケージ数
         public let installed: Int
+        /// アップデート可能なパッケージ数
         public let outdated: Int
+        /// 登録 Tap 数
         public let taps: Int
+        /// Formula カタログ件数
         public let formulae: Int
+        /// Cask カタログ件数
         public let casks: Int
     }
 
+    /// サイドバー各項目に表示する件数バッジの値
     public var sidebarBadgeCounts: SidebarBadgeCounts {
         SidebarBadgeCounts(
             installed: installedPackages.count,
@@ -362,6 +385,7 @@ public final class BrewManager: ObservableObject {
         }
     }
 
+    /// 一覧表示用に brew services の状態から並び順の重みを求める
     private func displaySortRank(for package: Package) -> Int {
         guard let service = managedService(for: package) else { return 0 }
         switch service.status {
@@ -698,6 +722,7 @@ public final class BrewManager: ObservableObject {
         return versions.asBrewListResponse()
     }
 
+    /// 取得結果からインストール済み一覧を更新しカタログを再合成する
     private func updateInstalledPackages(from response: BrewListResponse) {
         var packages: [Package] = []
         if let formulae = response.formulae {
@@ -710,6 +735,7 @@ public final class BrewManager: ObservableObject {
         rebuildCatalogsIfNeeded()
     }
 
+    /// Formula カタログ JSON を解釈して内部ベース一覧に反映する
     private func applyCatalogFormulaeData(_ data: Data) async {
         do {
             let base = try await Task.detached(priority: .userInitiated) {
@@ -724,6 +750,7 @@ public final class BrewManager: ObservableObject {
         }
     }
 
+    /// Cask カタログ JSON を解釈して内部ベース一覧に反映する
     private func applyCatalogCasksData(_ data: Data) async {
         do {
             let base = try await Task.detached(priority: .userInitiated) {
@@ -738,6 +765,7 @@ public final class BrewManager: ObservableObject {
         }
     }
 
+    /// インストール状況と outdated 注釈を付けて Formula 表示用データを再公開する
     private func republishCatalogFormulaeOverlay() {
         let overlaid = BrewCatalog.overlayLocalInstalled(
             catalogFormulaeBase,
@@ -749,6 +777,7 @@ public final class BrewManager: ObservableObject {
         catalogFormulaeGeneration += 1
     }
 
+    /// インストール状況と outdated 注釈を付けて Cask 表示用データを再公開する
     private func republishCatalogCasksOverlay() {
         let overlaid = BrewCatalog.overlayLocalInstalled(
             catalogCasksBase,
@@ -760,6 +789,7 @@ public final class BrewManager: ObservableObject {
         catalogCasksGeneration += 1
     }
 
+    /// 各行に outdated 情報の表示用フラグを付与する
     private func applyingOutdatedAnnotations(to packages: [Package]) -> [Package] {
         packages.map { package in
             guard let outdated = outdatedPackages.first(where: {
@@ -776,6 +806,7 @@ public final class BrewManager: ObservableObject {
         operationHistory = records
     }
 
+    /// インストール一覧変更後にカタログオーバーレイを必要なら再構築する
     private func rebuildCatalogsIfNeeded() {
         if !catalogFormulaeBase.isEmpty {
             republishCatalogFormulaeOverlay()
@@ -785,6 +816,7 @@ public final class BrewManager: ObservableObject {
         }
     }
 
+    /// 取得結果から outdated 一覧を更新しカタログを再合成する
     private func updateOutdatedPackages(from response: BrewListResponse) {
         var packages: [Package] = []
         if let formulae = response.formulae {
@@ -814,6 +846,7 @@ public enum BrewManagerError: Error, LocalizedError {
     case untapFailed(stderr: String)
     case cannotUntapOfficialTap(String)
 
+    /// エラーケースごとのユーザー向け説明文
     public var errorDescription: String? {
         switch self {
         case .brewNotAvailable:

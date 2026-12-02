@@ -9,25 +9,28 @@ let package = Package(
         .library(name: "CozyBrewCore", targets: ["CozyBrewCore"]),
         .library(name: "CozyBrewService", targets: ["CozyBrewService"]),
         .library(name: "CozyBrewUIComponents", targets: ["CozyBrewUIComponents"]),
-        .library(name: "S2JMaintenanceStore", targets: ["S2JMaintenanceStore"]),
     ],
     dependencies: [
-        // S2J packages
+        .package(
+            url: "https://github.com/stein2nd/s2j-maintenance-store.git",
+            revision: "ee037e154dc7f3733dd8fbc106b1f76b5217f6a1"
+        ),
         .package(url: "https://github.com/stein2nd/s2j-source-list.git", branch: "main"),
         .package(url: "https://github.com/stein2nd/s2j-about-window.git", branch: "main"),
     ],
     targets: [
         .target(
-            name: "S2JMaintenanceStore",
-            dependencies: []
-        ),
-        .target(
             name: "CozyBrewCore",
-            dependencies: ["S2JMaintenanceStore"]
+            dependencies: [
+                .product(name: "S2JMaintenanceStore", package: "s2j-maintenance-store"),
+            ]
         ),
         .target(
             name: "CozyBrewService",
-            dependencies: ["CozyBrewCore", "S2JMaintenanceStore"]
+            dependencies: [
+                "CozyBrewCore",
+                .product(name: "S2JMaintenanceStore", package: "s2j-maintenance-store"),
+            ]
         ),
         .target(
             name: "CozyBrewUIComponents",
@@ -40,11 +43,11 @@ let package = Package(
         ),
         .testTarget(
             name: "CozyBrewCoreTests",
-            dependencies: ["CozyBrewCore", "S2JMaintenanceStore"]
+            dependencies: ["CozyBrewCore"]
         ),
         .testTarget(
             name: "CozyBrewServiceTests",
-            dependencies: ["CozyBrewService", "CozyBrewCore", "S2JMaintenanceStore"]
+            dependencies: ["CozyBrewService", "CozyBrewCore"]
         ),
         .testTarget(
             name: "CozyBrewUIComponentsTests",

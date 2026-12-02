@@ -3,19 +3,30 @@ import Foundation
 
 /// Homebrew 実行環境のスナップショット (read-only 表示用)
 public struct BrewEnvironmentSnapshot: Sendable, Equatable {
+    /// 検出した `brew` 実行ファイルのパス
     public let brewBinaryPath: String?
+    /// Apple Silicon / Intel 等の表示ラベル
     public let architectureLabel: String?
+    /// `brew --version` の出力
     public let brewVersionOutput: String?
+    /// `brew config` の出力
     public let brewConfigOutput: String?
+    /// `brew --prefix` の出力
     public let prefixPath: String?
+    /// `brew --cellar` の出力
     public let cellarPath: String?
+    /// `brew --repository` の出力
     public let repositoryPath: String?
+    /// 操作履歴 JSON の保存パス
     public let operationHistoryPath: String
+    /// アプリキャッシュディレクトリのパス
     public let cacheDirectoryPath: String
+    /// Cozy Brew `.app` のパス
     public let appBundlePath: String?
     /// `brew` サブコマンドごとの stderr 等 (部分失敗)
     public let fetchErrors: [String: String]
 
+    /// 表示用フィールドをまとめて保持する
     public init(
         brewBinaryPath: String?,
         architectureLabel: String?,
@@ -43,6 +54,7 @@ public struct BrewEnvironmentSnapshot: Sendable, Equatable {
     }
 }
 
+/// Homebrew 環境情報を `brew` コマンドから収集する
 public enum BrewEnvironmentFetcher {
     /// `brew config` 等を実行してスナップショットを組み立てる
     public static func fetch(
@@ -113,6 +125,7 @@ public enum BrewEnvironmentFetcher {
         )
     }
 
+    /// アーキテクチャ列挙を人が読めるラベルに変換する
     public static func architectureLabel(for architecture: BrewBinaryLocator.BrewPath.Architecture) -> String {
         switch architecture {
         case .appleSilicon:
@@ -124,11 +137,13 @@ public enum BrewEnvironmentFetcher {
         }
     }
 
+    /// 1 回の `brew` 実行の成否と出力
     private struct BrewCommandResult: Sendable {
         let output: String?
         let failureMessage: String?
     }
 
+    /// 終了コードを確認し stdout を返す
     private static func runBrew(_ process: BrewProcess, args: [String]) async -> BrewCommandResult {
         do {
             let result = try await process.run(args)
@@ -144,6 +159,7 @@ public enum BrewEnvironmentFetcher {
         }
     }
 
+    /// 失敗したサブコマンドを `fetchErrors` 辞書へ記録する
     private static func mergeBrewResult(
         _ result: BrewCommandResult,
         key: String,

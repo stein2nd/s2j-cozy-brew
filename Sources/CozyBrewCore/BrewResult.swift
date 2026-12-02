@@ -2,10 +2,14 @@ import Foundation
 
 /// brew コマンド実行結果
 public struct BrewResult {
+    /// コマンドの標準出力の全文。
     public let stdout: String
+    /// コマンドの標準エラーの全文。
     public let stderr: String
+    /// プロセスの終了コード。
     public let exitCode: Int32
 
+    /// 出力文字列と終了コードから結果を作る。
     public init(stdout: String, stderr: String, exitCode: Int32) {
         self.stdout = stdout
         self.stderr = stderr
