@@ -55,17 +55,11 @@ struct CozyBrewApp: App {
             }
             CommandGroup(after: .appInfo) {
                 Button(CozyBrewL10n.menuHomebrewEnvironment) {
-                    openWindow(id: "homebrew-environment")
+                    NotificationCenter.default.post(name: .cozyBrewNavigateToEnvironment, object: nil)
                 }
                 .keyboardShortcut("e", modifiers: [.command, .shift])
             }
         }
-
-        Window(CozyBrewL10n.environmentWindowTitle, id: "homebrew-environment") {
-            BrewEnvironmentView(manager: manager, appBundlePath: Bundle.main.bundlePath)
-                .frame(minWidth: 520, minHeight: 480)
-        }
-        .defaultSize(width: 560, height: 640)
 
         Window("About", id: "about-cozy-brew") {
             AboutView(
@@ -87,7 +81,7 @@ struct CozyBrewApp: App {
 
         Settings {
             CozyBrewSettingsView(manager: manager) {
-                openWindow(id: "homebrew-environment")
+                NotificationCenter.default.post(name: .cozyBrewNavigateToEnvironment, object: nil)
             }
         }
     }

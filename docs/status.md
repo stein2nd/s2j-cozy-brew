@@ -184,9 +184,9 @@
 * [x] 詳細表示中は検索バー非表示
 * [x] install / uninstall / upgrade (行・詳細)
 * [x] Cask Upgrade 失敗時のターミナル委譲 (行下 `PackageUpgradeFailurePanel`)
-* [x] ツールバー Refresh (`refreshApplicationState`: `brew update` + Installed / Outdated / **Taps**、ローディング表示)
+* [x] ツールバー Refresh — サイドバー分岐 (Warnings / Security / Formulae / Casks / その他)。Installed 系は `refreshApplicationState`、カタログは `refreshCatalog*`
 * [x] `BrewOperationOverlay` (Upgrade blocking)
-* [x] Formulae/Casks カタログページ分割
+* [x] Formulae/Casks カタログページ分割 (タブ件数、未取得時 `.task`、カタログ専用 Refresh、`waitsForConnectivity = false`)
 * [x] `brew doctor` Warnings + バッジ
 
 ### CozyBrewUIComponents `{@status:s-cozybrewuicomponents}`
@@ -255,7 +255,7 @@
 | G4 | brew 未導入 UI の DEBUG 強制分岐 | [ux_flows_spec §3.4](ux_flows_spec.md) |
 | G5 | 初回導入フロー (オンボーディング) | `BrewNotAvailableView` (§ ux_flows_spec §1・§6.3)。任意の初回チェックリストは未実装 |
 | G6 | **A. Settings…** (Cozy Brew 専用・薄い Preferences) | ✅ `CozyBrewSettingsView` (⌘,)。[ux_flows_spec §6.1](ux_flows_spec.md) |
-| G7 | **B. Homebrew 環境** (診断・`brew config` 等 read-only) | ✅ `BrewEnvironmentView`・⇧⌘ E。[ux_flows_spec §6.2](ux_flows_spec.md) |
+| G7 | **B. Homebrew 環境** (診断・`brew config` 等 read-only) | ✅ メイン **Environment** + `BrewEnvironmentDetailView`、⇧⌘ E。[ux_flows_spec §6.2](ux_flows_spec.md) |
 
 **補足:** [§全体スナップショット](#status-s-h005) のカテゴリー平均と本チェックリストの機械集計は別集計 (Should / ゲート外を含む項数目線)。
 

@@ -400,4 +400,4 @@ Issue `#21` チェックリストとの対応:
 
 * [#22 仕様](brew-vulns-spec.md)
 * 現行 `BrewEnvironmentSnapshot` — **「環境」画面専用** であり、本スナップショットとは別物 (混同禁止)
-* `NotificationCenter` `cozyBrewNavigateToWarnings` — 同一プロセス UI のみ。本契約の外部 API ではない
+* `NotificationCenter` `cozyBrewNavigateToWarnings` / `cozyBrewNavigateToEnvironment` / `cozyBrewNavigateToSecurity` — 同一プロセス UI のみ。本契約の外部 API ではない

@@ -14,6 +14,7 @@ enum SidebarItemSourceListRegistry {
     /// アプリ更新ごとに不変。再ビルドで選択が飛ばないよう固定 UUID を使う。
     private static let idsByItem: [SidebarItem: UUID] = [
         .warnings: UUID(uuidString: "C0A70900-0001-4000-8000-53696E650001")!,
+        .environment: UUID(uuidString: "C0A70900-0009-4000-8000-53696E650009")!,
         .security: UUID(uuidString: "C0A70900-0008-4000-8000-53696E650008")!,
         .installed: UUID(uuidString: "C0A70900-0002-4000-8000-53696E650002")!,
         .outdated: UUID(uuidString: "C0A70900-0003-4000-8000-53696E650003")!,
@@ -60,6 +61,7 @@ enum SidebarItemSourceListRegistry {
 
         return [
             leaf(.warnings),
+            leaf(.environment),
             leaf(.security),
             SourceItem.group(
                 id: installedPackagesGroupID,
@@ -175,32 +177,86 @@ public final class S2JSourceListAdapter: ObservableObject {
         lastRefreshSucceeded: Bool,
         isSelected: Bool
     ) -> AnyView {
-        let badge = securitySidebarBadge(
+        SourceListCustomRows.security(
+            item: item,
             vulnerableCount: vulnerableCount,
             lastRefreshSucceeded: lastRefreshSucceeded,
             isSelected: isSelected
         )
-        let accessibilityLabel = securitySidebarAccessibilityLabel(
-            vulnerableCount: vulnerableCount,
-            lastRefreshSucceeded: lastRefreshSucceeded
-        )
+    }
 
-        return AnyView(
+    /// Warnings 行のタイトルと警告件数バッジ
+    func warningsRowContent(item: SourceItem, warningCount: Int, isSelected: Bool) -> AnyView {
+        SourceListCustomRows.warnings(item: item, warningCount: warningCount, isSelected: isSelected)
+    }
+
+    /// 件数バッジなしの通常サイドバー行
+    func defaultRowContent(item: SourceItem, isSelected: Bool) -> AnyView {
+        SourceListCustomRows.defaultRow(item: item, isSelected: isSelected)
+    }
+}
+
+/// メイン・診断ウィンドウ共通の Source List 行表示
+enum SourceListCustomRows {
+    static func warnings(item: SourceItem, warningCount: Int, isSelected: Bool) -> AnyView {
+        AnyView(
             HStack {
                 Text(item.title)
                     .foregroundColor(isSelected ? .white : .primary)
                     .lineLimit(1)
                 Spacer(minLength: 8)
-                badge
+                if warningCount > 0 {
+                    Text("\(warningCount)")
+                        .font(.caption2)
+                        .fontWeight(.semibold)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(Color.orange.opacity(isSelected ? 0.45 : 0.25))
+                        .foregroundColor(.orange)
+                        .clipShape(Capsule())
+                }
             }
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel(accessibilityLabel)
         )
     }
 
-    /// 脆弱性件数またはスキャン結果に応じたバッジ
+    static func security(
+        item: SourceItem,
+        vulnerableCount: Int,
+        lastRefreshSucceeded: Bool,
+        isSelected: Bool
+    ) -> AnyView {
+        AnyView(
+            HStack {
+                Text(item.title)
+                    .foregroundColor(isSelected ? .white : .primary)
+                    .lineLimit(1)
+                Spacer(minLength: 8)
+                securityBadge(
+                    vulnerableCount: vulnerableCount,
+                    lastRefreshSucceeded: lastRefreshSucceeded,
+                    isSelected: isSelected
+                )
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(
+                securityAccessibilityLabel(
+                    vulnerableCount: vulnerableCount,
+                    lastRefreshSucceeded: lastRefreshSucceeded
+                )
+            )
+        )
+    }
+
+    static func defaultRow(item: SourceItem, isSelected: Bool) -> AnyView {
+        AnyView(
+            Text(item.title)
+                .foregroundColor(isSelected ? .white : .primary)
+                .lineLimit(1)
+        )
+    }
+
     @ViewBuilder
-    private func securitySidebarBadge(
+    private static func securityBadge(
         vulnerableCount: Int,
         lastRefreshSucceeded: Bool,
         isSelected: Bool
@@ -228,8 +284,7 @@ public final class S2JSourceListAdapter: ObservableObject {
         }
     }
 
-    /// Security 行の VoiceOver ラベル
-    private func securitySidebarAccessibilityLabel(
+    private static func securityAccessibilityLabel(
         vulnerableCount: Int,
         lastRefreshSucceeded: Bool
     ) -> String {
@@ -240,37 +295,6 @@ public final class S2JSourceListAdapter: ObservableObject {
             return CozyBrewL10n.a11ySidebarSecurityNoKnown
         }
         return CozyBrewL10n.a11ySidebarSecurityUnconfirmed
-    }
-
-    /// Warnings 行のタイトルと警告件数バッジ
-    func warningsRowContent(item: SourceItem, warningCount: Int, isSelected: Bool) -> AnyView {
-        AnyView(
-            HStack {
-                Text(item.title)
-                    .foregroundColor(isSelected ? .white : .primary)
-                    .lineLimit(1)
-                Spacer(minLength: 8)
-                if warningCount > 0 {
-                    Text("\(warningCount)")
-                        .font(.caption2)
-                        .fontWeight(.semibold)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(Color.orange.opacity(isSelected ? 0.45 : 0.25))
-                        .foregroundColor(.orange)
-                        .clipShape(Capsule())
-                }
-            }
-        )
-    }
-
-    /// 件数バッジなしの通常サイドバー行
-    func defaultRowContent(item: SourceItem, isSelected: Bool) -> AnyView {
-        AnyView(
-            Text(item.title)
-                .foregroundColor(isSelected ? .white : .primary)
-                .lineLimit(1)
-        )
     }
 }
 

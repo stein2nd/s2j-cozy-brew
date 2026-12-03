@@ -49,6 +49,11 @@ public enum CozyBrewL10n: Sendable {
         tr("sidebar.security")
     }
 
+    /// 診断ウィンドウのサイドバー（Environment 行）
+    public static var sidebarEnvironment: String {
+        tr("sidebar.environment")
+    }
+
     /// VoiceOver 等で読み上げる文言（sidebar・security・vulnerable）
     public static func a11ySidebarSecurityVulnerable(_ count: Int) -> String {
         tr("a11y.sidebar.security.vulnerable", count)

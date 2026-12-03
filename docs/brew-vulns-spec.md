@@ -233,5 +233,5 @@ Issue `#22` のチェックリストと対応:
 ## 11. 参照 `{@brew-vulns-spec:s11}`
 
 * 現行 doctor 実装: `BrewDoctorParser`、`BrewManager.refreshDoctorWarnings()`
-* 現行 Refresh: `BrewManager.refreshApplicationState()` — [brew_integration_spec.md §5.4](brew_integration_spec.md)
+* 現行 Refresh (Security タブ): `BrewManager.refreshSecuritySnapshot()` — [brew_integration_spec.md §5.4](brew_integration_spec.md)
 * 共有契約: [maintenance-sharing-spec.md](maintenance-sharing-spec.md)

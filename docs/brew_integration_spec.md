@@ -166,11 +166,21 @@ brew 未導入ユーザーに対して、公式インストール・スクリプ
 
 ### 5.4. ツールバー Refresh (一覧の再同期)`{@brew_integration_spec:s5-4}` `{@brew_integration_spec:s5-4}`
 
-* **Warnings 以外** のサイドバーで、右上 `arrow.clockwise` (ラベル **Refresh**) を押すと `refreshApplicationState()` を実行します。
-* 手順: `["update"]` (`brew update`) → `refreshInstalledPackages(managingLoading: false)` → `refreshOutdatedPackages(managingLoading: false)` → `refreshTaps(managingLoading: false)` → `refreshManagedServices()`。外側で `isLoading` を1回だけ立て、一覧に `ProgressView` を出します。
+右上 `arrow.clockwise` (ラベル **Refresh**) の動作は **選択中のサイドバー** により分岐します (`MainWindowView` ツールバー)。
+
+| サイドバー | 呼び出し | 備考 |
+| --- | --- | --- |
+| **Warnings** | `refreshDoctorWarnings()` | `brew doctor` 再実行。brew 未検出時は無効 |
+| **Environment** | `BrewEnvironmentDetailView` 再取得 (`fetchEnvironmentSnapshot`) | HTTP/brew 一覧とは無関係。ツールバーは `environmentRefreshGeneration` をインクリメント |
+| **Security** | `refreshSecuritySnapshot()` | `brew vulns` 専用 ([brew-vulns-spec.md](brew-vulns-spec.md))。`refreshApplicationState` からは切り離す |
+| **Formulae** | `refreshCatalogFormulae()` | formulae.brew.sh HTTP のみ。**`brew update` は行わない** |
+| **Casks** | `refreshCatalogCasks()` | 同上 (Cask JSON) |
+| **上記以外** (Installed / Outdated / Taps 等) | `refreshApplicationState()` | 下記手順 |
+
+`refreshApplicationState()` の手順: `["update"]` (`brew update`) → `refreshInstalledPackages(managingLoading: false)` → `refreshOutdatedPackages(managingLoading: false)` → `refreshTaps(managingLoading: false)` → `refreshManagedServices()`。外側で `isLoading` を1回だけ立て、一覧に `ProgressView` を出します。
+
 * `update()` 単体は **brew の式更新のみ** (一覧は再取得しない)。ツールバーからは呼びません。
-* ターミナル委譲で Cask を上げた後、Outdated から消えない場合の **想定操作** はこの Refresh です。
-* **Warnings** タブでは同アイコンが `refreshDoctorWarnings()` のみ (`brew doctor` 再実行)。
+* ターミナル委譲で Cask を上げた後、Outdated から消えない場合の **想定操作** は Installed packages 系での **Refresh** (`refreshApplicationState`) です。Formulae / Casks カタログの再取得には使いません ([§9](brew_integration_spec.md))。
 
 ---
 
@@ -194,11 +204,17 @@ brew 未導入ユーザーに対して、公式インストール・スクリプ
 
 ## 9. Formulae / Casks カタログタブ `{@brew_integration_spec:s9}`
 
-* **Formulae** / **Casks** タブは [formulae.brew.sh](https://formulae.brew.sh/) の JSON API から取得します (`/api/formula.json` / `/api/cask.json`)。Web ページの HTML ではなく API を使用します。
+* **Formulae** / **Casks** タブは [formulae.brew.sh](https://formulae.brew.sh/) の JSON API から取得します (`/api/formula.json` / `/api/cask.json`)。Web ページの HTML ではなく API を使用します。**Homebrew CLI (`brew update` 等) は不要** です。
 * 応答を `Formula` / `Cask` としてデコードし `Package` 化。ローカル `brew list` と名前照合してインストール状態を上書きします。
-* 一覧は **名前順**。UI では先頭文字の **7ページ** (`A–E` … `6–0`) に分割し、検索なしの場合は1ページ分のみ表示する (全件を1つの `List` に載せない)。
-* 生 JSON を6時間キャッシュ。decode はバックグラウンド、`Package` 配列を UI に反映します。
-* HTTP は `BrewFormulaeAPIClient` が `URLSession` で取得します。**`User-Agent` を明示** (`cozyBrewUserAgent()`)。`Info.plist` の `CFBundleShortVersionString` / `CFBundleVersion` は **文字列型** とし、CFNetwork がバージョンを文字列として読めるようにします (`CFBundleVersion` が整数のみだと HTTPS 初期化時にクラッシュしうる)。
+* 一覧は **名前順**。UI では先頭文字の **7ページ** (`A–E` … `6–0`) に分割し、検索なしの場合は1ページ分のみ表示する (全件を1つの `List` に載せない)。ページバー (`CatalogPageRangeBar`) は読み込み後 **各タブに件数** を付けて表示する (例: `A – E (1234)`)。件数は `BrewManager.catalogFormulaeCount(for:)` / `catalogCasksCount(for:)`。
+* 生 JSON を6時間キャッシュ (`BrewCache`)。`refreshCatalogFormulae()` / `refreshCatalogCasks()` は **有効なキャッシュを先に適用** してからネットワーク取得し、成功時に上書きします。decode はバックグラウンド、`catalog*Generation` で UI に再構築を通知します (巨大配列を `@Published` で渡さない)。
+* **取得タイミング**
+  * サイドバーで Formulae / Casks を選んだとき: `ContentAreaView` の `onChange(selectedSidebarItem)` で該当 `refreshCatalog*` を起動。
+  * 一覧 (`PackageListView`) 表示中、カタログが空 (`hasCatalogFormulae` / `hasCatalogCasks` が false) のとき: `.task(id: selectedSidebarItem)` で初回取得を補完。
+  * ツールバー **Refresh**: §5.4のとおりカタログ専用 `refreshCatalog*` (読み込み中は `catalogFormulaeIsLoading` / `catalogCasksIsLoading` でボタン無効)。
+* 初回取得中かつカタログ未読み込みのときのみ一覧にスピナー。ネットワーク失敗でキャッシュもない場合は `catalogFormulaeErrorMessage` / `catalogCasksErrorMessage` を表示します (キャッシュ表示済みの再取得失敗ではエラーを上書きしない)。
+* HTTP は `BrewFormulaeAPIClient` が `URLSession` で取得します。**`User-Agent` を明示** (`cozyBrewUserAgent()`)。`URLSessionConfiguration.waitsForConnectivity` は **`false`** (オフライン時に `data(from:)` が長期ブロックされ、一覧がスピナーのまま止まるのを避ける)。タイムアウト: リクエストは120秒、リソースは300秒。
+* `Info.plist` の `CFBundleShortVersionString` / `CFBundleVersion` は **文字列型** とし、CFNetwork がバージョンを文字列として読めるようにします ([security_spec.md §6](security_spec.md))。
 
 ---
 
@@ -229,7 +245,7 @@ brew 未導入ユーザーに対して、公式インストール・スクリプ
 
 * **正本:** ユーザーの Homebrew 設定は **`brew config`** および環境変数 (`HOMEBREW_*`)。Cozy Brew はこれを **上書きしない** (GUI からの `brew config set` はフェーズ1では行わない)。
 * **取得 (実装済み):** `BrewEnvironmentFetcher` (`BrewProcess` 経由、非同期) — `brew config`、`brew --version`、`brew --prefix` 等。`BrewManager.fetchEnvironmentSnapshot` から UI が利用。
-* **表示:** [ux_flows_spec.md §6.2](ux_flows_spec.md) の **Homebrew 環境** 画面に集約。`brew doctor` は引き続き **Warnings** タブ ([§10 表](brew_integration_spec.md) の `doctor`)。
+* **表示:** [ux_flows_spec.md §6.2](ux_flows_spec.md) の **Homebrew 環境** — メイン **Environment** サイドバー (`BrewEnvironmentDetailView`)。`brew doctor` は **Warnings** サイドバー ([§10 表](brew_integration_spec.md) の `doctor`)。
 * **ユーザー操作:** 全文コピー、Finder でパスを開く、ターミナルで編集用コマンドを開く。変更手順は Homebrew 公式ドキュメントにリンクしてよい。
 * **テスト:** 実 `brew` に依存しないユニットテストは、固定文字列のパースまたはモック stdout を用いる (CI ゲート)。
 

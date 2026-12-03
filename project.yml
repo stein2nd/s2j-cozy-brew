@@ -119,7 +119,7 @@ targets:
       DEVELOPMENT_TEAM: PJWXCWS5U5
       ENABLE_HARDENED_RUNTIME: true
       ENABLE_APP_SANDBOX: false
-      MARKETING_VERSION: "1.1.1"
+      MARKETING_VERSION: "1.1.2"
       CURRENT_PROJECT_VERSION: "6"
       VERSIONING_SYSTEM: "apple-generic"
     dependencies:

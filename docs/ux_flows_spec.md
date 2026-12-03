@@ -93,7 +93,7 @@
 | Cakebrew 移行 | 起動時 `com.brunophilipe.Cakebrew.plist` 検出時オプションシート (`CakebrewMigration`) |
 | About | メニュー **About CozyBrew** → `Window(id: about-cozy-brew)` + S2J `AboutView` (License / Acknowledgements バンドル) |
 | Settings | **Settings…** (⌘,) → `CozyBrewSettingsView` (Cozy Brew 専用。`brew config` は **B** に) |
-| Homebrew 環境 | メニュー **Homebrew 環境…** (⇧⌘ E) → `BrewEnvironmentView` (read-only、`brew config` 等) |
+| Homebrew 環境 | メニュー **Homebrew 環境…** (⇧⌘ E) → メインウィンドウで **Environment** サイドバーを選択 (`cozyBrewNavigateToEnvironment`)。右ペインは `BrewEnvironmentDetailView` |
 
 Uninstall / 単体 Upgrade は従来どおり直実行 (オーバーレイは Upgrade 時)。Install のみ `InstallFlowView` に統合済み。
 
@@ -134,14 +134,17 @@ Uninstall / 単体 Upgrade は従来どおり直実行 (オーバーレイは Up
 
 ## 4. サイドバー・ナビゲーション `{@ux_flows_spec:s4}`
 
-* サイドバー: **Warnings** (トップレベル)、**Installed packages** グループ (Installed / Outdated)、**Taps**、**Catalog** グループ (Formulae / Casks)。`SourceItem.group` 階層 (`S2JSourceListAdapter`)
+* サイドバー (トップレベル順): **Warnings** → **Environment** → **Security**、続けて **Installed packages** グループ (Installed / Outdated / **History**)、**Taps**、**Catalog** グループ (Formulae / Casks)。`SourceItem.group` 階層 (`S2JSourceListAdapter.makeRootItems`)
 * **Outdated** 選択時: ツールバー **Upgrade All** (確認ダイアログ → `brew upgrade --yes`)
 * **Warnings**: `brew doctor` の出力をパースして表示。起動時とタブ選択時に `refreshDoctorWarnings()`。Warning ブロック数をオレンジのバッジで表示。検索バーは非表示。ツールバー Refresh で再実行。
   * **ローカライズ:** タブ名・空状態・ロード中は `CozyBrewL10n`。本文 (前置き・見出し・箇条書き) は **Homebrew が返す英語テキストをそのまま表示** (`BrewDoctorParser` → `DoctorWarningsView`)。`Localizable.strings` の対象外。
-* **それ以外のセクション**: ツールバー Refresh は `BrewManager.refreshApplicationState()` (`brew update` → インストール済み、Outdated 再取得、`isLoading` で一覧にスピナー)。ターミナルで行った Cask Upgrade 後の Outdated 反映に使う。
+* **Environment**: [§6.2](ux_flows_spec.md#62-b-homebrew-環境-診断読み取り-ux_flows_specs6-2) の read-only ブロックを `BrewEnvironmentDetailView` で表示。検索バー非表示。ツールバー Refresh は `fetchEnvironmentSnapshot` の再取得 (`environmentRefreshGeneration`)。メニュー **Homebrew 環境…** (⇧⌘ E) / Settings ショートカットは `cozyBrewNavigateToEnvironment` で同一タブにフォーカス。
+* **Security**: [brew-vulns-spec.md](brew-vulns-spec.md) どおり `brew vulns`。サイドバーバッジは `customRowContent`。ツールバー Refresh は `refreshSecuritySnapshot()` (必要時 **Acknowledge**)。
+* **Installed packages / Taps** 等: ツールバー Refresh は `BrewManager.refreshApplicationState()` (`brew update` → インストール済み、Outdated 再取得、`isLoading` で一覧にスピナー)。ターミナルで行った Cask Upgrade 後の Outdated 反映に使う。
+* **Formulae / Casks**: ツールバー Refresh は **`refreshCatalogFormulae()` / `refreshCatalogCasks()`** のみ (`brew update` は行わない)。[brew_integration_spec.md §5.4 / §9](brew_integration_spec.md) を参照。
 * S2J Source List を用いた分類表示
 * 選択に応じてコンテンツエリアを切り替え
-* **Formulae / Casks**: `formulae.brew.sh` の JSON API から全件を取得 (キャッシュあり)。一覧は **先頭文字のページ** (`A–E` / `F–J` / … / `1–5` / `6–0`) で分割表示し、常に1ページ分だけ `List` に載せる。検索入力時は全ページ横断でフィルター。
+* **Formulae / Casks**: `formulae.brew.sh` の JSON API から全件を取得 (キャッシュあり)。サイドバー選択時に `refreshCatalog*` を起動し、未取得時は一覧の `.task` でも補完。一覧は **先頭文字のページ** (`A–E` / `F–J` / … / `1–5` / `6–0`) で分割表示し、常に1ページ分だけ `List` に載せる。ページバーは読み込み後 **タブラベルに件数** を表示。検索入力時は全ページ横断でフィルター (ページバー非表示)。
 
 ### 4.1. 一覧 → 詳細 → 戻る `{@ux_flows_spec:s4-1}`
 
@@ -172,7 +175,7 @@ Uninstall / 単体 Upgrade は従来どおり直実行 (オーバーレイは Up
 | 系統 | 目的 | macOS 上の置き場 (目標) | 編集 |
 | --- | --- | --- | --- |
 | **A. Settings…** | Cozy Brew 専用の動作、opt-in | `Settings { }` シーン (⌘,) | Cozy Brew が保持する値のみ (`UserDefaults` 等) |
-| **B. Homebrew 環境** | 実行環境の可視化・サポート | メニューまたは独立ウィンドウ (例: **Homebrew Environment…**) | **しない** (変更はターミナルで `brew config` 等) |
+| **B. Homebrew 環境** | 実行環境の可視化・サポート | メインウィンドウ **Environment** サイドバー (メニュー **Homebrew 環境…** ⇧⌘ E で選択) | **しない** (変更はターミナルで `brew config` 等) |
 
 **Warnings タブとのぶん担:** `brew doctor` の文言は既存 **Warnings**。`brew config` 全文、prefix / Cellar パス一覧、検出した `brew` バイナリは **B** に集約し、doctor と重複表示しません。
 
@@ -187,14 +190,14 @@ Uninstall / 単体 Upgrade は従来どおり直実行 (オーバーレイは Up
 
 ### 6.2. B. Homebrew 環境 (診断・読み取り) `{@ux_flows_spec:s6-2}`
 
-* **現状:** 実装済み (ゲート外 G7)。メニュー **Homebrew 環境…** (⇧⌘ E) または `Window(id: homebrew-environment)` → `BrewEnvironmentView`。
+* **現状:** 実装済み (ゲート外 G7)。`SidebarItem.environment` + `BrewEnvironmentDetailView`。メニュー **Homebrew 環境…** (⇧⌘ E) / Settings 内ショートカット → `Notification.Name.cozyBrewNavigateToEnvironment` でメインを前面にし Environment を選択。**`Window(id: homebrew-environment)` は廃止**。
 * **表示ブロック (目標):**
   1. **検出** — `brew` バイナリのパス、Apple Silicon / Intel、検出失敗時の理由
   2. **`brew --version`**
   3. **`brew config`** — 等幅テキスト、全文コピー
   4. **主要パス** — `brew --prefix` 等から得た prefix / Cellar / Repository (Finder 表示・クリップボード)
   5. **Cozy Brew データ** — 操作履歴ストア、キャッシュの場所、アプリケーション・バンドルパス (サポート用)
-  6. **ショートカット** — ターミナルで `brew config` を開く、**Warnings** タブに (`brew doctor`)
+  6. **ショートカット** — ターミナルで `brew config` を開く (`BrewTerminalLauncher`)。**Warnings** へのジャンプはサイドバーで切り替え
 * **アクセシビリティ:** コピー、Finder、ターミナルボタンに `accessibilityLabel` ([security_spec.md §4](security_spec.md))。
 
 ### 6.3. 初回導入 (G5) との関係 `{@ux_flows_spec:s6-3}`

@@ -126,16 +126,14 @@
 /* Begin PBXCopyFilesBuildPhase section */
 		3DB9A6869A363992379E8D58 /* Embed Frameworks */ = {
 			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
 			dstPath = "";
-			dstSubfolderSpec = 10;
+			dstSubfolder = Frameworks;
 			files = (
 				D4EAF65FECC9143A5427D064 /* CozyBrewCore.framework in Embed Frameworks */,
 				86D052F18DB7B68DDA8F334B /* CozyBrewService.framework in Embed Frameworks */,
 				896CED604765B2B7FF5F3F16 /* CozyBrewUIComponents.framework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
@@ -207,15 +205,12 @@
 /* Begin PBXFrameworksBuildPhase section */
 		1C16DBB23FC1B1DFBA2895CC /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				407DB076D4C3060F18CC662F /* S2JMaintenanceStore in Frameworks */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 		53094CBDDC0DBCF4C0BAF9A3 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				4378D48E2B9337D7350013C5 /* CozyBrewCore.framework in Frameworks */,
 				4E5095F7C0438015BB7D29C8 /* CozyBrewService.framework in Frameworks */,
@@ -224,26 +219,21 @@
 				F253F76AF0CA974DD51EF292 /* S2JSourceList in Frameworks */,
 				913B6568B9EDF5FDEDDE3940 /* S2JAboutWindow in Frameworks */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 		918B0C01656128A22CEEC727 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				E4EE01EBCB8A11E9406D1CE5 /* CozyBrewService.framework in Frameworks */,
 				F92C8DA695273A81EC9338CF /* S2JSourceList in Frameworks */,
 				8EEBDE622B50978668759781 /* S2JAboutWindow in Frameworks */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 		AA57F5AC3D08903946599A05 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				66E89B67A1EB792BB94DBF35 /* CozyBrewCore.framework in Frameworks */,
 				4F7686F6BDE18063D577363F /* S2JMaintenanceStore in Frameworks */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
@@ -420,8 +410,6 @@
 			);
 			buildRules = (
 			);
-			dependencies = (
-			);
 			name = CozyBrewCore;
 			packageProductDependencies = (
 				C07D37D451F923275612E698 /* S2JMaintenanceStore */,
@@ -468,8 +456,6 @@
 				B0A8DD79AC5431D58FAB210C /* PBXTargetDependency */,
 			);
 			name = CozyBrewUITests;
-			packageProductDependencies = (
-			);
 			productName = CozyBrewUITests;
 			productReference = C6434984A6065550AC22DAC7 /* CozyBrewUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
@@ -503,7 +489,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 2630;
+				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					5561AFD1A757087C962F54D9 = {
 						DevelopmentTeam = PJWXCWS5U5;
@@ -560,38 +546,31 @@
 /* Begin PBXResourcesBuildPhase section */
 		42EBD1411F8CE841E42BF6AD /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				314B243DB493A7931EA9A1A3 /* Localizable.strings in Resources */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 		462D6461736BB988F237FC77 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				5C4643C64158EAFB8E51A9BC /* ACKNOWLEDGEMENTS.md in Resources */,
 				8C21FAD5ADC15EF1CDD9E6FE /* Assets.xcassets in Resources */,
 				DF0F47B5F64240190697EFAE /* LICENSE.txt in Resources */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		34388D57C14F6446B83F7BA1 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				C7229CDC441AE93E05FA329A /* ContentView.swift in Sources */,
 				4AA08A913FE91D2E296265F0 /* CozyBrewAbout.swift in Sources */,
 				E9231D1606E4A43173494881 /* CozyBrewApp.swift in Sources */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 		3AD685E371CFB59321C893C7 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				53AAAB1E059B2246B22A8714 /* BrewAlertView.swift in Sources */,
 				D399D4C42531AF2FA0DF544B /* BrewEnvironmentView.swift in Sources */,
@@ -609,11 +588,9 @@
 				EDAA0C4836BBC0AC2952AE3E /* ProductShouldViews.swift in Sources */,
 				500CA2D56226BBB3012C7FE6 /* S2JSourceListAdapter.swift in Sources */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 		60BC21C18A6FB8256F2AAE35 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				7323A832B8640DA984665CF1 /* BrewBinaryLocator.swift in Sources */,
 				7B702461C2BC8E3F47F3D9EB /* BrewInstaller.swift in Sources */,
@@ -621,11 +598,9 @@
 				FB95818E3506349BC44F3E26 /* BrewResult.swift in Sources */,
 				9042B0C9F62B79DB9D94A900 /* S2JMaintenanceStoreExport.swift in Sources */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 		64D71BED0D06ECA0E0CFFDCC /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				FB95AE8DCD1029F8E0833E3C /* BrewCache.swift in Sources */,
 				E2802E6B462F548A84381EC0 /* BrewCaskTerminalFallback.swift in Sources */,
@@ -654,15 +629,12 @@
 				4BE162CED37EFEB285E6ADF2 /* Models.swift in Sources */,
 				83BE01DDCE59C2A45483AA7A /* PackageText.swift in Sources */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 		B2E8DE9602CA973651FA80F8 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
 			files = (
 				E28FD1BC8F7691239AF9888E /* CozyBrewUITests.swift in Sources */,
 			);
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
@@ -712,7 +684,7 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
-		118C3B26CB1B112215A79C01 /* Debug */ = {
+		118C3B26CB1B112215A79C01 /* Debug configuration for PBXNativeTarget "CozyBrewApp" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -730,16 +702,17 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 1.1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.s2j.CozyBrew;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 6.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
 		};
-		237BA21F13C5901DFC4B7AE0 /* Release */ = {
+		237BA21F13C5901DFC4B7AE0 /* Release configuration for PBXProject "CozyBrew" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -803,7 +776,7 @@
 			};
 			name = Release;
 		};
-		254C562FD1F9E293DA814CAB /* Debug */ = {
+		254C562FD1F9E293DA814CAB /* Debug configuration for PBXNativeTarget "CozyBrewUIComponents" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
@@ -833,7 +806,7 @@
 			};
 			name = Debug;
 		};
-		4E0BACB54AF7D3E493DA602E /* Release */ = {
+		4E0BACB54AF7D3E493DA602E /* Release configuration for PBXNativeTarget "CozyBrewService" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
@@ -863,7 +836,7 @@
 			};
 			name = Release;
 		};
-		542105F5099798611AAC644D /* Release */ = {
+		542105F5099798611AAC644D /* Release configuration for PBXNativeTarget "CozyBrewCore" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
@@ -893,7 +866,7 @@
 			};
 			name = Release;
 		};
-		63193DED01DF5C500D3C86DD /* Debug */ = {
+		63193DED01DF5C500D3C86DD /* Debug configuration for PBXNativeTarget "CozyBrewService" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
@@ -923,7 +896,7 @@
 			};
 			name = Debug;
 		};
-		9BBB0E610367F288E81239B4 /* Debug */ = {
+		9BBB0E610367F288E81239B4 /* Debug configuration for PBXProject "CozyBrew" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -994,7 +967,7 @@
 			};
 			name = Debug;
 		};
-		BAAB2049E0C4440C3F907A9B /* Release */ = {
+		BAAB2049E0C4440C3F907A9B /* Release configuration for PBXNativeTarget "CozyBrewApp" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -1012,16 +985,17 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 1.1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.s2j.CozyBrew;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 6.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
 		};
-		C8518DA5FDBEA6E829BC4616 /* Release */ = {
+		C8518DA5FDBEA6E829BC4616 /* Release configuration for PBXNativeTarget "CozyBrewUIComponents" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
@@ -1051,7 +1025,7 @@
 			};
 			name = Release;
 		};
-		EB5E9FA03F6D9EAC8381EF4B /* Release */ = {
+		EB5E9FA03F6D9EAC8381EF4B /* Release configuration for PBXNativeTarget "CozyBrewUITests" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -1071,7 +1045,7 @@
 			};
 			name = Release;
 		};
-		EB65C7909003A227A0B4B9A9 /* Debug */ = {
+		EB65C7909003A227A0B4B9A9 /* Debug configuration for PBXNativeTarget "CozyBrewUITests" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -1091,7 +1065,7 @@
 			};
 			name = Debug;
 		};
-		EED29AC443ECC98CEAE10108 /* Debug */ = {
+		EED29AC443ECC98CEAE10108 /* Debug configuration for PBXNativeTarget "CozyBrewCore" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
@@ -1127,56 +1101,50 @@
 		31C016972411EB3D82E911CE /* Build configuration list for PBXNativeTarget "CozyBrewCore" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				EED29AC443ECC98CEAE10108 /* Debug */,
-				542105F5099798611AAC644D /* Release */,
+				EED29AC443ECC98CEAE10108 /* Debug configuration for PBXNativeTarget "CozyBrewCore" */,
+				542105F5099798611AAC644D /* Release configuration for PBXNativeTarget "CozyBrewCore" */,
 			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
 		};
 		57045509FA44E1D7625D4D10 /* Build configuration list for PBXNativeTarget "CozyBrewUIComponents" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				254C562FD1F9E293DA814CAB /* Debug */,
-				C8518DA5FDBEA6E829BC4616 /* Release */,
+				254C562FD1F9E293DA814CAB /* Debug configuration for PBXNativeTarget "CozyBrewUIComponents" */,
+				C8518DA5FDBEA6E829BC4616 /* Release configuration for PBXNativeTarget "CozyBrewUIComponents" */,
 			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
 		};
 		744E2EDD0AD1FDB09649FB14 /* Build configuration list for PBXProject "CozyBrew" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				9BBB0E610367F288E81239B4 /* Debug */,
-				237BA21F13C5901DFC4B7AE0 /* Release */,
+				9BBB0E610367F288E81239B4 /* Debug configuration for PBXProject "CozyBrew" */,
+				237BA21F13C5901DFC4B7AE0 /* Release configuration for PBXProject "CozyBrew" */,
 			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
 		};
 		7B57D4CD602C3F2CC53CF77D /* Build configuration list for PBXNativeTarget "CozyBrewUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				EB65C7909003A227A0B4B9A9 /* Debug */,
-				EB5E9FA03F6D9EAC8381EF4B /* Release */,
+				EB65C7909003A227A0B4B9A9 /* Debug configuration for PBXNativeTarget "CozyBrewUITests" */,
+				EB5E9FA03F6D9EAC8381EF4B /* Release configuration for PBXNativeTarget "CozyBrewUITests" */,
 			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
 		};
 		AF7901C63841499A19C96E83 /* Build configuration list for PBXNativeTarget "CozyBrewApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				118C3B26CB1B112215A79C01 /* Debug */,
-				BAAB2049E0C4440C3F907A9B /* Release */,
+				118C3B26CB1B112215A79C01 /* Debug configuration for PBXNativeTarget "CozyBrewApp" */,
+				BAAB2049E0C4440C3F907A9B /* Release configuration for PBXNativeTarget "CozyBrewApp" */,
 			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
 		};
 		C0B9AD67DCA75ACFBA6F7992 /* Build configuration list for PBXNativeTarget "CozyBrewService" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				63193DED01DF5C500D3C86DD /* Debug */,
-				4E0BACB54AF7D3E493DA602E /* Release */,
+				63193DED01DF5C500D3C86DD /* Debug configuration for PBXNativeTarget "CozyBrewService" */,
+				4E0BACB54AF7D3E493DA602E /* Release configuration for PBXNativeTarget "CozyBrewService" */,
 			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 

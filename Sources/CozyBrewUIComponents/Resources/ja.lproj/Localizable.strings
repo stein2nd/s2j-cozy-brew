@@ -1,5 +1,6 @@
 /* Sidebar */
 "sidebar.warnings" = "警告";
+"sidebar.environment" = "環境";
 "sidebar.security" = "セキュリティ";
 "a11y.sidebar.security.vulnerable" = "セキュリティ、対応が必要な Formula が %d 件";
 "a11y.sidebar.security.no_known" = "セキュリティ、インストール済み Formula に既知の脆弱性はありません";

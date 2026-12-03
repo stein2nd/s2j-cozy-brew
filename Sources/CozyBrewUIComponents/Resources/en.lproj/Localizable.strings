@@ -1,5 +1,6 @@
 /* Sidebar */
 "sidebar.warnings" = "Warnings";
+"sidebar.environment" = "Environment";
 "sidebar.security" = "Security";
 "a11y.sidebar.security.vulnerable" = "Security, %d vulnerable formulae with open issues";
 "a11y.sidebar.security.no_known" = "Security, no known vulnerabilities in installed formulae";

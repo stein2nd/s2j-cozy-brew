@@ -6,31 +6,25 @@ import SwiftUI
 public extension Notification.Name {
     /// メインウィンドウで Warnings を選択する
     static let cozyBrewNavigateToWarnings = Notification.Name("cozyBrewNavigateToWarnings")
+    /// メインウィンドウで Environment を選択する
+    static let cozyBrewNavigateToEnvironment = Notification.Name("cozyBrewNavigateToEnvironment")
     /// メインウィンドウで Security を選択する通知
     static let cozyBrewNavigateToSecurity = Notification.Name("cozyBrewNavigateToSecurity")
 }
 
-/// Homebrew 実行環境 (read-only) — ux_flows_spec §6.2
-public struct BrewEnvironmentView: View {
-    @ObservedObject private var manager: BrewManager
-    private let appBundlePath: String?
+/// メインウィンドウ **Environment** サイドバー用の read-only コンテンツ
+struct BrewEnvironmentDetailView: View {
+    @ObservedObject var manager: BrewManager
+    let appBundlePath: String?
+    let refreshGeneration: Int
 
     @State private var snapshot: BrewEnvironmentSnapshot?
     @State private var isLoading = false
     @State private var loadError: String?
 
-    /// 環境情報の取得元 BrewManager とアプリバンドルパス
-    public init(manager: BrewManager, appBundlePath: String? = nil) {
-        self.manager = manager
-        self.appBundlePath = appBundlePath
-    }
-
-    /// Homebrew 検出結果・パス・ショートカットを読み取り専用で表示する
-    public var body: some View {
+    var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                headerActions
-
                 if isLoading, snapshot == nil {
                     ProgressView(CozyBrewL10n.environmentLoading)
                         .frame(maxWidth: .infinity)
@@ -64,28 +58,15 @@ public struct BrewEnvironmentView: View {
             .padding()
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .navigationTitle(CozyBrewL10n.environmentWindowTitle)
         .task {
+            await reload()
+        }
+        .task(id: refreshGeneration) {
+            guard refreshGeneration > 0 else { return }
             await reload()
         }
     }
 
-    /// 再読み込みボタンなど上部ツール領域
-    private var headerActions: some View {
-        HStack {
-            Button {
-                Task { await reload() }
-            } label: {
-                Label(CozyBrewL10n.refresh, systemImage: "arrow.clockwise")
-            }
-            .disabled(isLoading)
-            .accessibilityLabel(CozyBrewL10n.a11yEnvironmentRefresh)
-
-            Spacer()
-        }
-    }
-
-    /// brew バイナリ検出とアーキテクチャのセクション
     private func detectionSection(_ snapshot: BrewEnvironmentSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             sectionHeader(CozyBrewL10n.environmentSectionDetection)
@@ -106,7 +87,6 @@ public struct BrewEnvironmentView: View {
         }
     }
 
-    /// prefix / cellar / repository パスのセクション
     private func pathsSection(_ snapshot: BrewEnvironmentSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             sectionHeader(CozyBrewL10n.environmentSectionHomebrewPaths)
@@ -116,7 +96,6 @@ public struct BrewEnvironmentView: View {
         }
     }
 
-    /// CozyBrew のデータ保存先パスのセクション
     private func cozyBrewSection(_ snapshot: BrewEnvironmentSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             sectionHeader(CozyBrewL10n.environmentSectionCozyBrewData)
@@ -128,28 +107,18 @@ public struct BrewEnvironmentView: View {
         }
     }
 
-    /// ターミナル設定表示や警告画面へのショートカット
     private func shortcutsSection(_ snapshot: BrewEnvironmentSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             sectionHeader(CozyBrewL10n.environmentSectionShortcuts)
-            HStack {
-                Button(CozyBrewL10n.environmentOpenTerminalConfig) {
-                    let command = terminalConfigCommand(snapshot)
-                    try? BrewTerminalLauncher.copyAndRunInTerminal(command: command)
-                }
-                .disabled(!manager.isBrewAvailable)
-                .accessibilityLabel(CozyBrewL10n.a11yEnvironmentTerminalConfig)
-
-                Button(CozyBrewL10n.environmentShowWarnings) {
-                    NotificationCenter.default.post(name: .cozyBrewNavigateToWarnings, object: nil)
-                    NSApplication.shared.activate(ignoringOtherApps: true)
-                }
-                .accessibilityLabel(CozyBrewL10n.a11yEnvironmentShowWarnings)
+            Button(CozyBrewL10n.environmentOpenTerminalConfig) {
+                let command = terminalConfigCommand(snapshot)
+                try? BrewTerminalLauncher.copyAndRunInTerminal(command: command)
             }
+            .disabled(!manager.isBrewAvailable)
+            .accessibilityLabel(CozyBrewL10n.a11yEnvironmentTerminalConfig)
         }
     }
 
-    /// Terminal で `brew config` を開くコマンド文字列
     private func terminalConfigCommand(_ snapshot: BrewEnvironmentSnapshot) -> String {
         if let brew = snapshot.brewBinaryPath {
             return "\"\(brew)\" config"
@@ -157,7 +126,6 @@ public struct BrewEnvironmentView: View {
         return "brew config"
     }
 
-    /// パスがあればラベル付きで表示する行
     @ViewBuilder
     private func optionalPathRow(_ title: String, _ path: String?) -> some View {
         if let path {
@@ -170,7 +138,6 @@ public struct BrewEnvironmentView: View {
         }
     }
 
-    /// 見出し付きテキストとコピーボタンのセクション
     private func pathOrTextSection(title: String, text: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             sectionHeader(title)
@@ -184,7 +151,6 @@ public struct BrewEnvironmentView: View {
         }
     }
 
-    /// 等幅フォントで長文を表示しコピーできるセクション
     private func monospaceSection(title: String, text: String, copyLabel: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             sectionHeader(title)
@@ -201,7 +167,6 @@ public struct BrewEnvironmentView: View {
         }
     }
 
-    /// パス1件をコピー・Finder 表示できる行
     private func environmentRow(path: String) -> some View {
         HStack(alignment: .top, spacing: 8) {
             Text(path)
@@ -213,7 +178,6 @@ public struct BrewEnvironmentView: View {
         }
     }
 
-    /// ラベルと値を横並びで表示する
     private func labeledValue(_ title: String, _ value: String) -> some View {
         HStack(spacing: 6) {
             Text(title)
@@ -223,14 +187,12 @@ public struct BrewEnvironmentView: View {
         .font(.subheadline)
     }
 
-    /// セクション見出しテキスト
     private func sectionHeader(_ title: String) -> some View {
         Text(title)
             .font(.headline)
             .accessibilityAddTraits(.isHeader)
     }
 
-    /// 任意テキストをクリップボードにコピーするボタン
     private func copyButton(text: String, label: String) -> some View {
         Button(label) {
             BrewTerminalLauncher.copyToPasteboard(text)
@@ -239,7 +201,6 @@ public struct BrewEnvironmentView: View {
         .accessibilityLabel(label)
     }
 
-    /// パスを Finder で開くボタン
     private func revealButton(path: String) -> some View {
         Button(CozyBrewL10n.environmentRevealInFinder) {
             let url = URL(fileURLWithPath: path)
@@ -254,7 +215,6 @@ public struct BrewEnvironmentView: View {
         .accessibilityLabel(CozyBrewL10n.a11yEnvironmentReveal(path))
     }
 
-    /// 最新の Homebrew 環境スナップショットを取得する
     private func reload() async {
         isLoading = true
         loadError = nil

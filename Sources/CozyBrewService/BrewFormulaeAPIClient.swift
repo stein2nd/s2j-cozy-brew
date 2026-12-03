@@ -12,7 +12,8 @@ public enum BrewFormulaeAPIClient {
         let config = URLSessionConfiguration.default
         config.timeoutIntervalForRequest = 120
         config.timeoutIntervalForResource = 300
-        config.waitsForConnectivity = true
+        // オフライン時に `data(from:)` が長時間ブロックされ、カタログ一覧がスピナーのまま止まるのを避ける
+        config.waitsForConnectivity = false
         // CFNetwork は User-Agent 組み立て時に Info.plist の値を文字列として扱う。
         // 先に明示 UA を渡しておく (CFBundleVersion が数値型だと `-[__NSCFNumber length]` で落ちうる)。
         config.httpAdditionalHeaders = [

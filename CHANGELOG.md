@@ -2,6 +2,17 @@
 
 ## unreleased
 
+## 1.1.2 - 2026-12-03
+
+* **Catalog (Formulae / Casks):** ツールバー Refresh を `refreshCatalogFormulae` / `refreshCatalogCasks` に分離 (`brew update` は行わない)。サイドバー選択時の取得に加え、カタログ未読み込み時は `PackageListView` の `.task` で初回取得を補完
+* **Catalog UX:** 先頭文字ページバー (`A – E` … `6 – 0`) にタブ件数を表示 (`BrewManager.catalogFormulaeCount` / `catalogCasksCount`)
+* **Catalog HTTP:** `BrewFormulaeAPIClient` で `waitsForConnectivity = false` — オフライン時に一覧がスピナーのまま止まる事象を回避
+* **UX (Environment):** メインサイドバーに **Environment** を追加 (**Warnings → Environment → Security** の順)。メニュー **Homebrew 環境…** (⇧⌘ E) と Settings の同項目は独立ウィンドウを開かず、メインで Environment を選択 (`cozyBrewNavigateToEnvironment`)
+* **UI:** Homebrew 環境の表示は `BrewEnvironmentDetailView` に集約。`Window(id: homebrew-environment)` と診断ハブ用 `DiagnosticsSourceListAdapter` を削除
+* **ローカライズ:** `sidebar.environment` (en/ja)
+* **開発:** `package.json` **1.1.2** (build: 6)
+* **docs:** カタログ、Refresh 分岐に加え、Environment のメイン統合 (サイドバー順序、メニュー ⇧⌘ E、`homebrew-environment` 廃止) を `ux_flows_spec` / `architecture` / `brew_integration_spec` §5.4/§11、`SPEC` / `status` / `maintenance-sharing-spec` / `README` に反映
+
 ## 1.1.1 - 2026-12-02
 
 * SPM pin: `s2j-about-window` → `c923dfc`、`s2j-source-list` → `83dcf0` (`main`)、`s2j-maintenance-store` → `ee037e15` (`v0.0.1` revision)

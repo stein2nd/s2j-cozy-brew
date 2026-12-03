@@ -12,6 +12,7 @@ public struct MainWindowView: View {
     @State private var upgradeAllErrorMessage: String?
     @State private var showsCakebrewMigration = false
     @State private var cakebrewLegacy: CakebrewLegacyPreferences?
+    @State private var environmentRefreshGeneration = 0
 
     /// 画面全体で参照する BrewManager を受け取る
     public init(manager: BrewManager) {
@@ -27,7 +28,8 @@ public struct MainWindowView: View {
             ContentAreaView(
                 manager: manager,
                 selectedSidebarItem: sourceListAdapter.selectedSidebarItem,
-                selectedSidebarItemBinding: sourceListAdapter.selectedSidebarItemBinding
+                selectedSidebarItemBinding: sourceListAdapter.selectedSidebarItemBinding,
+                environmentRefreshGeneration: environmentRefreshGeneration
             )
         }
         .toolbar {
@@ -54,6 +56,29 @@ public struct MainWindowView: View {
                         Label(CozyBrewL10n.refresh, systemImage: "arrow.clockwise")
                     }
                     .disabled(manager.doctorIsLoading || !manager.isBrewAvailable)
+                    .accessibilityLabel(CozyBrewL10n.a11yRefresh)
+                } else if sourceListAdapter.selectedSidebarItem == .environment {
+                    Button {
+                        environmentRefreshGeneration += 1
+                    } label: {
+                        Label(CozyBrewL10n.refresh, systemImage: "arrow.clockwise")
+                    }
+                    .accessibilityLabel(CozyBrewL10n.a11yEnvironmentRefresh)
+                } else if sourceListAdapter.selectedSidebarItem == .formulae {
+                    Button {
+                        Task { await manager.refreshCatalogFormulae() }
+                    } label: {
+                        Label(CozyBrewL10n.refresh, systemImage: "arrow.clockwise")
+                    }
+                    .disabled(manager.catalogFormulaeIsLoading)
+                    .accessibilityLabel(CozyBrewL10n.a11yRefresh)
+                } else if sourceListAdapter.selectedSidebarItem == .casks {
+                    Button {
+                        Task { await manager.refreshCatalogCasks() }
+                    } label: {
+                        Label(CozyBrewL10n.refresh, systemImage: "arrow.clockwise")
+                    }
+                    .disabled(manager.catalogCasksIsLoading)
                     .accessibilityLabel(CozyBrewL10n.a11yRefresh)
                 } else if sourceListAdapter.selectedSidebarItem == .security {
                     if manager.securityVulnsNeedsAcknowledgment {
@@ -98,16 +123,17 @@ public struct MainWindowView: View {
         .onReceive(NotificationCenter.default.publisher(for: .cozyBrewNavigateToWarnings)) { _ in
             sourceListAdapter.selectSidebarItem(.warnings)
             Task { await manager.refreshDoctorWarnings() }
-            NSApplication.shared.activate(ignoringOtherApps: true)
-            let envTitle = CozyBrewL10n.environmentWindowTitle
-            if let main = NSApplication.shared.windows.first(where: { $0.isVisible && $0.title != envTitle }) {
-                main.makeKeyAndOrderFront(nil)
-            }
+            bringMainWindowToFront()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .cozyBrewNavigateToEnvironment)) { _ in
+            sourceListAdapter.selectSidebarItem(.environment)
+            environmentRefreshGeneration += 1
+            bringMainWindowToFront()
         }
         .onReceive(NotificationCenter.default.publisher(for: .cozyBrewNavigateToSecurity)) { _ in
             sourceListAdapter.selectSidebarItem(.security)
             Task { await manager.refreshSecuritySnapshot() }
-            NSApplication.shared.activate(ignoringOtherApps: true)
+            bringMainWindowToFront()
         }
         .onOpenURL { url in
             guard url.scheme?.lowercased() == "s2j-cozy-brew" else { return }
@@ -169,6 +195,20 @@ public struct MainWindowView: View {
         )
     }
 
+    /// メインのパッケージウィンドウを前面に出す（Settings / About 等は対象外）
+    private func bringMainWindowToFront() {
+        NSApplication.shared.activate(ignoringOtherApps: true)
+        let skippedTitles = Set([
+            CozyBrewL10n.environmentWindowTitle,
+            "About",
+        ])
+        if let main = NSApplication.shared.windows.first(where: { window in
+            window.isVisible && !skippedTitles.contains(window.title)
+        }) {
+            main.makeKeyAndOrderFront(nil)
+        }
+    }
+
     /// 確認後に全 outdated パッケージの一括アップグレードを実行する
     private func performUpgradeAll() async {
         isUpgradingAll = true
@@ -185,6 +225,7 @@ public struct MainWindowView: View {
 /// サイドバーアイテム
 public enum SidebarItem: String, CaseIterable, Identifiable, Sendable {
     case warnings = "Warnings"
+    case environment = "Environment"
     case security = "Security"
     case installed = "Installed"
     case outdated = "Outdated"
@@ -202,6 +243,7 @@ public enum SidebarItem: String, CaseIterable, Identifiable, Sendable {
     public var icon: String {
         switch self {
         case .warnings: "exclamationmark.triangle.fill"
+        case .environment: "gearshape.2.fill"
         case .security: "shield.lefthalf.filled"
         case .installed: "checkmark.circle.fill"
         case .outdated: "arrow.down.circle.fill"
@@ -216,6 +258,7 @@ public enum SidebarItem: String, CaseIterable, Identifiable, Sendable {
     public var localizedTitle: String {
         switch self {
         case .warnings: CozyBrewL10n.sidebarWarnings
+        case .environment: CozyBrewL10n.sidebarEnvironment
         case .security: CozyBrewL10n.sidebarSecurity
         case .installed: CozyBrewL10n.sidebarInstalled
         case .outdated: CozyBrewL10n.sidebarOutdated
@@ -232,6 +275,7 @@ struct ContentAreaView: View {
     @ObservedObject var manager: BrewManager
     let selectedSidebarItem: SidebarItem?
     @Binding var selectedSidebarItemBinding: SidebarItem?
+    let environmentRefreshGeneration: Int
     @State private var searchText: String = ""
     @State private var selectedPackage: Package?
 
@@ -239,7 +283,11 @@ struct ContentAreaView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                if selectedSidebarItem != .warnings, selectedSidebarItem != .security, selectedPackage == nil {
+                if selectedSidebarItem != .warnings,
+                   selectedSidebarItem != .environment,
+                   selectedSidebarItem != .security,
+                   selectedPackage == nil
+                {
                     // 検索バー (詳細表示中は非表示 — #17)
                     HStack {
                         Image(systemName: "magnifyingglass")
@@ -275,6 +323,12 @@ struct ContentAreaView: View {
                     )
                 } else if selectedSidebarItem == .warnings {
                     DoctorWarningsView(manager: manager)
+                } else if selectedSidebarItem == .environment {
+                    BrewEnvironmentDetailView(
+                        manager: manager,
+                        appBundlePath: Bundle.main.bundlePath,
+                        refreshGeneration: environmentRefreshGeneration
+                    )
                 } else if selectedSidebarItem == .security {
                     BrewSecurityView(manager: manager)
                 } else if selectedSidebarItem == .taps {
@@ -439,7 +493,10 @@ struct PackageListView: View {
     var body: some View {
         VStack(spacing: 0) {
             if isCatalogSidebar, !isSearchActive {
-                CatalogPageRangeBar(selection: $catalogPageRange)
+                CatalogPageRangeBar(
+                    selection: $catalogPageRange,
+                    countForRange: catalogPageCount(for:)
+                )
                 Divider()
             }
 
@@ -504,6 +561,21 @@ struct PackageListView: View {
                 catalogPageRange = .aThroughE
             }
         }
+        .task(id: selectedSidebarItem) {
+            guard !isSearchActive else { return }
+            switch selectedSidebarItem {
+            case .formulae:
+                if !manager.hasCatalogFormulae {
+                    await manager.refreshCatalogFormulae()
+                }
+            case .casks:
+                if !manager.hasCatalogCasks {
+                    await manager.refreshCatalogCasks()
+                }
+            default:
+                break
+            }
+        }
         .onChange(of: manager.isLoading) { wasLoading, isLoading in
             guard wasLoading, !isLoading, upgradeErrorMessage != nil else { return }
             if let failed = upgradeFailurePackage,
@@ -534,6 +606,17 @@ struct PackageListView: View {
             manager.catalogFormulaeGeneration
         case .casks:
             manager.catalogCasksGeneration
+        default:
+            0
+        }
+    }
+
+    private func catalogPageCount(for range: CatalogPageRange) -> Int {
+        switch selectedSidebarItem {
+        case .formulae:
+            manager.catalogFormulaeCount(for: range)
+        case .casks:
+            manager.catalogCasksCount(for: range)
         default:
             0
         }
@@ -628,6 +711,7 @@ struct PackageListView: View {
 /// Formulae / Casks の先頭文字ページ選択
 struct CatalogPageRangeBar: View {
     @Binding var selection: CatalogPageRange
+    let countForRange: (CatalogPageRange) -> Int
 
     /// 画面のレイアウトと子ビューを組み立てる
     var body: some View {
@@ -637,7 +721,8 @@ struct CatalogPageRangeBar: View {
                     Button {
                         selection = range
                     } label: {
-                        Text(range.rawValue)
+                        let count = countForRange(range)
+                        Text(count > 0 ? "\(range.rawValue) (\(count))" : range.rawValue)
                             .font(.subheadline)
                             .fontWeight(selection == range ? .semibold : .regular)
                             .padding(.horizontal, 12)

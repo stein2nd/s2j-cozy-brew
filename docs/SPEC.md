@@ -195,7 +195,7 @@ S2J CozyBrew (Swift Package 名: `s2j-cozy-brew`) は、AppKit で実装され�
 
 ### 4.3.2. About Window `{@spec:s4-3-2}`
 
-* [S2J About Window](https://github.com/stein2nd/s2j-about-window) (v3.0.0以降) の `AboutView` を組込みます (SwiftUI `Window(id: about-cozy-brew)`。Homebrew 環境ウィンドウと同型)。
+* [S2J About Window](https://github.com/stein2nd/s2j-about-window) (v3.0.0以降) の `AboutView` を組込みます (SwiftUI `Window(id: about-cozy-brew)`)。
 * メニュー **About CozyBrew** から `openWindow(id: about-cozy-brew)` → S2J `AboutView` (SwiftUI `Window`、中央配置)。`.sheet` は使いません。
 * ヘッダー: Dock と同じアプリケーション・アイコン、`appName` / `Info.plist` のバージョン (任意ビルド番号) ・著作権。`AboutHeaderOptions` で `classicHorizontal` + `showBuildNumber`。
 * 本文: `CozyBrewAbout.markdown` (短い説明のみ)。GitHub は下段 **`primaryLink`** (`CozyBrewAbout.primaryLinkTitle` / `primaryLinkURL`)。
@@ -292,7 +292,7 @@ struct BrewCommand {
 * **サイドバー**
   * `S2JSourceListAdapter` / `CozyBrewSourceListSidebar` が `S2JSourceList.SidebarView` を `MainWindowView` に載せます (`s2j-source-list` v2.0.14以降)。
     * フェーズ1 (実装済み): フラット6セクション、Warnings オレンジバッジ (`customRowContent`)。
-    * フェーズ2 (実装済み): `SourceItem.group` — Warnings、**Installed packages** (Installed / Outdated)、Taps、**Catalog** (Formulae / Casks)。
+    * フェーズ2 (実装済み): トップレベル **Warnings** → **Environment** → **Security**、`SourceItem.group` で **Installed packages** (Installed / Outdated / History)、**Taps**、**Catalog** (Formulae / Casks)。
 
 ### 4.3.6. CozyBrew App Target `{@spec:s4-3-6}`
 
@@ -492,9 +492,10 @@ let package = Package(
   * ✅ Tap 一覧取得
   * ✅ パッケージ検索
   * ✅ インストール/アンインストール/アップグレード操作
-  * ✅ `update()` (`brew update` のみ) と `refreshApplicationState()` (ツールバー Refresh: update + 一覧再取得)
+  * ✅ `update()` (`brew update` のみ) と `refreshApplicationState()` (Installed 系ツールバー Refresh: update + 一覧再取得)
+  * ✅ `refreshCatalogFormulae()` / `refreshCatalogCasks()` — Formulae / Casks 専用 (HTTP、キャッシュ TTL、サイドバー / ツールバー / 初回 `.task`)
   * ✅ `BrewCaskTerminalFallback` / `BrewUserMessage` (Cask 失敗意訳・ターミナル委譲判定)
-  * ✅ Formulae / Casks カタログ取得・キャッシュ・ページ用スナップショット API (`BrewFormulaeAPIClient`、`BrewCatalog` / パース)
+  * ✅ Formulae / Casks カタログ取得・キャッシュ・ページ用スナップショット API (`BrewFormulaeAPIClient`、`BrewCatalog` / パース、`catalog*Count(for:)`)
   * ✅ `brew doctor` 警告一覧 (Warnings タブ)
   * ✅ `fetchEnvironmentSnapshot` — Homebrew 環境画面用 (`BrewEnvironmentFetcher`)
 * ✅ `BrewCache` - JSON キャッシュ機構 (TTL 対応、メタデータ管理、`directoryURL` 公開)
@@ -505,20 +506,20 @@ let package = Package(
 * ✅ `PackageDetailView` - パッケージ詳細 (`brew info` 補完セクション、README、ホームページ、アクションボタン。詳細中は検索バー非表示)
 * ✅ `InstallProgressView` - インストール進捗表示 (ログストリーム、キャンセルボタン)
 * ✅ `BrewAlertView` - エラー表示 (friendly メッセージ + raw log toggle)
-* ✅ `MainWindowView` - メインウィンドウ (`NavigationSplitView`、Formulae/Casks カタログ・ページバー・検索)
+* ✅ `MainWindowView` - メインウィンドウ (`NavigationSplitView`、Formulae/Casks カタログ・ページバー件数・検索、Refresh 分岐)
 * ✅ `S2JSourceListAdapter` / `CozyBrewSourceListSidebar` - サイドバーを `S2JSourceList` に橋渡し (固定 UUID レジストリ、Warnings 行 `customRowContent`、`s2j-source-list` v2.0.14以降)
 * ✅ `BrewOperationOverlay` - 一覧/詳細での Upgrade 等の blocking オーバーレイ (`passwordFriendly` 等)
 * ✅ `PackageUpgradeFailurePanel` / `BrewUpgradeTerminalFallbackView` / `BrewTerminalLauncher` - Cask Upgrade 失敗時の行下パネルとターミナル委譲
 * ✅ `InstallFlowView` - 一覧・詳細の **Install** からシート表示 (確認 → 進行/失敗)。uninstall / 単体 upgrade は `PackageRowView` / `PackageDetailView` から直実行 (§11.3.4)
 * ✅ S2J Source List **フェーズ2** - `SourceItem.group` で Installed packages / Catalog 階層 (`S2JSourceListAdapter.makeRootItems`)
-* ✅ `CozyBrewSettingsView` / `BrewEnvironmentView` — Settings (⌘,) と Homebrew 環境 (⇧⌘ E、G6/G7)
+* ✅ `CozyBrewSettingsView` / `BrewEnvironmentDetailView` — Settings (⌘,) とメイン **Environment** サイドバー (⇧⌘ E → `cozyBrewNavigateToEnvironment`、G6/G7)
 
 #### 11.1.5. CozyBrewApp Target `{@spec:s11-1-5}`
 * ✅ `CozyBrewApp.swift` - アプリケーション・エントリーポイント
   * ✅ Homebrew 未検出時のインストールフロー実装
   * ✅ 自動インストールオプション (opt-in)
   * ✅ About ウィンドウ (`CozyBrewAbout.swift` + S2J `AboutView` / `Window(id: about-cozy-brew)`)
-  * ✅ Settings シーン (`CozyBrewSettingsView`) と Homebrew 環境ウィンドウ (`BrewEnvironmentView`、`homebrew-environment`)
+  * ✅ Settings シーン (`CozyBrewSettingsView`)。メニュー **Homebrew 環境…** (⇧⌘ E) は独立 `Window` を開かずメインの Environment を選択
   * ✅ License / Acknowledgements (`LICENSE.txt` / `ACKNOWLEDGEMENTS.md` バンドル、About 内表示)
   * ✅ `AppDelegate` クラスの実装 - macOS アプリケーションのライフサイクル管理
     * ✅ `applicationDidFinishLaunching` - アプリケーション起動時にウィンドウを前面に表示

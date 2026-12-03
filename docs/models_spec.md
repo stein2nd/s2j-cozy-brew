@@ -140,13 +140,14 @@ Formula と共通の基本プロパティに加え、Cask 固有のプロパテ�
 | catalogFormulaeIsLoading / catalogCasksIsLoading | `Bool` | カタログ HTTP 取得中 |
 | catalogFormulaeErrorMessage / catalogCasksErrorMessage | `String?` | カタログ取得・デコード失敗 |
 
-カタログ本体は `BrewManager` 内に保持し、UI は `catalogFormulaePage` / `catalogFormulaeSnapshot` 等でページ分を取得します。データ源は [brew_integration_spec.md](brew_integration_spec.md) §9を参照。
+カタログ本体は `BrewManager` 内に保持し、UI は `catalogFormulaePage` / `catalogFormulaeSnapshot` / `catalogFormulaeCount(for:)` (Casks は `catalogCasks*`) でページ分・件数を取得します。`hasCatalogFormulae` / `hasCatalogCasks` はオーバーレイ配列が空でないかで初回ロード完了を判定します。データ源と UI 導線は [brew_integration_spec.md](brew_integration_spec.md) §9を参照。
 
 ### 9.2. 操作 `{@models_spec:s9-2}`
 
 * インストール、アンインストール、アップデートの実行と進行管理
 * `update()` — `brew update` のみ (例外スロー)。ツールバーは呼ばない
-* `refreshApplicationState()` — ツールバー Refresh: `brew update` のあとインストール済み、Outdated、`brew services` 一覧を再取得 (`isLoading` 1回)
+* `refreshApplicationState()` — ツールバー Refresh (Installed / Outdated / Taps 等): `brew update` のあとインストール済み、Outdated、`brew services` 一覧を再取得 (`isLoading` 1回)
+* `refreshCatalogFormulae()` / `refreshCatalogCasks()` — Formulae / Casks サイドバー・ツールバー Refresh。キャッシュ (TTL は6時間) → HTTP 取得 → `applyCatalog*Data`。Formulae / Casks では `refreshApplicationState` を使わない
 * `refreshInstalledPackages` / `refreshOutdatedPackages` — 引数 `managingLoading` (デフォルト `true`)。`refreshApplicationState` 内では `false` で二重トグルを避ける
 * パッケージ検索
 

@@ -79,7 +79,7 @@
 ## 6. カタログ HTTP と Info.plist `{@security_spec:s6}`
 
 * formulae.brew.sh への HTTPS は App Transport Security デフォルト (任意ロードなし) のまま行います。
-* `BrewFormulaeAPIClient` はリクエストごとに **User-Agent** を設定し、バンドル識別子・バージョンを文字列で含めます。
+* `BrewFormulaeAPIClient` はリクエストごとに **User-Agent** を設定し、バンドル識別子・バージョンを文字列で含めます。`URLSessionConfiguration.waitsForConnectivity = false` とし、オフライン時の長時間ブロックを避けます (失敗は `catalog*ErrorMessage` またはキャッシュ表示で扱う — [brew_integration_spec.md §9](brew_integration_spec.md))。
 * `CozyBrewApp/Info.plist` の `CFBundleVersion` は **`<string>`** とし、数値のみの plist 型で CFNetwork が User-Agent 組み立てに失敗しないようにします。
 
 ---

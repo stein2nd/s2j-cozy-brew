@@ -133,7 +133,7 @@
 │└┬─ CozyBrewUIComponents/  # UI コンポーネント・モジュール
 │　├─ Resources/  # en/ja Localizable.strings
 │　├─ BrewAlertView.swift  # エラー表示
-│　├─ BrewEnvironmentView.swift  # Homebrew 環境 (read-only、`brew config` 等)
+│　├─ BrewEnvironmentView.swift  # ナビ通知 + `BrewEnvironmentDetailView` (Homebrew 環境 read-only)
 │　├─ BrewOperationOverlay.swift  # Upgrade 等のオーバーレイ
 │　├─ BrewTerminalLauncher.swift
 │　├─ BrewUpgradeTerminalFallbackView.swift
@@ -173,7 +173,7 @@
 
 ### 3.2. About Window `{@architecture:s3-2}`
 
-* [S2J About Window](https://github.com/stein2nd/s2j-about-window) (≥ v3.0.0) の `AboutView` を SwiftUI `Window(id: about-cozy-brew)` で表示します (`openWindow`、Homebrew 環境ウィンドウと同様に初回は画面中央)。
+* [S2J About Window](https://github.com/stein2nd/s2j-about-window) (≥ v3.0.0) の `AboutView` を SwiftUI `Window(id: about-cozy-brew)` で表示します (`openWindow`、初回は画面中央)。
 * アイコン・タイトル・バージョン・著作権はライブラリヘッダー、本文は Markdown (GitHub)。**License** / **Acknowledgements** でバンドル `LICENSE.txt` と `ACKNOWLEDGEMENTS.md` をアプリケーション内表示。メニュー **About CozyBrew** と同一 UI です。
 
 ### 3.3. BrewUIComponents (CozyBrewUIComponents) `{@architecture:s3-3}`
@@ -189,13 +189,14 @@
   * `PackageUpgradeFailurePanel` / `BrewUpgradeTerminalFallbackView`: Cask Upgrade のターミナル委譲 (一覧は対象行の直下)。
 
 * **メインウィンドウ・ツールバー**
-  * Warnings 以外: **Refresh** → `BrewManager.refreshApplicationState()` (`brew update` + インストール済み、Outdated、**Taps** 再取得、`isLoading`)。
-  * **Settings / Homebrew 環境 (実装済み、G6/G7):** `Settings { CozyBrewSettingsView }` (⌘,)、`BrewEnvironmentView` (`Window(id: homebrew-environment)`、⇧⌘ E)。`BrewEnvironmentFetcher` が `brew config` 等を取得 — [ux_flows_spec.md §6](ux_flows_spec.md)。
+  * **Refresh** はサイドバーごとに分岐: Warnings → `refreshDoctorWarnings`、Environment → 環境スナップショット再取得、Security → `refreshSecuritySnapshot`、Formulae / Casks → `refreshCatalogFormulae` / `refreshCatalogCasks` (HTTP のみ)、それ以外 → `refreshApplicationState()` (`brew update` + インストール済み、Outdated、**Taps** 再取得、`isLoading`)。詳細は [brew_integration_spec.md §5.4](brew_integration_spec.md)。
+  * Formulae / Casks 一覧: `CatalogPageRangeBar` + `PackageListView` (ページ分割・タブ件数・未取得時 `.task`)。
+  * **Settings / Homebrew 環境 (実装済み、G6/G7):** `Settings { CozyBrewSettingsView }` (⌘,)、メインの **Environment** サイドバー (`BrewEnvironmentDetailView`、⇧⌘ E で選択)。`BrewEnvironmentFetcher` が `brew config` 等を取得 — [ux_flows_spec.md §6](ux_flows_spec.md)。
 
 * **サイドバー**
   * `S2JSourceListAdapter` / `CozyBrewSourceListSidebar` が `S2JSourceList.SidebarView` を `MainWindowView` に載せます。
-    * フェーズ1: フラット6セクション (`SidebarItem` 順)。Warnings は `customRowContent` でオレンジバッジ。
-    * フェーズ2: `SourceItem.group` による階層 (Installed packages / Catalog)。
+    * トップレベル: **Warnings** → **Environment** → **Security** (固定 UUID `SidebarItemSourceListRegistry`)。
+    * フェーズ2: `SourceItem.group` — Installed packages (Installed / Outdated / History) / Catalog (Formulae / Casks)。Warnings / Security は `customRowContent` でオレンジ・赤/緑バッジ。
 
 ### 3.4. CozyBrew App Target `{@architecture:s3-4}`
 

@@ -131,6 +131,16 @@ public final class BrewManager: ObservableObject {
         catalogCasksByPage[range] ?? []
     }
 
+    /// 指定ページに属する Formula 件数 (カタログ UI のタブ表示用)
+    public func catalogFormulaeCount(for range: CatalogPageRange) -> Int {
+        catalogFormulaeByPage[range]?.count ?? 0
+    }
+
+    /// 指定ページに属する Cask 件数 (カタログ UI のタブ表示用)
+    public func catalogCasksCount(for range: CatalogPageRange) -> Int {
+        catalogCasksByPage[range]?.count ?? 0
+    }
+
     /// Formula カタログが少なくとも1件読み込まれているか
     public var hasCatalogFormulae: Bool {
         !catalogFormulaeOverlay.isEmpty
