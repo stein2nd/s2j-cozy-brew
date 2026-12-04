@@ -90,6 +90,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSMinimumSystemVersion: "15.0"
+        LSMultipleInstancesProhibited: true
         NSHumanReadableCopyright: "Copyright © 2024 S2J. All rights reserved."
         NSPrincipalClass: NSApplication
         NSHighResolutionCapable: true
@@ -119,8 +120,8 @@ targets:
       DEVELOPMENT_TEAM: PJWXCWS5U5
       ENABLE_HARDENED_RUNTIME: true
       ENABLE_APP_SANDBOX: false
-      MARKETING_VERSION: "1.1.2"
-      CURRENT_PROJECT_VERSION: "6"
+      MARKETING_VERSION: "1.1.3"
+      CURRENT_PROJECT_VERSION: "7"
       VERSIONING_SYSTEM: "apple-generic"
     dependencies:
       - target: CozyBrewCore
@@ -202,6 +203,8 @@ targets:
       MACOSX_DEPLOYMENT_TARGET: "15.0"
       TEST_TARGET_NAME: CozyBrewApp
       GENERATE_INFOPLIST_FILE: YES
+      # XCTest バンドルで Module Verifier / abi.json を要求しない
+      ENABLE_MODULE_VERIFIER: NO
 
 schemes:
   CozyBrewApp:
@@ -211,6 +214,7 @@ schemes:
         CozyBrewCore: all
         CozyBrewService: all
         CozyBrewUIComponents: all
+        CozyBrewUITests: [test]
     run:
       config: Debug
     test:

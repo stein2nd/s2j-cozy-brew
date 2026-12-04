@@ -63,6 +63,20 @@
                ReferencedContainer = "container:CozyBrew.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "F86DA3C4DFFE5DE8D6CC4EC9"
+               BuildableName = "CozyBrewUITests.xctest"
+               BlueprintName = "CozyBrewUITests"
+               ReferencedContainer = "container:CozyBrew.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction

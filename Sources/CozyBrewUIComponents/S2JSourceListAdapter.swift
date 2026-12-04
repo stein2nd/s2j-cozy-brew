@@ -163,7 +163,7 @@ public final class S2JSourceListAdapter: ObservableObject {
                   let found = service.findItem(id: SidebarItemSourceListRegistry.id(for: item))
             else { continue }
             var updated = found.item
-            let nextBadge = "\(count)"
+            let nextBadge = SourceListCountBadgeFormat.string(for: count)
             guard updated.badge != nextBadge else { continue }
             updated.badge = nextBadge
             service.updateItem(updated)

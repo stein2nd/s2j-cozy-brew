@@ -14,6 +14,7 @@
 | --- | --- |
 | [overview.md](overview.md) | プロジェクトの存在理由・目的・要件ゴールの明文化 |
 | [architecture.md](architecture.md) | コード構造と責務の明文化 |
+| [workspace_shell_spec.md](workspace_shell_spec.md) | メイン UI 骨格 (`MainWorkspaceShell`、Pane 分割 — CLI Manager 同型) |
 | [brew_integration_spec.md](brew_integration_spec.md) | brew CLI 契約・バイナリ検出・プロセス実行の定義 |
 | [brew-vulns-spec.md](brew-vulns-spec.md) | `brew vulns`、Security UI、`slices.brew` 脆弱性軸 (Issue `#22`) |
 | [maintenance-sharing-spec.md](maintenance-sharing-spec.md) | S2J Maintenance Store、App Group、他アプリケーション連携 (Issue `#21`) |

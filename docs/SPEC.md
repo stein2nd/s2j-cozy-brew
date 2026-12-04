@@ -197,7 +197,7 @@ S2J CozyBrew (Swift Package 名: `s2j-cozy-brew`) は、AppKit で実装され�
 
 * [S2J About Window](https://github.com/stein2nd/s2j-about-window) (v3.0.0以降) の `AboutView` を組込みます (SwiftUI `Window(id: about-cozy-brew)`)。
 * メニュー **About CozyBrew** から `openWindow(id: about-cozy-brew)` → S2J `AboutView` (SwiftUI `Window`、中央配置)。`.sheet` は使いません。
-* ヘッダー: Dock と同じアプリケーション・アイコン、`appName` / `Info.plist` のバージョン (任意ビルド番号) ・著作権。`AboutHeaderOptions` で `classicHorizontal` + `showBuildNumber`。
+* ヘッダー: Dock と同じアプリケーション・アイコン、`appName` / `Info.plist` のバージョン (任意ビルド番号)、著作権。`AboutHeaderOptions` で `classicHorizontal` + `showBuildNumber`。
 * 本文: `CozyBrewAbout.markdown` (短い説明のみ)。GitHub は下段 **`primaryLink`** (`CozyBrewAbout.primaryLinkTitle` / `primaryLinkURL`)。
 * **License** / **Acknowledgements**: バンドル `CozyBrewApp/Resources/LICENSE.txt` と `ACKNOWLEDGEMENTS.md` を `licenseResourceName` / `acknowledgementsResourceName` でアプリケーション内表示 (オフライン可)。Acknowledgements は onot 生成の Markdown (v3.0.0以降は Textual により表表示に対応)。ウィンドウは標準の閉じる操作で dismiss します。
 
@@ -279,8 +279,8 @@ struct BrewCommand {
     * ログストリーム、キャンセルボタンを表示します。
   * `BrewAlertView`:
     * friendly error + raw log toggle を表示します。
-  * `MainWindow`:
-    * Sidebar (S2J Source List) + Content Area (パッケージ一覧、検索、ステータスバー) を表示します。
+  * `MainWindowView` → `MainWorkspaceShell`:
+    * Sidebar (S2J Source List) + `BrewWorkspaceDetail` (一覧 Pane、検索、カタログページバー)。骨格は [workspace_shell_spec.md](workspace_shell_spec.md)。
   * `InstallFlowView`:
     * Install 操作の確認シート (一覧・詳細)。進行状況・失敗表示。uninstall / 単体 upgrade は行/詳細から直実行。
   * `BrewOperationOverlay`:
@@ -290,7 +290,7 @@ struct BrewCommand {
     * **B.** **Homebrew 環境** — `brew config` 等の read-only ([ux_flows_spec.md §6.2](ux_flows_spec.md)、[brew_integration_spec.md §11](brew_integration_spec.md))。
 
 * **サイドバー**
-  * `S2JSourceListAdapter` / `CozyBrewSourceListSidebar` が `S2JSourceList.SidebarView` を `MainWindowView` に載せます (`s2j-source-list` v2.0.14以降)。
+  * `S2JSourceListAdapter` / `CozyBrewSourceListSidebar` が `S2JSourceList.SidebarView` を **`MainWorkspaceShell`** に載せます (`MainWindowView` は移行シート等の chrome)。骨格は [workspace_shell_spec.md](workspace_shell_spec.md) (`s2j-source-list` v2.0.14以降)。
     * フェーズ1 (実装済み): フラット6セクション、Warnings オレンジバッジ (`customRowContent`)。
     * フェーズ2 (実装済み): トップレベル **Warnings** → **Environment** → **Security**、`SourceItem.group` で **Installed packages** (Installed / Outdated / History)、**Taps**、**Catalog** (Formulae / Casks)。
 
@@ -506,7 +506,8 @@ let package = Package(
 * ✅ `PackageDetailView` - パッケージ詳細 (`brew info` 補完セクション、README、ホームページ、アクションボタン。詳細中は検索バー非表示)
 * ✅ `InstallProgressView` - インストール進捗表示 (ログストリーム、キャンセルボタン)
 * ✅ `BrewAlertView` - エラー表示 (friendly メッセージ + raw log toggle)
-* ✅ `MainWindowView` - メインウィンドウ (`NavigationSplitView`、Formulae/Casks カタログ・ページバー件数・検索、Refresh 分岐)
+* ✅ `MainWorkspaceShell` / `BrewWorkspaceDetail` — メイン UI 骨格 (CLI Manager 同型、`NavigationSplitView`、Formulae/Casks カタログ・ページバー件数・検索、Refresh 分岐)。`MainWindowView` は chrome
+* ✅ `SourceListCountBadgeFormat` / `BrewManager+CatalogBadge` — サイドバー Formulae / Casks バッジ (ページ区分合計、10,000件超は圧縮)
 * ✅ `S2JSourceListAdapter` / `CozyBrewSourceListSidebar` - サイドバーを `S2JSourceList` に橋渡し (固定 UUID レジストリ、Warnings 行 `customRowContent`、`s2j-source-list` v2.0.14以降)
 * ✅ `BrewOperationOverlay` - 一覧/詳細での Upgrade 等の blocking オーバーレイ (`passwordFriendly` 等)
 * ✅ `PackageUpgradeFailurePanel` / `BrewUpgradeTerminalFallbackView` / `BrewTerminalLauncher` - Cask Upgrade 失敗時の行下パネルとターミナル委譲
@@ -522,6 +523,7 @@ let package = Package(
   * ✅ Settings シーン (`CozyBrewSettingsView`)。メニュー **Homebrew 環境…** (⇧⌘ E) は独立 `Window` を開かずメインの Environment を選択
   * ✅ License / Acknowledgements (`LICENSE.txt` / `ACKNOWLEDGEMENTS.md` バンドル、About 内表示)
   * ✅ `AppDelegate` クラスの実装 - macOS アプリケーションのライフサイクル管理
+  * ✅ `SingleInstanceLaunchGuard` + `LSMultipleInstancesProhibited` — 二重起動時は既存インスタンスを前面化して終了
     * ✅ `applicationDidFinishLaunching` - アプリケーション起動時にウィンドウを前面に表示
     * ✅ `applicationShouldHandleReopen` - Dock アイコンクリック時にウィンドウを表示
     * ✅ `@NSApplicationDelegateAdaptor` を使用して SwiftUI アプリケーションに統合
@@ -671,7 +673,7 @@ let package = Package(
 ### 12.1. 短期での改善予定 (1-3ヵ月) `{@spec:s12-1}`
 
 #### 12.1.1. 外部パッケージ統合の完成 `{@spec:s12-1-1}`
-* ✅ **S2J Source List 統合 (フェーズ1)** — `S2JSourceListAdapter`、`CozyBrewSourceListSidebar`、`MainWindowView` から `S2JSourceList.SidebarView` を利用 (フラット6セクション、Warnings オレンジバッジ、`s2j-source-list` v2.0.14以降)
+* ✅ **S2J Source List 統合 (フェーズ1)** — `S2JSourceListAdapter`、`CozyBrewSourceListSidebar`、`MainWorkspaceShell` に `S2JSourceList.SidebarView` を載せる (フラット6セクション、Warnings オレンジバッジ、`s2j-source-list` v2.0.14以降)
 * ✅ **S2J Source List (フェーズ2)** — `SourceItem.group` 階層 (Installed packages / Catalog)
 * ✅ **`InstallFlowView` 配線 (Install)** + **Upgrade All** 確認 UI
 * **残り (UI)**

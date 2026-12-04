@@ -6,6 +6,7 @@
 
   * 目的:
     * アプリケーション固有のリソース (Assets、Info.plist、App Sandbox/entitlements、メニュー定義、配布設定) を管理します。
+    * **単一プロセス** (`LSMultipleInstancesProhibited` + `SingleInstanceLaunchGuard`) と **単一メイン `Window`** (About / Settings は別シーン可)。[COMMON_SPEC.md](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/COMMON_SPEC.md) §2–3。
   * 依存:
     * `s2j-cozy-brew` (ライブラリ製品) と外部 S2J パッケージ群です。
 
@@ -59,6 +60,7 @@
 │├─ specs.md  # 仕様の起点
 │├─ status.md
 │├─ ux_flows_spec.md
+│├─ workspace_shell_spec.md
 │└─ testing_spec.md
 ├┬─ scripts/
 │├─ apply-heading-tags.py
@@ -87,7 +89,8 @@
 │├─ ContentView.swift  # ルートビュー
 │├─ CozyBrewAbout.swift  # S2J `AboutView` 用本文・リソース名
 │├─ CozyBrewApp.swift  # アプリケーション・エントリーポイント (Homebrew 未検出時のインストール・フロー含む)
-│├─ Info.plist  # アプリケーション・リソース
+│├─ SingleInstanceLaunchGuard.swift  # 二重起動時は既存インスタンスを前面化
+│├─ Info.plist  # アプリケーション・リソース (`LSMultipleInstancesProhibited`)
 │├┬─ Resources/
 ││├─ ACKNOWLEDGEMENTS.md
 ││├─ AppIcon-source.jpg
@@ -118,6 +121,7 @@
 ││├─ BrewManager+MaintenanceAndSecurity.swift
 ││├─ BrewManager+PackageInfo.swift
 ││├─ BrewManager+TapAndMigration.swift
+││├─ BrewManager+CatalogBadge.swift
 ││├─ BrewOperationHistory.swift
 ││├─ BrewTapInfo.swift
 ││├─ BrewUserMessage.swift
@@ -141,7 +145,12 @@
 │　├─ CozyBrewSettingsView.swift  # Settings (⌘,、`CozyBrewAppSettings`)
 │　├─ InstallFlowView.swift  # Install 確認シート
 │　├─ InstallProgressView.swift  # インストール進捗表示
-│　├─ MainWindowView.swift  # メイン・ウィンドウ (macOS 15.0+)
+│　├─ MainWindowView.swift  # アプリ chrome (移行シート、一括 Upgrade 等)
+│　├─ MainWorkspaceShell.swift  # `NavigationSplitView` + ツールバー Refresh
+│　├─ BrewWorkspaceDetail.swift / BrewWorkspaceProviding.swift / BrewWorkspacePanes.swift
+│　├─ BrewWorkspaceContext.swift / BrewWorkspaceSection.swift (`SidebarItem`)
+│　├─ WorkspaceSharedUI.swift / WorkspaceSearchEnvironment.swift
+│　├─ SourceListCountBadgeFormat.swift  # サイドバー件数バッジ (大きい値の圧縮)
 │　├─ PackageDetailView.swift  # パッケージ詳細 (`brew info` セクション + README / caveats)
 │　├─ PackageRowView.swift  # パッケージ一覧の行表示
 │　├─ PackageUpgradeFailurePanel.swift  # Upgrade 失敗 UI (行下)
@@ -183,7 +192,7 @@
   * `PackageDetailView`: `brew info` 情報 (Installed Versions / Options / Analytics / Recursive Runtime 含む)、依存関係、README (Markdown)、ホームページ・リンク。
   * `InstallProgressView`: ログストリーム、キャンセルボタンを表示します。
   * `BrewAlertView`: friendly error + raw log toggle を表示します。
-  * `MainWindow`: Sidebar (S2J Source List) + Content Area (パッケージ一覧、検索、ステータスバー) を表示します。
+  * `MainWindowView` → `MainWorkspaceShell`: Sidebar (S2J Source List) + `BrewWorkspaceDetail` (CLI Manager 同型の分割)。[workspace_shell_spec.md](workspace_shell_spec.md)
   * `InstallFlowView`: Install 操作の確認シート (一覧・詳細から表示)。uninstall / 単体 upgrade は直実行。
   * `BrewOperationOverlay`: Upgrade 等の blocking オーバーレイ (Cask は `passwordFriendly`)。
   * `PackageUpgradeFailurePanel` / `BrewUpgradeTerminalFallbackView`: Cask Upgrade のターミナル委譲 (一覧は対象行の直下)。
@@ -194,12 +203,14 @@
   * **Settings / Homebrew 環境 (実装済み、G6/G7):** `Settings { CozyBrewSettingsView }` (⌘,)、メインの **Environment** サイドバー (`BrewEnvironmentDetailView`、⇧⌘ E で選択)。`BrewEnvironmentFetcher` が `brew config` 等を取得 — [ux_flows_spec.md §6](ux_flows_spec.md)。
 
 * **サイドバー**
-  * `S2JSourceListAdapter` / `CozyBrewSourceListSidebar` が `S2JSourceList.SidebarView` を `MainWindowView` に載せます。
+  * `S2JSourceListAdapter` / `CozyBrewSourceListSidebar` が `S2JSourceList.SidebarView` を **`MainWorkspaceShell`** に載せます。Formulae / Casks の件数バッジは `catalogFormulaeBadgeCount` / `catalogCasksBadgeCount` + `SourceListCountBadgeFormat`。
     * トップレベル: **Warnings** → **Environment** → **Security** (固定 UUID `SidebarItemSourceListRegistry`)。
     * フェーズ2: `SourceItem.group` — Installed packages (Installed / Outdated / History) / Catalog (Formulae / Casks)。Warnings / Security は `customRowContent` でオレンジ・赤/緑バッジ。
 
 ### 3.4. CozyBrew App Target `{@architecture:s3-4}`
 
+* **起動**
+  * `LSMultipleInstancesProhibited` と `SingleInstanceLaunchGuard` (`CozyBrewApp` 起動時) で単一プロセスを担保します。検証は `npm run lint:single-instance-policy`。
 * **責務**
   * アプリケーションメニュー、環境設定、アプリケーションレベルの権限設定と Info.plist を管理します。
   * ビルド設定として、配布用のコード署名 / notarize などを実施します。

@@ -166,7 +166,7 @@ brew 未導入ユーザーに対して、公式インストール・スクリプ
 
 ### 5.4. ツールバー Refresh (一覧の再同期)`{@brew_integration_spec:s5-4}` `{@brew_integration_spec:s5-4}`
 
-右上 `arrow.clockwise` (ラベル **Refresh**) の動作は **選択中のサイドバー** により分岐します (`MainWindowView` ツールバー)。
+右上 `arrow.clockwise` (ラベル **Refresh**) の動作は **選択中のサイドバー** により分岐します (`MainWorkspaceShell` ツールバー)。
 
 | サイドバー | 呼び出し | 備考 |
 | --- | --- | --- |
@@ -206,10 +206,11 @@ brew 未導入ユーザーに対して、公式インストール・スクリプ
 
 * **Formulae** / **Casks** タブは [formulae.brew.sh](https://formulae.brew.sh/) の JSON API から取得します (`/api/formula.json` / `/api/cask.json`)。Web ページの HTML ではなく API を使用します。**Homebrew CLI (`brew update` 等) は不要** です。
 * 応答を `Formula` / `Cask` としてデコードし `Package` 化。ローカル `brew list` と名前照合してインストール状態を上書きします。
-* 一覧は **名前順**。UI では先頭文字の **7ページ** (`A–E` … `6–0`) に分割し、検索なしの場合は1ページ分のみ表示する (全件を1つの `List` に載せない)。ページバー (`CatalogPageRangeBar`) は読み込み後 **各タブに件数** を付けて表示する (例: `A – E (1234)`)。件数は `BrewManager.catalogFormulaeCount(for:)` / `catalogCasksCount(for:)`。
+* 一覧は **名前順**。UI では先頭文字の **7ページ** (`A–E` … `6–0`) に分割し、検索なしの場合は1ページ分のみ表示する (全件を1つの `List` に載せない)。ページバー (`CatalogPageRangeBar` / `WorkspaceSharedUI`) は `LazyVGrid` で折り返し、読み込み後 **各タブに件数** を付けて表示する (例: `A – E (1234)`)。件数は `BrewManager.catalogFormulaeCount(for:)` / `catalogCasksCount(for:)`。
+* **サイドバー Formulae / Casks バッジ:** 上記ページ件数の **合計** と一致 (`BrewManager+CatalogBadge`)。10,000件超は `SourceListCountBadgeFormat` でコンパクト表示 (`7,871` は通常表記のまま)。
 * 生 JSON を6時間キャッシュ (`BrewCache`)。`refreshCatalogFormulae()` / `refreshCatalogCasks()` は **有効なキャッシュを先に適用** してからネットワーク取得し、成功時に上書きします。decode はバックグラウンド、`catalog*Generation` で UI に再構築を通知します (巨大配列を `@Published` で渡さない)。
 * **取得タイミング**
-  * サイドバーで Formulae / Casks を選んだとき: `ContentAreaView` の `onChange(selectedSidebarItem)` で該当 `refreshCatalog*` を起動。
+  * サイドバーで Formulae / Casks を選んだとき: `BrewWorkspaceDetail` の `onChange(selectedSidebarItem)` → `BrewWorkspaceProvider.onSelect` で該当 `refreshCatalog*` を起動 (`PackageListView` 側の `.task` と併用)。
   * 一覧 (`PackageListView`) 表示中、カタログが空 (`hasCatalogFormulae` / `hasCatalogCasks` が false) のとき: `.task(id: selectedSidebarItem)` で初回取得を補完。
   * ツールバー **Refresh**: §5.4のとおりカタログ専用 `refreshCatalog*` (読み込み中は `catalogFormulaeIsLoading` / `catalogCasksIsLoading` でボタン無効)。
 * 初回取得中かつカタログ未読み込みのときのみ一覧にスピナー。ネットワーク失敗でキャッシュもない場合は `catalogFormulaeErrorMessage` / `catalogCasksErrorMessage` を表示します (キャッシュ表示済みの再取得失敗ではエラーを上書きしない)。

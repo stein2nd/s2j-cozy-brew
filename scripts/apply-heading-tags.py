@@ -35,7 +35,9 @@ TARGETS = [
     "docs/SPEC.md",
     "docs/specs.md",
     "docs/status.md",
+    "docs/testing_spec.md",
     "docs/ux_flows_spec.md",
+    "docs/workspace_shell_spec.md",
 ]
 
 

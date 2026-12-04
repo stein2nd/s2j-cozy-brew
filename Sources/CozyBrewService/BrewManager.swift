@@ -151,16 +151,6 @@ public final class BrewManager: ObservableObject {
         !catalogCasksOverlay.isEmpty
     }
 
-    /// サイドバー・バッジ用の Formulae カタログ件数（未取得時は 0）
-    public var catalogFormulaeBadgeCount: Int {
-        catalogFormulaeBase.count
-    }
-
-    /// サイドバー・バッジ用の Casks カタログ件数（未取得時は 0）
-    public var catalogCasksBadgeCount: Int {
-        catalogCasksBase.count
-    }
-
     /// サイドバー項目の件数バッジ（Installed / Outdated / Taps / Formulae / Casks）
     public struct SidebarBadgeCounts: Equatable, Sendable {
         /// インストール済みパッケージ数

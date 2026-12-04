@@ -2,6 +2,16 @@
 
 ## unreleased
 
+## 1.1.3 - 2026-12-04
+
+* **シェル:** `MainWindowView` を **CLI Manager 同型**に分割 — `MainWorkspaceShell`、`BrewWorkspaceDetail`、`BrewWorkspaceProvider`、`BrewWorkspacePanes`、`BrewWorkspaceContext`、`WorkspaceSharedUI` ([workspace_shell_spec.md](docs/workspace_shell_spec.md)、[xcode-common-specs COMMON_SPEC §4](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/COMMON_SPEC.md))
+* **Catalog UX:** `CatalogPageRangeBar` を `LazyVGrid` に変更 (`WorkspaceSharedUI`) — 件数付きチップの行折り返しを安定化
+* **UX:** サイドバー Formulae / Casks バッジをページ区分件数の合計にそろえ (`BrewManager+CatalogBadge`)、`SourceListCountBadgeFormat` で10,000件超をコンパクト表示 (`478K` 等)
+* **品質:** 単一プロセス — `Info.plist` の `LSMultipleInstancesProhibited`、`SingleInstanceLaunchGuard`、`npm run lint:single-instance-policy`
+* **テスト:** `SourceListCountBadgeFormatTests` (UIComponents ユニット)
+* **開発:** `project.yml` — UITests で `ENABLE_MODULE_VERIFIER: NO`、Scheme の重複 `CozyBrewApp.xcscheme` 整理、`CozyBrewUITests` を Scheme に追加
+* **docs:** 上記を `workspace_shell_spec` / `specs.md` / `architecture` / `brew_integration_spec` / `SPEC` / `status` に反映
+
 ## 1.1.2 - 2026-12-03
 
 * **Catalog (Formulae / Casks):** ツールバー Refresh を `refreshCatalogFormulae` / `refreshCatalogCasks` に分離 (`brew update` は行わない)。サイドバー選択時の取得に加え、カタログ未読み込み時は `PackageListView` の `.task` で初回取得を補完

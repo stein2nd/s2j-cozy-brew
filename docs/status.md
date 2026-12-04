@@ -2,8 +2,8 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 最終更新 | 2026-11-29 |
-| アプリケーション版 (正本) | `package.json` → **1.0.27** (build **4**) |
+| 最終更新 | 2026-12-04 |
+| アプリケーション版 (正本) | `package.json` → **1.1.2** (build **6**) — 未リリース変更は [CHANGELOG.md](../CHANGELOG.md) `unreleased` |
 | SPM pin | `s2j-source-list` revision `1f7375e` / `main`、`s2j-about-window` revision `290fbff` / `main` |
 
 ---
@@ -44,14 +44,14 @@
 
 | 機能名 | 実装済み/未実装 | 実装％ | 完了条件 (100%) |
 | --- | --- | --- | --- |
-| 仕様 (`docs/`) | 確定 | 100 | [§仕様・ドキュメント](#status-spec-docs) (9/9) |
+| 仕様 (`docs/`) | 確定 | 100 | [§仕様・ドキュメント](#status-spec-docs) (10/10) |
 | Swift Package 基盤 (Must) | 実装済み | 100 | [§SPM 基盤](#status-spm-base) (7/7) |
 | CozyBrewCore (Must) | 実装済み | 100 | [§Core](#status-core) (5/5) |
-| CozyBrewService (Must) | 実装済み | 100 | [§Service](#status-service) (7/7) |
-| CozyBrewApp ターゲット (Must) | 実装済み | 100 | [§App ターゲット](#status-app) (6/6) |
+| CozyBrewService (Must) | 実装済み | 100 | [§Service](#status-service) (9/9) |
+| CozyBrewApp ターゲット (Must) | 実装済み | 100 | [§App ターゲット](#status-app) (8/8) |
 | 日常 brew GUI (Must) | 実装済み | 100 | [§brew GUI](#status-brew-gui) (8/8) |
-| CozyBrewUIComponents | 実装済み | 100 | [§UI コンポーネント](#status-ui) (9/9) |
-| CI、ローカル品質 | 実装済み | 100 | [§CI・品質](#status-s-status-ci) (9/9) |
+| CozyBrewUIComponents | 実装済み | 100 | [§UI コンポーネント](#status-ui) (10/10) |
+| CI、ローカル品質 | 実装済み | 100 | [§CI・品質](#status-s-status-ci) (10/10) |
 | ローカライズ・アクセシビリティ | 実装済み | 100 | [§ローカライズ・アクセシビリティ](#status-l10n-a11y) (4/4) |
 | テストエクステンション (UI / 統合) | 実装済み | 100 | [§テスト拡張](#status-quality-ui) (4/4) |
 | プロダクトゴール (Should) | 実装済み | 100 | [§プロダクト Should](#status-should-product) (7/7) |
@@ -78,6 +78,7 @@
 * [x] [testing_spec.md](testing_spec.md) (テスト層、CI 範囲)
 * [x] [brew-vulns-spec.md](brew-vulns-spec.md) (Issue [#22](https://github.com/stein2nd/s2j-cozy-brew/issues/22)、`brew vulns`)
 * [x] [maintenance-sharing-spec.md](maintenance-sharing-spec.md) (Issue [#21](https://github.com/stein2nd/s2j-cozy-brew/issues/21)、Maintenance Store)
+* [x] [workspace_shell_spec.md](workspace_shell_spec.md) (メイン UI 骨格、`MainWorkspaceShell`)
 
 ### Maintenance Store & brew vulns (Issue #21 / #22) `{@status:s-h008}`
 
@@ -159,6 +160,7 @@
 * [x] `BrewCaskTerminalFallback` / `BrewCaskTerminalFallbackTests`
 * [x] `BrewCache` (TTL)
 * [x] Formulae/Casks カタログ API (`BrewCatalog` / `BrewFormulaeAPIClient`)
+* [x] カタログサイドバー件数 (`BrewManager+CatalogBadge`、ページ区分合計)
 * [x] `BrewDoctorParser` / Warnings タブ連携
 * [x] `brew services` 操作 ([brew_integration_spec.md](brew_integration_spec.md))
 * [x] Service ユニットテスト (Models / Cache / Catalog / doctor 等)
@@ -172,6 +174,7 @@
 * [x] `AppIcon.appiconset`
 * [x] `MARKETING_VERSION` / `buildNumber` → `Info.plist`
 * [x] Ack 生成 (`ack:doctor` / `ack:generate`、Release `.app` 前提)
+* [x] 単一プロセス (`LSMultipleInstancesProhibited` + `SingleInstanceLaunchGuard`)
 
 ### 日常 brew GUI (Must) `{@status:s-brew-gui-must}`
 
@@ -191,7 +194,7 @@
 
 ### CozyBrewUIComponents `{@status:s-cozybrewuicomponents}`
 
-* [x] `MainWindowView` (`NavigationSplitView`、カタログ・検索)
+* [x] `MainWindowView` → `MainWorkspaceShell` (`NavigationSplitView`、`BrewWorkspaceDetail`、カタログ・検索 — [workspace_shell_spec.md](workspace_shell_spec.md))
 * [x] `S2JSourceListAdapter` / `CozyBrewSourceListSidebar`
 * [x] `PackageRowView` / `PackageDetailView`
 * [x] `BrewAlertView` / `InstallProgressView` (部品)
@@ -200,6 +203,7 @@
 * [x] **`InstallFlowView` 本番配線** (一覧・詳細の **Install** → 確認シート → 進行/失敗) — [ux_flows_spec §3](ux_flows_spec.md)
 * [x] S2J Source List **フェーズ2** (`SourceItem.group`: Installed packages / Catalog)
 * [x] **Upgrade All** 確認 UI (Outdated 時ツールバー + `confirmationDialog` → `BrewManager.upgradeAll`)
+* [x] `SourceListCountBadgeFormat` + `SourceListCountBadgeFormatTests`
 
 ### CI、ローカル品質 `{@status:s-ci}`
 
@@ -212,6 +216,7 @@
 * [x] `npm run swift:pin-diff`
 * [x] CI で `npm run lint:swift`
 * [x] CI で `npm run version:check`
+* [x] `npm run lint:single-instance-policy` (`lint:swift` 内)
 
 ### ローカライズ・アクセシビリティ `{@status:s-h016}`
 

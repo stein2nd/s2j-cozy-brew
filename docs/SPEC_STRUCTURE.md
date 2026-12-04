@@ -27,6 +27,7 @@ Swift アプリケーションでも、「何を明文化するか」はドメ�
 | [specs.md](specs.md) | 仕様の起点。各 spec へのリンクと短い説明。 |
 | [overview.md](overview.md) | プロジェクトの存在理由・スコープ・準拠仕様への参照。 |
 | [architecture.md](architecture.md) | コード構造と責務。モジュール分割、ディレクトリ構成、依存関係。 |
+| [workspace_shell_spec.md](workspace_shell_spec.md) | メインウィンドウのシェル分割 (`MainWorkspaceShell` / Pane)。 |
 | [brew_integration_spec.md](brew_integration_spec.md) | brew CLI との連携契約。バイナリ検出、プロセス実行、インストーラ。 |
 | [models_spec.md](models_spec.md) | Formula / Cask / Tap / Package のモデル定義。`brew info --json=v2` 対応。 |
 | [ux_flows_spec.md](ux_flows_spec.md) | UX フロー。初回起動、パッケージ操作の流れ。 |

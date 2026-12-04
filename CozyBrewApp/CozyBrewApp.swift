@@ -7,6 +7,11 @@ import SwiftUI
 
 /// macOS 起動時の前面表示と、Dock 再クリック時のウィンドウ復帰を担当する。
 class AppDelegate: NSObject, NSApplicationDelegate {
+    /// 2 プロセス目は既存インスタンスを前面化して即終了する (`LSMultipleInstancesProhibited` の保険)。
+    func applicationWillFinishLaunching(_: Notification) {
+        _ = SingleInstanceLaunchGuard.terminateIfAnotherInstanceIsRunning()
+    }
+
     /// 起動直後にアプリをアクティブにし、メインウィンドウを前面へ出す。
     func applicationDidFinishLaunching(_: Notification) {
         // アプリ起動時にウィンドウを前面に表示
@@ -42,12 +47,14 @@ struct CozyBrewApp: App {
     @Environment(\.openWindow) private var openWindow
 
     var body: some Scene {
-        WindowGroup {
+        Window("CozyBrew", id: "main-window") {
             ContentView(manager: manager)
                 .frame(minWidth: 800, minHeight: 600)
         }
+        .defaultSize(width: 800, height: 600)
         .windowStyle(.automatic)
         .commands {
+            CommandGroup(replacing: .newItem) {}
             CommandGroup(replacing: .appInfo) {
                 Button("About CozyBrew") {
                     openWindow(id: "about-cozy-brew")
