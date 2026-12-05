@@ -2,9 +2,9 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 最終更新 | 2026-12-04 |
-| アプリケーション版 (正本) | `package.json` → **1.1.2** (build **6**) — 未リリース変更は [CHANGELOG.md](../CHANGELOG.md) `unreleased` |
-| SPM pin | `s2j-source-list` revision `1f7375e` / `main`、`s2j-about-window` revision `290fbff` / `main` |
+| 最終更新 | 2026-12-05 |
+| アプリケーション版 (正本) | `package.json` → **1.2.0** (build **8**) — リリース [v1.2.0](https://github.com/stein2nd/s2j-cozy-brew/releases/tag/v1.2.0)。開発中の変更は [CHANGELOG.md](../CHANGELOG.md) `unreleased` |
+| SPM pin | `s2j-source-list` `83dcf0d` / `main`、`s2j-about-window` `c923dfc` / `main`、`s2j-maintenance-store` `ee037e1` |
 
 ---
 
@@ -30,7 +30,7 @@
 | 完了率の定義・カテゴリー表・品質評価 | [SPEC.md §11](SPEC.md#114-実装完了率) |
 | Backlog、ロードマップ | [SPEC.md §12](SPEC.md#12-backlog) |
 | プロダクトゴール vs 現行実装 | [overview.md §2.1.1](overview.md#211-現行ビルドでできること--まだのこと) |
-| UX の現状と目標 | [ux_flows_spec.md §3](ux_flows_spec.md#30-現行実装-2026-11-15-時点) |
+| UX の現状と目標 | [ux_flows_spec.md §3](ux_flows_spec.md#30-現行実装-2026-11-22-時点) |
 | `brew vulns`、Security (#22) | [brew-vulns-spec.md](brew-vulns-spec.md) |
 | Maintenance Store、他アプリケーション連携 (#21) | [maintenance-sharing-spec.md](maintenance-sharing-spec.md) |
 | #21/#22実装順 (P0– P5) | [docs_mod/README.md](../docs_mod/README.md)、[maintenance-sharing-spec §8](maintenance-sharing-spec.md) |
@@ -268,21 +268,21 @@
 
 ## 全体スナップショット (カテゴリー別) `{@status:s-h020}`
 
-[SPEC.md §11.4](SPEC.md) と同期 (2026-11-22時点)。完了条件の機械集計は [§100% チェックリスト](#status-s100) を参照。
+[SPEC.md §11.4](SPEC.md#114-実装完了率) と同期 (**v1.2.0** / 2026-12-05)。完了条件の機械集計は [§100% チェックリスト](#status-s100) を参照。
 
 | カテゴリー | 完了率 | ひと言 |
 | --- | --- | --- |
-| Swift Package 基盤 | 100% | SPM、`lint:swift`、`version:sync` |
+| Swift Package 基盤 | 100% | SPM pin、`swift:ncu*`、`lint:swift`、`release:*` マイルストーン |
 | CozyBrewCore | 100% | 検出・プロセス・インストーラ |
-| CozyBrewService | 100% | Manager、カタログ、doctor |
-| CozyBrewUIComponents | 100% | サイドバー フェーズ2階層、`InstallFlowView`、`Upgrade All` 確認 |
-| CozyBrewApp Target | 100% | About、brew 未導入ガイド、App Icon |
-| テストコード | 100% | SPM UT + 統合 + UI レンダリング。XCUITest はローカル |
-| ローカライズ | 100% | `CozyBrewL10n` + en/ja `Localizable.strings` (システム優先言語) |
-| CI/CD | 100% | `swift-test` + `docs-lint` + `swift-quality` (`version:check` / `lint:swift`、Periphery は Release + IndexStore) |
-| Xcode プロジェクト | 100% | XcodeGen、署名用土台 |
+| CozyBrewService | 100% | カタログ、`brew doctor`、Maintenance merge / vulns |
+| CozyBrewUIComponents | 100% | Workspace Shell、Upgrade 失敗 L10n、Catalog バッジ、Environment / Security |
+| CozyBrewApp Target | 100% | **S2J Cozy Brew**、`s2j-cozy-brew.xcodeproj`、Custom URL `open/security`、単一プロセス |
+| テストコード | 100% | UT + 統合 + `UpgradeFailureMessagingTests`。XCUITest はローカル |
+| ローカライズ | 100% | en/ja + Cask アップグレード周辺 (残り文言は Backlog) |
+| CI/CD | 100% | `swift-test` + `docs-lint` + `swift-quality` |
+| Xcode プロジェクト | 100% | XcodeGen、`CozyBrewApp` スキーム、`npm run xcode:generate` |
 
-**全体 (カテゴリー平均): 100%** ([SPEC.md §11.4](SPEC.md) と同期)
+**全体 (カテゴリー平均): 100%** —9区分 ([SPEC.md §11.4](SPEC.md#114-実装完了率))
 
 ---
 
@@ -302,9 +302,12 @@
 | インストール履歴 | ✅ | `Application Support` 永続化 + History タブ |
 | 詳細 README | ✅ | caveats / GitHub README |
 | Cakebrew 移行 | ✅ | 初回検出シート (オプション) |
-| About / License / Acknowledgements | ✅ | S2J `AboutView` (SwiftUI `Window`) |
+| About / License / Acknowledgements | ✅ | **S2J Cozy Brew**、`AboutView`、Ack ホスト行 `sync-ack-host-from-package` |
 | Settings / Homebrew 環境 | ✅ | G6/G7 ([ux_flows_spec §6](ux_flows_spec.md)) |
 | バージョン同期 (`version` / `buildNumber`) | ✅ | `npm run version:sync` |
+| Cask アップグレード失敗意訳・ターミナル委譲 | ✅ | `CozyBrewL10n+UpgradeFailure` (v1.2.0) |
+| Custom URL (Maintenance) | ✅ 一部 | `s2j-cozy-brew://open/security` ([#23](https://github.com/stein2nd/s2j-cozy-brew/issues/23) で outdated / warnings 予定) |
+| GitHub Release 配布 zip | ✅ 手動 | `release:package-zip` / `release:upload-github-asset` ([G1](#status-gates)) |
 | `brew vulns` / Security (#22) | ✅ | Security タブ・`refreshSecuritySnapshot()` ([§P0–P5](#status-issue-21-22)) |
 | Maintenance Store / CLI 連携 (#21) | ✅ (CozyBrew) | `S2JMaintenanceStore`、Merger、App Group ([§P0–P5](#status-issue-21-22)) |
 
@@ -312,17 +315,19 @@
 
 ## 進行中の focus (短期) `{@status:s-focus}`
 
-[SPEC.md §12.1](SPEC.md) と同期。優先は上から検討。
+[SPEC.md §12.1](SPEC.md#121-短期での改善予定-1-3ヵ月) と同期。**v1.2.0** (2026-12-05) 時点。優先は上から検討。
 
 | # | initiative | 状態 |
 | --- | --- | --- |
-| 1 | S2J Source List **フェーズ2** (階層 `SourceItem.group`) | 完了 |
-| 2 | **`InstallFlowView` 本番配線** + Upgrade All 確認 | 完了 (Install 経路・一括 Upgrade) |
-| 3 | brew 未導入 UI の **手動/ DEBUG 検証** 手順の実装 (§3.4) | 文書のみ → 要 DEBUG 等 |
-| 4 | ローカライズ (en / ja) 初期 | 完了 (`CozyBrewL10n`) |
-| 5 | CI への `lint:swift` / `version:check` 組込み | 完了 (`swift-quality.yml`) |
-| 6 | **brew vulns、Security** ([#22](https://github.com/stein2nd/s2j-cozy-brew/issues/22)) | 仕様確定 → **P0** |
-| 7 | **Maintenance Store、他アプリケーション連携** ([#21](https://github.com/stein2nd/s2j-cozy-brew/issues/21)) | 仕様確定 → **P0** (#22と P0– P3共有) |
+| 1 | Custom URL で Outdated / Warnings を開く (`open/outdated`, `open/warnings`) ([#23](https://github.com/stein2nd/s2j-cozy-brew/issues/23)) | **P0** — 現状は `s2j-cozy-brew://open/security` のみ |
+| 2 | brew user-state の outdated / doctor **確認済み UI** (vulns との三軸 parity) ([#24](https://github.com/stein2nd/s2j-cozy-brew/issues/24)) | **P0** — `acknowledgeBrewVulns` のみ実装済み |
+| 3 | brew 未導入 UI の手動 / DEBUG 検証手順の整備 ([ux_flows_spec §3.4](ux_flows_spec.md#34-brew-未導入環境の手動検証-開発マシンに-brew-がある場合-ux_flows_specs3-4)) | 文書のみ → [§ゲート外 G4](#status-gates) |
+| 4 | Uninstall / 単体 Upgrade の確認フロー統一、ログストリーム共通化 | Backlog ([§12.1.1](SPEC.md#1211-外部パッケージ統合の完成-specs12-1-1)) |
+| 5 | L10n 残り (`stringsdict`、メニューバー英語直書き、`BrewNotAvailableView` 等) | 部分完了 ([§12.1.2](SPEC.md#1212-ローカライズ-初期対応-specs12-1-2)) |
+| 6 | GitHub Release への `.app` zip **CI 自動アップロード** / notarize | 手動 `release:upload-github-asset` 運用中 ([G1](#status-gates)) |
+| 7 | 統合シナリオ拡充・`CozyBrewUITests` の CI 組込み | Backlog ([§12.1.4](SPEC.md#1214-テストカバレッジ向上-specs12-1-4)) |
+
+**直近でフォーカスから外れたもの (参考):** S2J Source List フェーズ2、`InstallFlowView` + Upgrade All、CI `swift-quality` (`lint:swift` / `version:check`)、**brew vulns / Security** ([#22](https://github.com/stein2nd/s2j-cozy-brew/issues/22))、**Maintenance Store** ([#21](https://github.com/stein2nd/s2j-cozy-brew/issues/21)) (P0– P5完了)、en/ja 初期 L10n + Cask アップグレード失敗意訳 — **v1.2.0**。
 
 ---
 
@@ -338,6 +343,8 @@
 * **v1.0.13– v1.0.14** — Cask ターミナル委譲・行下失敗パネル、ツールバー `refreshApplicationState`、SPM pin 更新
 * **v1.0.15– v1.0.17** — `swift-quality.yml` 本番運用、CI 上の Periphery 導入 (Release `3.8.0` + IndexStore、`brew install periphery` は非推奨注釈・`libIndexStore` 問題のため不採用)
 * **v1.0.19– v1.0.20** — プロダクト Should、L10n、テストエクステンション、CI untap ダイアログ修正
+* **v1.1.1– v1.1.3** — Catalog UX、Environment サイドバー統合、`MainWorkspaceShell` 分割、単一プロセス
+* **v1.2.0** — **S2J Cozy Brew** ブランド、Maintenance / Security (#21/#22)、Cask アップグレード L10n、配布 zip 手順、Ack 同期
 
 ---
 
