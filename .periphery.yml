@@ -1,4 +1,4 @@
-project: CozyBrew.xcodeproj
+project: s2j-cozy-brew.xcodeproj
 schemes:
   - CozyBrewApp
 retain_public: true

@@ -44,7 +44,7 @@ grep -q 'SingleInstanceLaunchGuard' "$APP_SWIFT" || {
   echo "ERROR: SingleInstanceLaunchGuard not used in $APP_SWIFT"
   exit 1
 }
-grep -q 'Window("CozyBrew", id: "main-window")' "$APP_SWIFT" || {
+grep -q 'id: "main-window"' "$APP_SWIFT" || {
   echo "ERROR: main Window scene missing in $APP_SWIFT"
   exit 1
 }

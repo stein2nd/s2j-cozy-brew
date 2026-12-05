@@ -72,7 +72,7 @@
 │├─ test-local_macOS.sh
 │├─ test-local.sh
 │└─ verify-maintenance-app-group.sh
-├┬─ CozyBrew.xcodeproj  # Xcode プロジェクト (XcodeGen で生成済み)
+├┬─ s2j-cozy-brew.xcodeproj  # Xcode プロジェクト (XcodeGen で生成済み)
 │├─ project.pbxproj
 │└┬─ project.xcworkspace/
 │　├─ contents.xcworkspacedata
@@ -145,7 +145,7 @@
 │　├─ CozyBrewSettingsView.swift  # Settings (⌘,、`CozyBrewAppSettings`)
 │　├─ InstallFlowView.swift  # Install 確認シート
 │　├─ InstallProgressView.swift  # インストール進捗表示
-│　├─ MainWindowView.swift  # アプリ chrome (移行シート、一括 Upgrade 等)
+│　├─ MainWindowView.swift  # アプリケーション chrome (移行シート、一括 Upgrade 等)
 │　├─ MainWorkspaceShell.swift  # `NavigationSplitView` + ツールバー Refresh
 │　├─ BrewWorkspaceDetail.swift / BrewWorkspaceProviding.swift / BrewWorkspacePanes.swift
 │　├─ BrewWorkspaceContext.swift / BrewWorkspaceSection.swift (`SidebarItem`)

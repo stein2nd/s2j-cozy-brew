@@ -15,6 +15,6 @@ enum CozyBrewAbout {
 
     /// About 本文（Markdown）。アプリ名・バージョン等は `AboutView` 側で表示する。
     static let markdown = """
-    A modern SwiftUI app for managing Homebrew packages.
+    **S2J Cozy Brew** is a modern SwiftUI app for managing Homebrew packages.
     """
 }

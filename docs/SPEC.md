@@ -124,7 +124,7 @@ S2J CozyBrew (Swift Package 名: `s2j-cozy-brew`) は、AppKit で実装され�
 ├┬─ scripts/
 │├─ test-local_macOS.sh
 │└─ test-local.sh
-├┬─ CozyBrew.xcodeproj  # Xcode プロジェクト (XcodeGen で生成済み)
+├┬─ s2j-cozy-brew.xcodeproj  # Xcode プロジェクト (XcodeGen で生成済み)
 │├─ project.pbxproj
 │└┬─ project.xcworkspace/
 │　├─ contents.xcworkspacedata
@@ -157,7 +157,7 @@ S2J CozyBrew (Swift Package 名: `s2j-cozy-brew`) は、AppKit で実装され�
 ││├─ BrewManager+PackageInfo.swift / BrewManager+TapAndMigration.swift  # info 補完、tap/untap
 ││├─ BrewInfoTextParser.swift / BrewTapInfo.swift / FormulaDecoding.swift
 ││├─ BrewCaskTerminalFallback.swift  # Cask ターミナル委譲コマンド・判定
-││├─ BrewUserMessage.swift  # brew 出力の UI 向け意訳
+││├─ BrewUserMessage.swift  # 非 L10n 定数 (App Management URL)
 ││└─ Models.swift  # Formula、Cask、Tap、Package モデル定義
 │└┬─ CozyBrewUIComponents/  # UI コンポーネント・モジュール
 │　├─ MainWindowView.swift  # メイン・ウィンドウ (macOS 15.0+)
@@ -529,7 +529,7 @@ let package = Package(
     * ✅ `@NSApplicationDelegateAdaptor` を使用して SwiftUI アプリケーションに統合
 * ✅ `ContentView.swift` - メインコンテンツビュー
   * ✅ ウィンドウ表示の改善 (`onAppear` でウィンドウを確実に前面に表示)
-* ✅ `CozyBrew.xcodeproj` - Xcode プロジェクトファイル (XcodeGen で生成)
+* ✅ `s2j-cozy-brew.xcodeproj` - Xcode プロジェクトファイル (XcodeGen で生成)
 * ✅ `Info.plist` - アプリケーション情報設定
 * ✅ `Assets.xcassets` - アセットカタログ (`AppIcon.appiconset` 含む Dock 用アイコン)
 * ✅ `CozyBrewApp.entitlements` - アプリケーション権限設定

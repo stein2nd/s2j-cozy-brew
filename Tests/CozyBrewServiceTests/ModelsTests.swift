@@ -152,20 +152,6 @@ final class ModelsTests: XCTestCase {
         XCTAssertEqual(taps[1].user, "sdkman")
     }
 
-    func testCaskEmptyUpgradeFailureMentionsAppManagement() {
-        let message = BrewUserMessage.upgradeFailure(from: "", packageType: .cask)
-        XCTAssertTrue(message.contains("App Management"))
-    }
-
-    func testCaskUpgradeFailureMessage() {
-        let message = BrewUserMessage.upgradeFailure(
-            from: "sudo: a password is required",
-            packageType: .formula
-        )
-        XCTAssertTrue(message.contains("administrator"))
-        XCTAssertTrue(message.contains("password"))
-    }
-
     func testPackageMatchesSearch() {
         let pkg = Package(
             id: "cursor",

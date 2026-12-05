@@ -23,13 +23,10 @@ public struct BrewUpgradeTerminalFallbackView: View {
                 .font(.subheadline)
                 .fontWeight(.semibold)
 
-            Text(
-                "Homebrew may ask for your administrator password inside Terminal. "
-                    + "Do not run `sudo brew`; use the command below as-is."
-            )
-            .font(.caption)
-            .foregroundColor(.secondary)
-            .fixedSize(horizontal: false, vertical: true)
+            Text(CozyBrewL10n.terminalPasswordAdvice)
+                .font(.caption)
+                .foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
 
             Text(shellCommand)
                 .font(.system(.caption, design: .monospaced))
@@ -45,7 +42,10 @@ public struct BrewUpgradeTerminalFallbackView: View {
                     didCopy = true
                     terminalError = nil
                 } label: {
-                    Label(didCopy ? "Copied" : "Copy Command", systemImage: didCopy ? "checkmark" : "doc.on.doc")
+                    Label(
+                        didCopy ? CozyBrewL10n.terminalCopied : CozyBrewL10n.terminalCopyCommand,
+                        systemImage: didCopy ? "checkmark" : "doc.on.doc"
+                    )
                 }
                 .buttonStyle(.bordered)
 
@@ -65,7 +65,7 @@ public struct BrewUpgradeTerminalFallbackView: View {
                 .buttonStyle(.borderedProminent)
 
                 if package.type == .cask, let url = BrewUserMessage.appManagementSettingsURL {
-                    Link("App Management…", destination: url)
+                    Link(CozyBrewL10n.upgradeAppManagementLink, destination: url)
                         .font(.caption)
                 }
             }

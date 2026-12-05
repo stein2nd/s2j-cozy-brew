@@ -9,13 +9,13 @@
 
 Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え、下記もそろえます。
 
-* `CozyBrew.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`
+* `s2j-cozy-brew.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`
 
 ### CozyBrew の開発用 npm スクリプト (抜粋) `{@dependency_updates:s-cozybrew-npm}`
 
 | スクリプト | 用途 |
 | --- | --- |
-| `npm run xcode:generate` | `project.yml` から `CozyBrew.xcodeproj` を再生成 (`Sources/` に `.swift` を追加したあと必須) |
+| `npm run xcode:generate` | `project.yml` から `s2j-cozy-brew.xcodeproj` を再生成 (`Sources/` に `.swift` を追加したあと必須) |
 | `npm run lint:swift` | `xcode:generate` → `lint:maintenance-app-group` → SwiftLint → SwiftFormat → Periphery |
 | `npm run lint:maintenance-app-group` | App Group 正本チェック (`verify-maintenance-app-group.sh --sources-only`、`CozyBrewApp.entitlements` + `project.yml`) |
 | `npm run verify:maintenance-app-group` | ローカル: 署名済み `.app` の entitlements と Group コンテナ ([apple-developer-app-group-setup.md](apple-developer-app-group-setup.md)) |
@@ -32,27 +32,29 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 | `npm run release:before-tag-push` | `git tag` / GitHub Release の直前 |
 | `npm run build:release` | Release を `build/DerivedData` にビルドのみ |
 | `npm run build:release:clean` | 上記の前に `build/DerivedData` を削除 (フル Release。Finder の日付を新しくしたいとき) |
-| `npm run install:applications` | Release `.app` を `/Applications/CozyBrew.app` に ditto (実行中は中止、`--build` でビルド併用) |
+| `npm run install:applications` | Release `.app` を `/Applications/S2J Cozy Brew.app` に ditto (実行中は中止、`--build` でビルド併用) |
 | `npm run install:applications:build` | 上記と同じ (Release ビルド → 複製) |
 | `npm run install:applications:build:clean` | クリーン後に Release ビルド → `/Applications` に複製 (`--build --clean`) |
 
-### 版番号の正本 (CozyBrewApp) `{@dependency_updates:s-cozybrewapp}`
+### バージョン番号の正本 (CozyBrewApp) `{@dependency_updates:s-cozybrewapp}`
 
 | 項目 | 正本 | 備考 |
 | --- | --- | --- |
-| 表示版 (`MARKETING_VERSION`) | `package.json` → `version` | SemVer。プレリリースは当面想定しない |
+| 表示バージョン (`MARKETING_VERSION`) | `package.json` → `version` | SemVer。プレリリースは当面想定しない |
 | ビルド (`CURRENT_PROJECT_VERSION`) | `package.json` → `buildNumber` | **配布物を出すたび** に更新 (同じ `version` の再配布は Build のみ +1) |
 | Run Number | **使わない** | ローカル Release + `ack:generate` と整合させるため |
 
 **リリースチェックリスト (配布用)**
 
 1. 依存: 必要なら `ncu` 系 / `swift:ncu` → `swift:ncu:update` → `swift:install` → **`npm run release:after-spm-update`**
-2. 版: `package.json` の `version` / `buildNumber` を更新 (Build のみなら **`npm run version:bump-build`**)
+2. バージョン: `package.json` の `version` / `buildNumber` を更新 (Build のみなら **`npm run version:bump-build`**)
 3. 同期: **`npm run version:sync`** (`bump-build` はここまで含む)
 4. 品質: **`npm run lint:swift`** (日常どおり)
 5. Xcode: Clean / Package / Signing → **Release Build** の前に **`npm run release:before-release-build`**
 6. ビルド後: **`npm run release:after-release-build`** → Run でスモーク
 7. 公開前: CHANGELOG 追記 → commit → **`npm run release:before-tag-push`** → `git tag v*`
+
+`npm run ack:generate` は Syft が Release `.app` の `CFBundleShortVersionString` を SBOM に載せるため、生成のあと **`scripts/sync-ack-host-from-package.mjs`** で Components 表のホスト行 Version を `package.json` の `version` に上書きします (`ack.config.json` の `pipeline.noticeProductName` が行名の正本)。
 
 `lint:swift` のたびに `version:sync` は不要です。**配布・タグの直前** だけ上記マイルストーンを使います。
 
@@ -197,7 +199,7 @@ CozyBrew では SPM 依存が **2経路** あります。
 | 経路 | 定義 | ロック |
 | --- | --- | --- |
 | **CLI / `swift build`** | ルート `Package.swift` | ルート `Package.resolved` |
-| **Xcode (`CozyBrew.xcodeproj`)** | `project.yml` の `packages:` → `xcodegen` が `project.pbxproj` に書く | `CozyBrew.xcodeproj/.../swiftpm/Package.resolved` |
+| **Xcode (`s2j-cozy-brew.xcodeproj`)** | `project.yml` の `packages:` → `xcodegen` が `project.pbxproj` に書く | `s2j-cozy-brew.xcodeproj/.../swiftpm/Package.resolved` |
 
 `project.yml` で `branch: main` にしても、**`xcodegen generate` 前の `project.pbxproj` に `minimumVersion` が残っている** と、Xcode の **`Reset Package Caches`** 後に **semver (例: 3.0.1) 表示に戻ります**。
 

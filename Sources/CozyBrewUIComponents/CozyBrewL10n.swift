@@ -12,7 +12,7 @@ public enum CozyBrewL10n: Sendable {
     }()
 
     /// システムの「優先言語」と framework 内 `*.lproj` の交差から解決する (アプリ本体に ja が無くても `Localizable.strings` を参照できる)。
-    private static func localizationLocale() -> Locale {
+    static func localizationLocale() -> Locale {
         let available = Set(bundle.localizations)
         for preference in Locale.preferredLanguages {
             let language = preference.split(separator: "-").first.map(String.init) ?? preference
@@ -25,7 +25,7 @@ public enum CozyBrewL10n: Sendable {
     }
 
     /// モジュール内 `Localizable.strings` からキーと引数で表示文字列を組み立てる。
-    private static func tr(_ key: String, _ args: CVarArg...) -> String {
+    static func tr(_ key: String, _ args: CVarArg...) -> String {
         let locale = localizationLocale()
         let format = String(
             localized: String.LocalizationValue(key),
@@ -112,6 +112,11 @@ public enum CozyBrewL10n: Sendable {
     /// アプリ全体で使う表示文言（navigation title）
     public static var navigationTitle: String {
         tr("app.navigation_title")
+    }
+
+    /// アプリメニュー「About …」
+    public static var menuAbout: String {
+        tr("app.menu.about")
     }
 
     // MARK: - Toolbar & search
@@ -436,6 +441,101 @@ public enum CozyBrewL10n: Sendable {
     /// ターミナル委譲で使う表示文言（run）
     public static var runInTerminal: String {
         tr("terminal.run")
+    }
+
+    /// 単体アップグレードの進行オーバーレイ（Formula 等）
+    public static var upgradeOverlayUpgrading: String {
+        tr("upgrade.overlay.upgrading")
+    }
+
+    /// 単体アップグレードの進行オーバーレイ（Cask）
+    public static var upgradeOverlayUpgradingCask: String {
+        tr("upgrade.overlay.upgrading_cask")
+    }
+
+    /// 詳細画面のアンインストール進行オーバーレイ
+    public static var upgradeOverlayUninstalling: String {
+        tr("upgrade.overlay.uninstalling")
+    }
+
+    /// 詳細画面の汎用進行オーバーレイ
+    public static var upgradeOverlayWorking: String {
+        tr("upgrade.overlay.working")
+    }
+
+    /// Cask アップグレード中オーバーレイの補足
+    public static var upgradeCaskPasswordHint: String {
+        tr("upgrade.cask.password_hint")
+    }
+
+    /// アップグレード失敗（汎用・詳細なし）
+    public static var upgradeFailureGeneric: String {
+        tr("upgrade.failure.generic")
+    }
+
+    /// アップグレード失敗（管理者承認が必要な場合の導入）
+    public static var upgradeFailureAdminMayRequire: String {
+        tr("upgrade.failure.admin_may_require")
+    }
+
+    /// Cask が /Applications を更新する際の補足
+    public static var upgradeFailureCaskApplicationsAuth: String {
+        tr("upgrade.failure.cask_applications_auth")
+    }
+
+    /// App Management 確認の補足
+    public static var upgradeFailureCaskAppManagement: String {
+        tr("upgrade.failure.cask_app_management")
+    }
+
+    /// パスワードダイアログ承認の案内
+    public static var upgradeFailurePasswordRetry: String {
+        tr("upgrade.failure.password_retry")
+    }
+
+    /// ターミナル委譲 UI（Copy / Run）の案内
+    public static var upgradeFailureTerminalHintCopyRun: String {
+        tr("upgrade.failure.terminal_hint_copy_run")
+    }
+
+    /// 手動 `brew upgrade --cask` の案内
+    public static var upgradeFailureTerminalHintBrewCask: String {
+        tr("upgrade.failure.terminal_hint_brew_cask")
+    }
+
+    /// macOS が Cask 更新をブロックした場合の導入
+    public static var upgradeCaskBlockedIntro: String {
+        tr("upgrade.cask.blocked.intro")
+    }
+
+    /// システム設定「アプリの管理」への誘導
+    public static var upgradeCaskAppManagementGuidance: String {
+        tr("upgrade.cask.app_management_guidance")
+    }
+
+    /// ターミナルでの代替手順
+    public static var upgradeCaskBlockedTerminalAlternative: String {
+        tr("upgrade.cask.blocked.terminal_alternative")
+    }
+
+    /// ターミナル内での管理者パスワード案内
+    public static var terminalPasswordAdvice: String {
+        tr("terminal.password_advice")
+    }
+
+    /// ターミナル委譲のコピーボタン
+    public static var terminalCopyCommand: String {
+        tr("terminal.copy_command")
+    }
+
+    /// ターミナル委譲のコピー完了表示
+    public static var terminalCopied: String {
+        tr("terminal.copied")
+    }
+
+    /// App Management 設定へのリンク表示
+    public static var upgradeAppManagementLink: String {
+        tr("upgrade.app_management_link")
     }
 
     // MARK: - Taps

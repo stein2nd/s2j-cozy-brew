@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Release の CozyBrewApp.app を /Applications に ditto する。
+# Release の CozyBrewApp.app を /Applications/S2J Cozy Brew.app に ditto する。
 # 既定の導出先は build/DerivedData (Xcode 既定の DerivedData とは別)。
 #
 # Usage:
@@ -8,20 +8,20 @@
 #   ./scripts/install-applications.sh --build-only   # Release ビルドのみ (copy しない)
 #   ./scripts/install-applications.sh --build --clean # 上記の前に build/DerivedData を削除 (フル Release)
 #   ./scripts/install-applications.sh --src /path/to/CozyBrewApp.app
-#   ./scripts/install-applications.sh --dest /Applications/CozyBrew.app --force
+#   ./scripts/install-applications.sh --dest "/Applications/S2J Cozy Brew.app" --force
 #
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-PROJECT="CozyBrew.xcodeproj"
+PROJECT="s2j-cozy-brew.xcodeproj"
 SCHEME="CozyBrewApp"
 CONFIGURATION="Release"
 DERIVED_DATA="${DERIVED_DATA:-$ROOT/build/DerivedData}"
 PRODUCT_NAME="CozyBrewApp.app"
 DEFAULT_SRC="$DERIVED_DATA/Build/Products/$CONFIGURATION/$PRODUCT_NAME"
-DEST="${INSTALL_DEST:-/Applications/CozyBrew.app}"
+DEST="${INSTALL_DEST:-/Applications/S2J Cozy Brew.app}"
 DO_BUILD=false
 BUILD_ONLY=false
 DO_INSTALL=true
@@ -32,7 +32,7 @@ SRC=""
 usage() {
   sed -n '3,9p' "$0" | sed 's/^# \{0,1\}//'
   echo ""
-  echo "環境変数: INSTALL_DEST (既定 /Applications/CozyBrew.app), DERIVED_DATA"
+  echo "環境変数: INSTALL_DEST (既定 \"/Applications/S2J Cozy Brew.app\"), DERIVED_DATA"
 }
 
 while [[ $# -gt 0 ]]; do

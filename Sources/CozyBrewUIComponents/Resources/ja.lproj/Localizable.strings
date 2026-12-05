@@ -13,7 +13,8 @@
 "sidebar.casks" = "Cask";
 "sidebar.group.installed_packages" = "インストール済みパッケージ";
 "sidebar.group.catalog" = "カタログ";
-"app.navigation_title" = "CozyBrew";
+"app.navigation_title" = "S2J Cozy Brew";
+"app.menu.about" = "S2J Cozy Brew について";
 
 /* Toolbar */
 "toolbar.refresh" = "更新";
@@ -87,15 +88,34 @@
 "security.open_vulnerabilities" = "オープンな脆弱性";
 "security.acknowledge" = "確認済みにする";
 
-/* Upgrade failure */
+/* Upgrade overlay / failure */
+"upgrade.overlay.upgrading" = "アップグレード中…";
+"upgrade.overlay.upgrading_cask" = "Cask をアップグレード中…";
+"upgrade.overlay.uninstalling" = "アンインストール中…";
+"upgrade.overlay.working" = "処理中…";
+"upgrade.cask.password_hint" = "macOS が管理者パスワードを求めることがあります。「プライバシーとセキュリティ」でアプリの変更がブロックされたと表示された場合は、システム設定 → プライバシーとセキュリティ → アプリの管理で S2J Cozy Brew を許可してから、もう一度お試しください。";
 "upgrade.failed.title" = "アップグレードに失敗しました";
 "upgrade.show_details" = "詳細を表示";
+"upgrade.failure.generic" = "アップグレードに失敗しました。";
+"upgrade.failure.admin_may_require" = "このアップグレードには管理者の承認が必要な場合があります。";
+"upgrade.failure.cask_applications_auth" = " 一部の Cask は /Applications 内のアプリを更新し、macOS の認証を求めます。";
+"upgrade.failure.cask_app_management" = " アプリの変更がブロックされた場合は、アプリの管理（オーバーレイの案内も参照）を確認してください。";
+"upgrade.failure.password_retry" = " パスワードのダイアログが表示された場合は承認してから、もう一度お試しください。";
+"upgrade.failure.terminal_hint_copy_run" = " 下の「コマンドをコピー」または「ターミナルで実行」を使ってください（`sudo brew` は付けないでください）。";
+"upgrade.failure.terminal_hint_brew_cask" = " またはターミナルで `brew upgrade --cask <名前>` を実行してください。";
+"upgrade.cask.blocked.intro" = "macOS が S2J Cozy Brew による他アプリの更新をブロックした可能性があります（プライバシーとセキュリティの通知）。";
+"upgrade.cask.app_management_guidance" = "システム設定 → プライバシーとセキュリティ → アプリの管理: S2J Cozy Brew をオンにしてください（他アプリを変更する Cask のアップグレードに必要です）。";
+"upgrade.cask.blocked.terminal_alternative" = "別の方法として、ターミナルで `brew upgrade --cask <名前>` を実行できます。";
+"upgrade.app_management_link" = "アプリの管理…";
 "terminal.continue" = "ターミナルで続行";
 "terminal.run" = "ターミナルで実行";
+"terminal.password_advice" = "ターミナル内で Homebrew が管理者パスワードを求めることがあります。`sudo brew` は実行せず、下のコマンドをそのまま使ってください。";
+"terminal.copy_command" = "コマンドをコピー";
+"terminal.copied" = "コピーしました";
 
 /* Brew missing */
 "brew_missing.title" = "Homebrew が見つかりません";
-"brew_missing.message" = "CozyBrew を使うには Homebrew が必要です。Homebrew をインストールしてください。";
+"brew_missing.message" = "S2J Cozy Brew を使うには Homebrew が必要です。Homebrew をインストールしてください。";
 "brew_missing.instructions_title" = "インストール手順:";
 "brew_missing.install_auto" = "Homebrew を自動インストール";
 
@@ -126,8 +146,8 @@
 
 /* Cakebrew migration */
 "cakebrew_migration.title" = "Cakebrew 設定を取り込みますか？";
-"cakebrew_migration.message" = "この Mac に Cakebrew の設定が見つかりました。履歴を CozyBrew へ取り込むか、スキップできます。";
-"cakebrew_migration.message_version" = "Cakebrew %@ の設定が見つかりました。履歴を CozyBrew へ取り込むか、スキップできます。";
+"cakebrew_migration.message" = "この Mac に Cakebrew の設定が見つかりました。履歴を S2J Cozy Brew へ取り込むか、スキップできます。";
+"cakebrew_migration.message_version" = "Cakebrew %@ の設定が見つかりました。履歴を S2J Cozy Brew へ取り込むか、スキップできます。";
 "cakebrew_migration.history_count" = "Cakebrew 設定に履歴らしき行が %d 件あります。";
 "cakebrew_migration.import" = "取り込む";
 "cakebrew_migration.skip" = "あとで";
@@ -148,7 +168,7 @@
 "settings.cakebrew.import" = "Cakebrew 履歴を再取り込み";
 "settings.cakebrew.import_success" = "Cakebrew データを操作履歴に統合しました。";
 "settings.telemetry.toggle" = "匿名の利用統計を共有";
-"settings.telemetry.footer" = "現時点で CozyBrew はテレメトリを送信しません。この設定は将来のオプション機能用に保存されます。";
+"settings.telemetry.footer" = "現時点で S2J Cozy Brew はテレメトリを送信しません。この設定は将来のオプション機能用に保存されます。";
 "a11y.settings.open_environment" = "Homebrew 環境を開く";
 "a11y.settings.telemetry" = "匿名の利用統計";
 
@@ -160,7 +180,7 @@
 "environment.section.version" = "バージョン";
 "environment.section.config" = "brew config";
 "environment.section.homebrew_paths" = "Homebrew パス";
-"environment.section.cozybrew_data" = "CozyBrew データ";
+"environment.section.cozybrew_data" = "S2J Cozy Brew データ";
 "environment.section.shortcuts" = "ショートカット";
 "environment.brew_not_detected" = "Homebrew の実行ファイルを検出できませんでした。";
 "environment.architecture" = "アーキテクチャ:";

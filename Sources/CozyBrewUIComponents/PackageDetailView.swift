@@ -87,7 +87,7 @@ public struct PackageDetailView: View {
         .overlay {
             if isPerformingAction {
                 BrewOperationOverlay(
-                    title: performingActionTitle ?? "Working…",
+                    title: performingActionTitle ?? CozyBrewL10n.upgradeOverlayWorking,
                     footnote: performingActionFootnote,
                     style: performingActionFootnote == nil ? .blocking : .passwordFriendly
                 )
@@ -427,8 +427,8 @@ public struct PackageDetailView: View {
     private func performUpgrade() async {
         let isCask = activePackage.type == .cask
         await runBrewAction(
-            title: isCask ? "Upgrading Cask…" : "Upgrading…",
-            footnote: isCask ? BrewUserMessage.caskUpgradePasswordHint : nil
+            title: isCask ? CozyBrewL10n.upgradeOverlayUpgradingCask : CozyBrewL10n.upgradeOverlayUpgrading,
+            footnote: isCask ? CozyBrewL10n.upgradeCaskPasswordHint : nil
         ) {
             try await manager.upgrade(activePackage)
             await manager.refreshInstalledPackages()
@@ -443,7 +443,7 @@ public struct PackageDetailView: View {
 
     /// 詳細画面からパッケージのアンインストールを実行する
     private func performUninstall() async {
-        await runBrewAction(title: "Uninstalling…") {
+        await runBrewAction(title: CozyBrewL10n.upgradeOverlayUninstalling) {
             try await manager.uninstall(activePackage)
             await manager.refreshInstalledPackages()
             await manager.refreshOutdatedPackages()
@@ -497,7 +497,7 @@ public struct PackageDetailView: View {
     /// brew 操作失敗をユーザー向けメッセージに変換する
     private func brewActionErrorMessage(_ error: Error) -> String {
         if case let BrewManagerError.upgradeFailed(stderr) = error {
-            return BrewUserMessage.upgradeFailure(from: stderr, packageType: activePackage.type)
+            return CozyBrewL10n.upgradeFailure(from: stderr, packageType: activePackage.type)
         }
         return error.localizedDescription
     }

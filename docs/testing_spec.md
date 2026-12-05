@@ -38,7 +38,7 @@
 本プロジェクトでの **brew 連携統合** は、CLI を実際にたたかず次を結びます。
 
 * カタログ JSON / doctor 出力などの **フィクスチャ**
-* `BrewCatalog` / `BrewDoctorParser` / `BrewCaskTerminalFallback` / `BrewUserMessage` の連鎖
+* `BrewCatalog` / `BrewDoctorParser` / `BrewCaskTerminalFallback` / `CozyBrewL10n.upgradeFailure` の連鎖
 
 実 `brew` を使う検証は **ローカル手動** (Upgrade、Cask ターミナル委譲等) と [ux_flows_spec.md §3.4](ux_flows_spec.md) を参照。
 

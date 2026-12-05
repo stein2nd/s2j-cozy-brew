@@ -1,7 +1,7 @@
 # S2J CozyBrew
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-3.0.en.html)
-[![Xcode](https://img.shields.io/badge/Xcode-26.5%2B-blue?logo=Xcode&logoColor=white)](https://developer.apple.com/xcode/)
+[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/)
+[![Xcode](https://img.shields.io/badge/Xcode-27.2%2B-blue?logo=Xcode&logoColor=white)](https://developer.apple.com/xcode/)
 [![Swift](https://img.shields.io/badge/Swift-6.3-blue?logo=Swift&logoColor=white)](https://www.swift.org)
 [![macOS](https://img.shields.io/badge/macOS-15.0%2B-blue?logo=Apple&logoColor=white)](https://www.apple.com/macos/)
 
@@ -24,12 +24,14 @@ S2J CozyBrew は、Homebrew パッケージを管理するためのモダンな 
 * **Common Foundation**: Both apps comply with [xcode-common-specs COMMON_SPEC](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/COMMON_SPEC.md) and share libraries ([S2J Source List](https://github.com/stein2nd/s2j-source-list), [S2J About Window](https://github.com/stein2nd/s2j-about-window), and the [S2J Maintenance Store](https://github.com/stein2nd/s2j-maintenance-store) under the App Group **`group.com.s2j.maintenance`**).
 * **UI Framework**: Both S2J Cozy Brew and the CLI Manager adopt the **Workspace Shell** pattern for their main windows (`MainWorkspaceShell` → sidebar + details pane — [docs/workspace_shell_spec.md](docs/workspace_shell_spec.md)). However, since Cozy Brew is a Homebrew-only system, it **does not have** a root tab (TOP / npm / Composer). 
 * **Maintenance Store**: Based on the `maintenance-snapshot.json` file on the same Mac, Cozy Brew is responsible for updating **`slices.brew`**, while the CLI Manager is responsible for updating **`npm` / `composer`** (the rows are also separated on the dashboard - [docs/maintenance-sharing-spec.md](docs/maintenance-sharing-spec.md)).
+* **App Group**: Both applications require the `group.com.s2j.maintenance` entitlement (instructions: [docs/apple-developer-app-group-setup.md](docs/apple-developer-app-group-setup.md)).
  -->
 
 * **役割分担**: **S2J Cozy Brew** は **Homebrew** 専用の GUI です ([Cakebrew](https://github.com/brunophilipe/Cakebrew) から移植されました)。**[S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager)** は、**マルチエコシステム** 対応の CLI ツール (npm / Composer に加え、`brew` を単独で実行することなく、Homebrew の操作をガイド) の姉妹アプリケーションです。
 * **共通基盤**: 両アプリケーションとも [xcode-common-specs COMMON_SPEC](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/COMMON_SPEC.md) に準拠しており、ライブラリを共有しています ([S2J Source List](https://github.com/stein2nd/s2j-source-list)、[S2J About Window](https://github.com/stein2nd/s2j-about-window)、App Group **`group.com.s2j.maintenance`** 配下の [S2J Maintenance Store](https://github.com/stein2nd/s2j-maintenance-store))。
 * **UI フレームワーク**: S2J Cozy Brew と CLI Manager の両方とも、メインウィンドウに、**Workspace Shell** パターンを採用しています (`MainWorkspaceShell` → サイドバー + 詳細ペイン — [docs/workspace_shell_spec.md](docs/workspace_shell_spec.md))。ただし、Cozy Brew は、Homebrew 専用のシステムであるため、ルートタブ (TOP / npm / Composer) は **ありません**。
 * **Maintenance Store**: 同一 Mac 上の `maintenance-snapshot.json` にもとづき、Cozy Brew は **`slices.brew`** の更新を担当し、CLI Manager は **`npm` / `composer`** の更新を担当します (ダッシュボード上でも行が分離されている - [docs/maintenance-sharing-spec.md](docs/maintenance-sharing-spec.md))。
+* **App Group**: 両アプリケーションに `group.com.s2j.maintenance` の Entitlements が必要です (手順: [docs/apple-developer-app-group-setup.md](docs/apple-developer-app-group-setup.md))。
 
 ## Features
 
@@ -131,60 +133,52 @@ To build the application from source:
    ```
 
 <!-- 
-2. Create an Xcode project (if necessary):
+2. Dependencies and Xcode Projects:
  -->
 
-2. Xcode プロジェクトを生成します (必要な場合):
+2. 依存関係と Xcode プロジェクト:
 
    ```zsh
-   xcodegen generate
+   npm install
+   npm run xcode:generate
    ```
 
 <!-- 
-3. Open the project in Xcode:
+3. Open it in Xcode and click Run:
  -->
 
-3. Xcode でプロジェクトを開きます:
+3. Xcode で開いて Run:
 
    ```zsh
-   open CozyBrew.xcodeproj
+   open s2j-cozy-brew.xcodeproj
    ```
 
 <!-- 
-4. Build and run the application in Xcode.
+   Select the **CozyBrewApp** scheme, then build and run it.
  -->
 
-4. Xcode でアプリケーションをビルドして実行します
-
-### Using as a Swift Package
+   スキーム **CozyBrewApp** を選びビルド・実行します。
 
 <!-- 
-CoreLogic is available as a Swift package. Add the following to your `Package.swift` file:
+4. (Optional) Place the Release build in `/Applications`:
  -->
 
-コアロジックは Swift Package として利用可能です。`Package.swift` ファイルに下記を追加します:
+4. (任意) Release ビルドを **`/Applications/S2J Cozy Brew.app`** に配置 (CLI Manager と同様の製品名):
 
-```swift
-dependencies: [
-    .package(url: "https://github.com/stein2nd/s2j-cozy-brew.git", branch: "main")
-]
+   ```zsh
+   npm run install:applications:build
+   ```
+
+   CLI Manager と併用する場合は、同様に [CLI Manager の README](https://github.com/stein2nd/s2j-cli-manager#installation) に従い **`S2J CLI Manager.app`** もインストールしてください。
+
+### Quality checks (developers)
+
+```zsh
+swift test
+npm run lint:swift      # SwiftLint / SwiftFormat / Periphery + policy scripts
+npm run lint:docs
+npm run verify:maintenance-app-group   # 署名済みビルドで Store パス確認
 ```
-
-<!-- 
-This package provides the following products:
- -->
-
-パッケージは下記の製品を提供します:
-
-<!-- 
-* `CozyBrewCore` - Core functionality for Homebrew operations
-* `CozyBrewService` - Service layer with models and ViewModels
-* `CozyBrewUIComponents` - Reusable SwiftUI components
- -->
-
-* `CozyBrewCore` - Homebrew の操作に関する中核機能
-* `CozyBrewService` - モデルと ViewModel を含むサービス層
-* `CozyBrewUIComponents` - 再利用可能な SwiftUI コンポーネント
 
 ## Usage
 
@@ -210,7 +204,7 @@ Homebrew がインストールされ、検出されると:
 * **Actions**: From a row or the details view, you can perform Install (confirmation dialog), uninstall, or upgrade. In the “Outdated” section, **Upgrade All** is also available.
 * **Details**: Dependencies, supplementary sections for `brew info`, and README. The **Refresh** button in the toolbar reloads data based on the selected sidebar (for “Installed” views, this uses `brew update`; for the Formulae/Cask catalog, it uses the API only). 
 * **Formulae / Casks**: When in list view, the catalog is fetched first. You can switch between alphabetical pages using the catalog bar.
-* **Settings & Diagnostics**: **Settings…** (⌘,) opens the application settings. **Homebrew Environment…** (⇧⌘ E) selects the **Environment in the main sidebar** (edit via Terminal using `brew config`, etc.). **About CozyBrew** opens the About screen (version/build, GitHub, License/Acknowledgments).
+* **Settings & Diagnostics**: **Settings…** (⌘,) opens the application settings. **Homebrew Environment…** (⇧⌘ E) selects the **Environment in the main sidebar** (edit via Terminal using `brew config`, etc.). **About S2J Cozy Brew** opens the About screen (version/build, GitHub, License/Acknowledgments).
  -->
 
 * **サイドバー**: セクションを切り替えてリストを表示します。**Warnings** で `brew doctor` の結果 (本文は英語原文)、**Security** で脆弱性スキャン、**History** で install / upgrade / tap 等の操作履歴を確認できます。
@@ -218,7 +212,7 @@ Homebrew がインストールされ、検出されると:
 * **操作**: 行または詳細ビューから、Install (確認ダイアログ) / uninstall / upgrade を実行できます。Outdated では **Upgrade All** も利用できます。
 * **詳細**: 依存関係、`brew info` 補足セクション、README。ツールバー **Refresh** は選択中サイドバーに応じて再取得します (Installed 系では `brew update`、Formulae / Casks カタログでは API のみ)。
 * **Formulae / Casks**: リスト表示時に、カタログを最初に取得します。カタログバーでアルファベット順のページを切り替えることができます。
-* **設定・診断**: **Settings…** (⌘,) でアプリケーション設定。**Homebrew 環境…** (⇧⌘ E) は **メインサイドバーの Environment** を選択 (`brew config` 等、編集はターミナル)。**About CozyBrew** で About 画面が開きます (バージョン・ビルド、GitHub、License / Acknowledgements)。
+* **設定・診断**: **Settings…** (⌘,) でアプリケーション設定。**Homebrew 環境…** (⇧⌘ E) は **メインサイドバーの Environment** を選択 (`brew config` 等、編集はターミナル)。**About S2J Cozy Brew** で About 画面が開きます (バージョン・ビルド、GitHub、License / Acknowledgements)。
 
 <!-- 
 For implementation details, see [docs/overview.md](docs/overview.md) §2.1, [docs/status.md](docs/status.md), [docs/ux_flows_spec.md](docs/ux_flows_spec.md), and [docs/workspace_shell_spec.md](docs/workspace_shell_spec.md). The [CHANGELOG](CHANGELOG.md) serves as the official record of changes in released and development versions (including release **1.1.2** — main integration of Environment, the Catalog Refresh branch, and the separation of Workspace Shell into `unreleased`, among others).
@@ -249,7 +243,7 @@ This project follows a hybrid structure that includes both a Swift package and a
 * `Tests/` — `CozyBrewCoreTests` / `CozyBrewServiceTests` / `CozyBrewUIComponentsTests` / `CozyBrewUITests` (XCUITest is local)
 * `docs/` — Specifications and status ([docs/specs.md](docs/specs.md) index, [docs/status.md](docs/status.md), [docs/workspace_shell_spec.md](docs/workspace_shell_spec.md), [docs/SPEC.md](docs/SPEC.md))
 * `Package.swift` / `Package.resolved` — SPM (Dependencies: [s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store), `s2j-source-list`, `s2j-about-window`)
-* `project.yml` — XcodeGen (Generate `CozyBrew.xcodeproj` with `npm run xcode:generate`)
+* `project.yml` — XcodeGen (Generate `s2j-cozy-brew.xcodeproj` with `npm run xcode:generate`)
 * `package.json` — Official version numbers (`version` / `buildNumber`), npm scripts for linting, testing, and release
  -->
 
@@ -258,14 +252,14 @@ This project follows a hybrid structure that includes both a Swift package and a
   * `CozyBrewService/` — `BrewManager`、モデル、キャッシュ、doctor / vulns / カタログ API、Maintenance スナップショット連携、操作履歴、環境スナップショット (`BrewEnvironmentInfo`)、`CozyBrewAppSettings`
   * `CozyBrewUIComponents/` — `MainWindowView` (chrome) / `MainWorkspaceShell` / `BrewWorkspaceDetail` 等、Install フロー、詳細・失敗 UI、`CozyBrewSettingsView` / `BrewEnvironmentDetailView`、`SourceListCountBadgeFormat`、en/ja リソース
 * `CozyBrewApp/` — SwiftUI `@main` (`WindowGroup` + `Settings` + About の `Window`)、`SingleInstanceLaunchGuard`、`CozyBrewAbout` (本文、`primaryLink`、License / Ack リソース名)
-* `scripts/install-applications.sh` — Release `.app` のビルド、`/Applications` への `ditto` (`npm run build:release` / `install:applications*`)
+* `scripts/install-applications.sh` — Release `CozyBrewApp.app` のビルド、`/Applications/S2J Cozy Brew.app` への `ditto` (`npm run build:release` / `install:applications*`)
 * `scripts/verify-maintenance-app-group.sh` — App Group entitlements / コンテナ確認 (`npm run verify:maintenance-app-group`)
 * `scripts/verify-single-instance-policy.sh` — 単一プロセス契約のソース検証 (`npm run lint:single-instance-policy`)
 * `scripts/sync-localizable-strings.py` — `en.lproj` → `ja.lproj` キー追随 (`npm run l10n:sync-ja` / `l10n:check-ja`)
 * `Tests/` — `CozyBrewCoreTests` / `CozyBrewServiceTests` / `CozyBrewUIComponentsTests` / `CozyBrewUITests` (XCUITest はローカル)
 * `docs/` — 仕様・状態 ([docs/specs.md](docs/specs.md) 索引、[docs/status.md](docs/status.md)、[docs/workspace_shell_spec.md](docs/workspace_shell_spec.md)、[docs/SPEC.md](docs/SPEC.md))
 * `Package.swift` / `Package.resolved` — SPM (依存: [s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store)、`s2j-source-list`、`s2j-about-window`)
-* `project.yml` — XcodeGen (`npm run xcode:generate` で `CozyBrew.xcodeproj` を生成)
+* `project.yml` — XcodeGen (`npm run xcode:generate` で `s2j-cozy-brew.xcodeproj` を生成)
 * `package.json` — バージョン番号正本 (`version` / `buildNumber`)、lint / テスト / リリース用 npm スクリプト
 
 ### Setting Up Development Environment
@@ -314,7 +308,7 @@ To set up the development environment for this project:
 4. Xcode でプロジェクトを開きます:
 
    ```zsh
-   open CozyBrew.xcodeproj
+   open s2j-cozy-brew.xcodeproj
    ```
 
 <!-- 
@@ -361,7 +355,7 @@ npm run l10n:sync-ja       # Align “ja” with the structure of “en” (use 
 npm run verify:maintenance-app-group   # Local: Signed .app and Group container (optional)
 npm run version:check      # Are the versions and builds of `package.json` and Xcode synchronized?
 npm run build:release      # Build only the Release version in build/DerivedData
-npm run install:applications:build   # Copy “Release” to /Applications/CozyBrew.app
+npm run install:applications:build   # Copy Release to /Applications/S2J Cozy Brew.app
 npm run install:applications:build:clean   # Build and Clone After Deleting DerivedData
 ```
 

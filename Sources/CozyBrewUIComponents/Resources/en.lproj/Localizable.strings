@@ -13,7 +13,8 @@
 "sidebar.casks" = "Casks";
 "sidebar.group.installed_packages" = "Installed packages";
 "sidebar.group.catalog" = "Catalog";
-"app.navigation_title" = "CozyBrew";
+"app.navigation_title" = "S2J Cozy Brew";
+"app.menu.about" = "About S2J Cozy Brew";
 
 /* Toolbar */
 "toolbar.refresh" = "Refresh";
@@ -87,15 +88,34 @@
 "security.open_vulnerabilities" = "Open vulnerabilities";
 "security.acknowledge" = "Acknowledge";
 
-/* Upgrade failure */
+/* Upgrade overlay / failure */
+"upgrade.overlay.upgrading" = "Upgrading…";
+"upgrade.overlay.upgrading_cask" = "Upgrading Cask…";
+"upgrade.overlay.uninstalling" = "Uninstalling…";
+"upgrade.overlay.working" = "Working…";
+"upgrade.cask.password_hint" = "macOS may ask for an administrator password. If you see a Privacy & Security notice that app changes were blocked, allow S2J Cozy Brew under System Settings → Privacy & Security → App Management, then try again.";
 "upgrade.failed.title" = "Upgrade failed";
 "upgrade.show_details" = "Show details";
+"upgrade.failure.generic" = "Upgrade failed.";
+"upgrade.failure.admin_may_require" = "This upgrade may require administrator approval.";
+"upgrade.failure.cask_applications_auth" = " Some Casks update apps in /Applications and trigger macOS authentication.";
+"upgrade.failure.cask_app_management" = " If macOS blocked app changes, check App Management (see overlay note).";
+"upgrade.failure.password_retry" = " If a password dialog appeared, approve it and try again.";
+"upgrade.failure.terminal_hint_copy_run" = " Use Copy Command or Run in Terminal below (do not prefix with sudo brew).";
+"upgrade.failure.terminal_hint_brew_cask" = " Or run `brew upgrade --cask <name>` in Terminal.";
+"upgrade.cask.blocked.intro" = "macOS may have blocked S2J Cozy Brew from updating another app (Privacy & Security notification).";
+"upgrade.cask.app_management_guidance" = "System Settings → Privacy & Security → App Management: turn on S2J Cozy Brew (required for some Cask upgrades that modify other apps).";
+"upgrade.cask.blocked.terminal_alternative" = "Alternatively run `brew upgrade --cask <name>` in Terminal.";
+"upgrade.app_management_link" = "App Management…";
 "terminal.continue" = "Continue in Terminal";
 "terminal.run" = "Run in Terminal";
+"terminal.password_advice" = "Homebrew may ask for your administrator password inside Terminal. Do not run `sudo brew`; use the command below as-is.";
+"terminal.copy_command" = "Copy Command";
+"terminal.copied" = "Copied";
 
 /* Brew missing */
 "brew_missing.title" = "Homebrew Not Found";
-"brew_missing.message" = "Homebrew is required to use CozyBrew. Please install Homebrew to continue.";
+"brew_missing.message" = "Homebrew is required to use S2J Cozy Brew. Please install Homebrew to continue.";
 "brew_missing.instructions_title" = "Installation Instructions:";
 "brew_missing.install_auto" = "Install Homebrew Automatically";
 
@@ -126,8 +146,8 @@
 
 /* Cakebrew migration */
 "cakebrew_migration.title" = "Import Cakebrew settings?";
-"cakebrew_migration.message" = "Cakebrew preferences were found on this Mac. You can import any history into CozyBrew or skip.";
-"cakebrew_migration.message_version" = "Cakebrew %@ preferences were found. You can import any history into CozyBrew or skip.";
+"cakebrew_migration.message" = "Cakebrew preferences were found on this Mac. You can import any history into S2J Cozy Brew or skip.";
+"cakebrew_migration.message_version" = "Cakebrew %@ preferences were found. You can import any history into S2J Cozy Brew or skip.";
 "cakebrew_migration.history_count" = "%d history lines detected in Cakebrew preferences.";
 "cakebrew_migration.import" = "Import";
 "cakebrew_migration.skip" = "Not Now";
@@ -148,7 +168,7 @@
 "settings.cakebrew.import" = "Import Cakebrew history again";
 "settings.cakebrew.import_success" = "Cakebrew data was merged into operation history.";
 "settings.telemetry.toggle" = "Share anonymous usage statistics";
-"settings.telemetry.footer" = "CozyBrew does not send telemetry today. This preference is saved for a future optional feature.";
+"settings.telemetry.footer" = "S2J Cozy Brew does not send telemetry today. This preference is saved for a future optional feature.";
 "a11y.settings.open_environment" = "Open Homebrew Environment";
 "a11y.settings.telemetry" = "Anonymous usage statistics";
 
@@ -160,7 +180,7 @@
 "environment.section.version" = "Version";
 "environment.section.config" = "brew config";
 "environment.section.homebrew_paths" = "Homebrew paths";
-"environment.section.cozybrew_data" = "CozyBrew data";
+"environment.section.cozybrew_data" = "S2J Cozy Brew data";
 "environment.section.shortcuts" = "Shortcuts";
 "environment.brew_not_detected" = "Homebrew binary was not detected.";
 "environment.architecture" = "Architecture:";

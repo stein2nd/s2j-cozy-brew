@@ -2,6 +2,18 @@
 
 ## unreleased
 
+## 1.2.0 - 2026-12-05
+
+* **バージョン:** `package.json` / アプリケーション表示バージョンを **1.2.0** に更新
+* **ブランディング:** UI 正式名称を **S2J Cozy Brew** に統一 (`CFBundleDisplayName`、L10n、About、メニュー、カタログ API の User-Agent デフォルト値)
+* **配布:** `/Applications/S2J Cozy Brew.app` に複製 (`install-applications.sh`、CLI Manager 同型)
+* **開発:** Xcode プロジェクトを **`s2j-cozy-brew.xcodeproj`** にリネームし、旧 `CozyBrew.xcodeproj` を削除 (`project.yml` の `name:`、CLI Manager 同型)
+* **L10n:** 一覧・詳細の Cask アップグレードオーバーレイ、失敗意訳、ターミナル委譲 UI を `CozyBrewL10n` + `Localizable.strings` (en/ja) に集約 — `CozyBrewL10n+UpgradeFailure`、`BrewUserMessage` は App Management URL のみ
+* **テスト:** 失敗意訳の検証を `UpgradeFailureMessagingTests` (UIComponents) に移設
+* **docs / README:** 失敗意訳の所在 (`CozyBrewL10n`)、開発用 `.xcodeproj` パス、[S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager) との関係を反映 (`SPEC` / `testing_spec` / `ux_flows_spec` ほか)
+* **Acknowledgements:** `npm run ack:generate` のあと `scripts/sync-ack-host-from-package.mjs` で Components 表のホスト行 Version (と空なら License) を `package.json` に合わせる — `ack.config.json` の `pipeline.noticeProductName` (**S2J Cozy Brew**)。[dependency_updates.md](docs/dependency_updates.md) に運用を追記
+* **依存 (SPM):** `swift:ncu` / `swift:install` で main 追従を確認 — `s2j-about-window` `c923dfc`、`s2j-source-list` `83dcf0`（pin 変更なし）
+
 ## 1.1.3 - 2026-12-04
 
 * **シェル:** `MainWindowView` を **CLI Manager 同型**に分割 — `MainWorkspaceShell`、`BrewWorkspaceDetail`、`BrewWorkspaceProvider`、`BrewWorkspacePanes`、`BrewWorkspaceContext`、`WorkspaceSharedUI` ([workspace_shell_spec.md](docs/workspace_shell_spec.md)、[xcode-common-specs COMMON_SPEC §4](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/COMMON_SPEC.md))

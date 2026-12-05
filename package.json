@@ -1,7 +1,7 @@
 {
   "name": "s2j-cozy-brew",
-  "version": "1.1.3",
-  "buildNumber": 7,
+  "version": "1.2.0",
+  "buildNumber": 8,
   "description": "Using SwiftUI, reimplement the AppKit-based \"Cakebrew\".",
   "type": "module",
   "author": "Koutarou ISHIKAWA",
@@ -51,8 +51,8 @@
     "install:applications": "./scripts/install-applications.sh",
     "install:applications:build": "./scripts/install-applications.sh --build",
     "install:applications:build:clean": "./scripts/install-applications.sh --build --clean",
-    "lint:build": "xcodegen generate && xcodebuild build -project CozyBrew.xcodeproj -scheme CozyBrewApp -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO",
-    "analyze:swift": "xcodegen generate && xcodebuild analyze -project CozyBrew.xcodeproj -scheme CozyBrewApp -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO",
+    "lint:build": "xcodegen generate && xcodebuild build -project s2j-cozy-brew.xcodeproj -scheme CozyBrewApp -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO",
+    "analyze:swift": "xcodegen generate && xcodebuild analyze -project s2j-cozy-brew.xcodeproj -scheme CozyBrewApp -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO",
     "swift:ncu": "./scripts/swift-deps.sh check",
     "swift:ncu:update": "./scripts/swift-deps.sh update",
     "swift:install": "./scripts/swift-deps.sh install",
@@ -63,7 +63,7 @@
     "test:local:macOS": "./scripts/test-local_macOS.sh",
     "test:local:iOSfull": "./scripts/test-local.sh --ios-device \"iPad Pro\" --ios-version \"15.0\" --enable-xcode-project --xcodegen-auto-install",
     "ack:doctor": "s2j-acknowledgements doctor --config ack.config.json",
-    "ack:generate": "s2j-acknowledgements generate --config ack.config.json"
+    "ack:generate": "s2j-acknowledgements generate --config ack.config.json && node scripts/sync-ack-host-from-package.mjs"
   },
   "devDependencies": {
     "@s2j/acknowledgements": "^0.1.18",

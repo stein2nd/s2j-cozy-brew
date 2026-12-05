@@ -69,7 +69,7 @@
 
 ### 2.4. 失敗時 `{@ux_flows_spec:s2-4}`
 
-* CLI のエラーメッセージをフレンドリーな文に意訳して提示 (`BrewUserMessage`)
+* CLI のエラーメッセージをフレンドリーな文に意訳して提示 (`CozyBrewL10n.upgradeFailure`)
 * Cask Upgrade で `sudo` / TTY 不足等に該当する場合、**失敗した行の直下**に `PackageUpgradeFailurePanel` (Continue in Terminal / Copy / Run in Terminal / App Management)。長文は DisclosureGroup「Show details」
 * "Show raw log" で生ログも表示可能 (`BrewAlertView` 等・詳細画面は意訳テキストにログ末尾を含む場合あり)
 

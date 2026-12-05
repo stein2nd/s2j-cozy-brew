@@ -19,6 +19,8 @@
 	</array>
 	<key>CFBundleName</key>
 	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundleDisplayName</key>
+	<string>S2J Cozy Brew</string>
 	<key>CFBundlePackageType</key>
 	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
 	<key>CFBundleShortVersionString</key>
@@ -46,7 +48,7 @@
 		<false/>
 	</dict>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>CozyBrew opens Terminal to run Homebrew commands when a Cask upgrade needs an interactive administrator session.</string>
+	<string>S2J Cozy Brew opens Terminal to run Homebrew commands when a Cask upgrade needs an interactive administrator session.</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>

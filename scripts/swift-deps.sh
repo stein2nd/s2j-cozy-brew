@@ -18,7 +18,7 @@ cd "$ROOT"
 
 PACKAGE_SWIFT="$ROOT/Package.swift"
 PACKAGE_RESOLVED="$ROOT/Package.resolved"
-XCODE_RESOLVED="$ROOT/CozyBrew.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+XCODE_RESOLVED="$ROOT/s2j-cozy-brew.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
 
 latest_semver_tag() {
   local url="$1"

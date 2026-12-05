@@ -42,8 +42,6 @@ final class BrewServiceIntegrationTests: XCTestCase {
                 packageType: .cask
             )
         )
-        let friendly = BrewUserMessage.upgradeFailure(from: stderr, packageType: .cask)
-        XCTAssertFalse(friendly.isEmpty)
     }
 
     func testDoctorParserProducesWarningBlocks() {

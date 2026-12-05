@@ -10,7 +10,7 @@
 | --- | --- |
 | 2層 | (1) **シェル** — サイドバー選択 (`SidebarItem`) (2) **Pane** — Warnings / Formulae … の中身 |
 | 状態の正本 | `BrewManager` + `S2JSourceListAdapter.selectedSidebarItem` |
-| View 分割 | `MainWindowView` (アプリ chrome) → `MainWorkspaceShell` → `BrewWorkspaceDetail` + `BrewWorkspaceProvider` |
+| View 分割 | `MainWindowView` (アプリケーション chrome) → `MainWorkspaceShell` → `BrewWorkspaceDetail` + `BrewWorkspaceProvider` |
 
 Homebrew は単一エコシステムのため、CLI Manager のルートタブ (`RootShellView`) は **ありません**。
 

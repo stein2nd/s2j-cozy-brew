@@ -70,7 +70,7 @@ echo ""
 for candidate in \
   "${HOME}/Library/Developer/Xcode/DerivedData"/*/Build/Products/Debug/CozyBrewApp.app \
   "${HOME}/Library/Developer/Xcode/DerivedData"/*/Build/Products/Debug/CLIManagerApp.app \
-  "/Applications/CozyBrew.app" \
+  "/Applications/S2J Cozy Brew.app" \
   "/Applications/S2J CLI Manager.app"
 do
   for app in $candidate; do

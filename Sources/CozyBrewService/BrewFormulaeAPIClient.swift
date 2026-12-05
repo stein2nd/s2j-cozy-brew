@@ -25,7 +25,9 @@ public enum BrewFormulaeAPIClient {
     /// HTTP リクエスト用 User-Agent 文字列を組み立てる
     private static func cozyBrewUserAgent() -> String {
         let bundle = Bundle.main
-        let name = (bundle.object(forInfoDictionaryKey: "CFBundleName") as? String) ?? "CozyBrew"
+        let name = (bundle.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String)
+            ?? (bundle.object(forInfoDictionaryKey: "CFBundleName") as? String)
+            ?? "S2J Cozy Brew"
         let version = stringBundleValue("CFBundleShortVersionString") ?? "0"
         let build = stringBundleValue("CFBundleVersion") ?? "0"
         return "\(name)/\(version) (build \(build); macOS) CozyBrew"

@@ -47,7 +47,7 @@ struct CozyBrewApp: App {
     @Environment(\.openWindow) private var openWindow
 
     var body: some Scene {
-        Window("CozyBrew", id: "main-window") {
+        Window(CozyBrewL10n.navigationTitle, id: "main-window") {
             ContentView(manager: manager)
                 .frame(minWidth: 800, minHeight: 600)
         }
@@ -56,7 +56,7 @@ struct CozyBrewApp: App {
         .commands {
             CommandGroup(replacing: .newItem) {}
             CommandGroup(replacing: .appInfo) {
-                Button("About CozyBrew") {
+                Button(CozyBrewL10n.menuAbout) {
                     openWindow(id: "about-cozy-brew")
                 }
             }
@@ -71,7 +71,7 @@ struct CozyBrewApp: App {
         Window("About", id: "about-cozy-brew") {
             AboutView(
                 content: CozyBrewAbout.markdown,
-                appName: "CozyBrew",
+                appName: CozyBrewL10n.navigationTitle,
                 headerOptions: AboutHeaderOptions(
                     style: .classicHorizontal,
                     showBuildNumber: true,

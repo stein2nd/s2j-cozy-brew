@@ -1,6 +1,6 @@
-# OSS Notice for CozyBrewApp
+# OSS Notice for S2J Cozy Brew
 
-_Generated: 2026-12-04_
+_Generated: 2026-12-05_
 
 This product includes open source software components listed below. The full license texts are reproduced in the Licenses section.
 
@@ -8,7 +8,7 @@ This product includes open source software components listed below. The full lic
 
 | Name | Version | License | Copyright |
 |---|---|---|---|
-| CozyBrewApp | 1.1.3 | GPL-3.0-or-later |  |
+| S2J Cozy Brew | 1.2.0 | GPL-3.0-or-later |  |
 | s2j-about-window | 3.0.15 | GPL-3.0-or-later |  |
 | s2j-maintenance-store | 0.0.1 | GPL-3.0-or-later |  |
 | s2j-source-list | 2.0.27 | GPL-3.0-or-later |  |
@@ -35,7 +35,7 @@ This product includes open source software components listed below. The full lic
 
 ## Licenses
 ### GNU General Public License v3.0 or later (`GPL-3.0-or-later`)
-Used by: CozyBrewApp 1.1.3, s2j-about-window 3.0.15, s2j-maintenance-store 0.0.1, s2j-source-list 2.0.27
+Used by: S2J Cozy Brew 1.2.0, s2j-about-window 3.0.15, s2j-maintenance-store 0.0.1, s2j-source-list 2.0.27
 
 ```text
 GNU GENERAL PUBLIC LICENSE

@@ -106,7 +106,7 @@ Swift の **SPI はコンパイル時の公開範囲** であり、**サンド�
 <Group Containers>/<App Group ID>/
   S2JMaintenance/
     maintenance-snapshot.json    # canonical 件数・鮮度・delta・fingerprints
-    user-state.json              # ユーザー acknowledged baseline (両アプリ対等 R/W)
+    user-state.json              # ユーザー acknowledged baseline (両アプリケーション対等 R/W)
 ```
 
 * **読取:** friend アプリケーションは **`S2JMaintenanceStore` (Public)** でパス解決、decode。

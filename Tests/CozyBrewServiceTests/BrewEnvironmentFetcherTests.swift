@@ -22,7 +22,7 @@ final class BrewEnvironmentFetcherTests: XCTestCase {
             isBrewAvailable: false,
             operationHistoryPath: "/tmp/history.json",
             cacheDirectoryPath: "/tmp/cache",
-            appBundlePath: "/Applications/CozyBrew.app"
+            appBundlePath: "/Applications/S2J Cozy Brew.app"
         )
         XCTAssertEqual(snap.operationHistoryPath, "/tmp/history.json")
         XCTAssertNil(snap.brewVersionOutput)

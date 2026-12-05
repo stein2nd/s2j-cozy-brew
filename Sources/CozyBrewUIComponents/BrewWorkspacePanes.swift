@@ -297,11 +297,13 @@ struct PackageListView: View {
         upgradeErrorMessage = nil
         upgradeFailurePackage = nil
         upgradeFailureStderr = nil
-        upgradeOverlayTitle = package.type == .cask ? "Upgrading Cask…" : "Upgrading…"
-        upgradeOverlayFootnote = package.type == .cask ? BrewUserMessage.caskUpgradePasswordHint : nil
+        upgradeOverlayTitle = package.type == .cask
+            ? CozyBrewL10n.upgradeOverlayUpgradingCask
+            : CozyBrewL10n.upgradeOverlayUpgrading
+        upgradeOverlayFootnote = package.type == .cask ? CozyBrewL10n.upgradeCaskPasswordHint : nil
         defer {
             isUpgrading = false
-            upgradeOverlayTitle = "Upgrading…"
+            upgradeOverlayTitle = CozyBrewL10n.upgradeOverlayUpgrading
             upgradeOverlayFootnote = nil
         }
 
@@ -314,7 +316,7 @@ struct PackageListView: View {
             upgradeFailurePackage = package
             if case let BrewManagerError.upgradeFailed(stderr) = error {
                 upgradeFailureStderr = stderr
-                upgradeErrorMessage = BrewUserMessage.upgradeFailure(from: stderr, packageType: package.type)
+                upgradeErrorMessage = CozyBrewL10n.upgradeFailure(from: stderr, packageType: package.type)
             } else {
                 upgradeFailureStderr = ""
                 upgradeErrorMessage = error.localizedDescription

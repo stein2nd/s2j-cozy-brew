@@ -9,7 +9,7 @@ cd "$ROOT"
 
 RESOLVED=(
   "$ROOT/Package.resolved"
-  "$ROOT/CozyBrew.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+  "$ROOT/s2j-cozy-brew.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
 )
 
 for f in "${RESOLVED[@]}"; do

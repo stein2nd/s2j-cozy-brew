@@ -13,6 +13,7 @@
     "venvPath": "venv"
   },
   "pipeline": {
+    "noticeProductName": "S2J Cozy Brew",
     "feluda": true,
     "feludaArgs": [
       "--sbom-input",
@@ -29,7 +30,7 @@
     "onotConfig": "onot.yaml"
   },
   "xcode": {
-    "project": "CozyBrew.xcodeproj",
+    "project": "s2j-cozy-brew.xcodeproj",
     "scheme": "CozyBrewApp",
     "configuration": "Release",
     "productName": "CozyBrewApp.app",
