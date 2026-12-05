@@ -12,7 +12,7 @@
 * **テスト:** 失敗意訳の検証を `UpgradeFailureMessagingTests` (UIComponents) に移設
 * **docs / README:** 失敗意訳の所在 (`CozyBrewL10n`)、開発用 `.xcodeproj` パス、[S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager) との関係を反映 (`SPEC` / `testing_spec` / `ux_flows_spec` ほか)
 * **Acknowledgements:** `npm run ack:generate` のあと `scripts/sync-ack-host-from-package.mjs` で Components 表のホスト行 Version (と空なら License) を `package.json` に合わせる — `ack.config.json` の `pipeline.noticeProductName` (**S2J Cozy Brew**)。[dependency_updates.md](docs/dependency_updates.md) に運用を追記
-* **依存 (SPM):** `swift:ncu` / `swift:install` で main 追従を確認 — `s2j-about-window` `c923dfc`、`s2j-source-list` `83dcf0`（pin 変更なし）
+* **依存 (SPM):** `swift:ncu` / `swift:install` で main 追従を確認 — `s2j-about-window` `c923dfc`、`s2j-source-list` `83dcf0` (pin 変更なし)
 
 ## 1.1.3 - 2026-12-04
 
