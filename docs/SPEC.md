@@ -452,15 +452,25 @@ let package = Package(
 
 ## 9. 開発上のチェックリスト (短縮) `{@spec:s9}`
 
-* brew バイナリ検出ロジック実装
-* BrewProcess (非同期) 実装
-* JSON モデル (`brew info --json=v2`) 実装
-* BrewManager (ObservableObject) 実装
-* S2J Source List Adapter 実装
-* S2J About Window 統合
-* 初回起動時インストールフロー実装 (opt-in)
-* CI (macOS) ワークフロー実装
-* ローカライズ (en/ja) 実装
+日常開発および **配布リリース** の入口。詳細手順は [dependency_updates.md](dependency_updates.md)、索引は [status.md](status.md)。
+
+**Must (実装済み — 回帰確認用)**
+
+* ✅ `BrewBinaryLocator` / `BrewProcess` / `BrewManager` — 一覧、操作、`brew doctor` / カタログ HTTP、`fetchEnvironmentSnapshot`
+* ✅ `MainWorkspaceShell` + **Warnings → Environment → Security** — Outdated / Taps / Formulae Catalog、Casks Catalog / History
+* ✅ **Maintenance Store** (`group.com.s2j.maintenance`) — `slices.brew` 三軸 merge、`brew vulns`、Security 確認済み UI (vulns 軸)
+* ✅ Custom URL **`s2j-cozy-brew://open/security`** (`SingleInstanceLaunchGuard` と併用)
+* ✅ **S2J Cozy Brew** ブランド — `CFBundleDisplayName`、en/ja `CozyBrewL10n` (Cask アップグレード失敗意訳・オーバーレイ含む)、About / メニュー
+* ✅ `S2JSourceListAdapter`、`InstallFlowView`、Upgrade All 確認、`npm run lint:swift` / `npm run test:local:macOS`
+* ✅ CI — `swift-test.yml`、`docs-lint.yml`、`swift-quality.yml` (`version:check` + `lint:swift`)
+
+**配布リリース前 (`package.json` の `version` / `buildNumber` が正本)**
+
+1. SPM — `swift:ncu` → 必要なら `swift:ncu:update` / `swift:install` → **`npm run release:after-spm-update`**
+2. 版 — `version:sync` (または `version:bump-build`) → **`npm run release:before-release-build`**
+3. 配布ビルド — **`npm run release:build-distribution`** (`build:release` + `ack:generate` + ACK ホスト行同期)。差分があればコミット
+4. 公開 — CHANGELOG → **`npm run release:before-tag-push`** → `git push` / `git tag v*` / `gh release create`
+5. 資産 — **`npm run release:upload-github-asset`** (`S2J-Cozy-Brew-<version>-macOS.zip` を同タグの GitHub Release に添付)
 
 ## 11. 実装状況サマリー `{@spec:s11}`
 
@@ -494,10 +504,11 @@ let package = Package(
   * ✅ インストール/アンインストール/アップグレード操作
   * ✅ `update()` (`brew update` のみ) と `refreshApplicationState()` (Installed 系ツールバー Refresh: update + 一覧再取得)
   * ✅ `refreshCatalogFormulae()` / `refreshCatalogCasks()` — Formulae / Casks 専用 (HTTP、キャッシュ TTL、サイドバー / ツールバー / 初回 `.task`)
-  * ✅ `BrewCaskTerminalFallback` / `BrewUserMessage` (Cask 失敗意訳・ターミナル委譲判定)
+  * ✅ `BrewCaskTerminalFallback` + UI 層 `CozyBrewL10n.upgradeFailure` (旧 `BrewUserMessage` 意訳は App Management URL のみ Service に残置)
   * ✅ Formulae / Casks カタログ取得・キャッシュ・ページ用スナップショット API (`BrewFormulaeAPIClient`、`BrewCatalog` / パース、`catalog*Count(for:)`)
   * ✅ `brew doctor` 警告一覧 (Warnings タブ)
   * ✅ `fetchEnvironmentSnapshot` — Homebrew 環境画面用 (`BrewEnvironmentFetcher`)
+  * ✅ **Maintenance Store / Security** — 外部 SPM `S2JMaintenanceStore`、`MaintenanceSnapshotMerger`、`brew vulns --json`、`refreshSecuritySnapshot`、`slices.brew` 三軸 merge、`acknowledgeBrewVulns` ([maintenance-sharing-spec.md](maintenance-sharing-spec.md)、[brew-vulns-spec.md](brew-vulns-spec.md))
 * ✅ `BrewCache` - JSON キャッシュ機構 (TTL 対応、メタデータ管理、`directoryURL` 公開)
 * ✅ `BrewEnvironmentInfo` / `CozyBrewAppSettings` — 環境 read-only 取得、Settings 用 `UserDefaults` (テレメトリ opt-in 等)
 
@@ -510,7 +521,7 @@ let package = Package(
 * ✅ `SourceListCountBadgeFormat` / `BrewManager+CatalogBadge` — サイドバー Formulae / Casks バッジ (ページ区分合計、10,000件超は圧縮)
 * ✅ `S2JSourceListAdapter` / `CozyBrewSourceListSidebar` - サイドバーを `S2JSourceList` に橋渡し (固定 UUID レジストリ、Warnings 行 `customRowContent`、`s2j-source-list` v2.0.14以降)
 * ✅ `BrewOperationOverlay` - 一覧/詳細での Upgrade 等の blocking オーバーレイ (`passwordFriendly` 等)
-* ✅ `PackageUpgradeFailurePanel` / `BrewUpgradeTerminalFallbackView` / `BrewTerminalLauncher` - Cask Upgrade 失敗時の行下パネルとターミナル委譲
+* ✅ `PackageUpgradeFailurePanel` / `BrewUpgradeTerminalFallbackView` / `BrewTerminalLauncher` - Cask Upgrade 失敗時の行下パネルとターミナル委譲 (文言は `CozyBrewL10n` + `CozyBrewL10n+UpgradeFailure`)
 * ✅ `InstallFlowView` - 一覧・詳細の **Install** からシート表示 (確認 → 進行/失敗)。uninstall / 単体 upgrade は `PackageRowView` / `PackageDetailView` から直実行 (§11.3.4)
 * ✅ S2J Source List **フェーズ2** - `SourceItem.group` で Installed packages / Catalog 階層 (`S2JSourceListAdapter.makeRootItems`)
 * ✅ `CozyBrewSettingsView` / `BrewEnvironmentDetailView` — Settings (⌘,) とメイン **Environment** サイドバー (⇧⌘ E → `cozyBrewNavigateToEnvironment`、G6/G7)
@@ -521,9 +532,11 @@ let package = Package(
   * ✅ 自動インストールオプション (opt-in)
   * ✅ About ウィンドウ (`CozyBrewAbout.swift` + S2J `AboutView` / `Window(id: about-cozy-brew)`)
   * ✅ Settings シーン (`CozyBrewSettingsView`)。メニュー **Homebrew 環境…** (⇧⌘ E) は独立 `Window` を開かずメインの Environment を選択
-  * ✅ License / Acknowledgements (`LICENSE.txt` / `ACKNOWLEDGEMENTS.md` バンドル、About 内表示)
+  * ✅ License / Acknowledgements (`LICENSE.txt` / `ACKNOWLEDGEMENTS.md` バンドル、About 内表示)。`ack:generate` 後は `sync-ack-host-from-package.mjs` でホスト行 Version を `package.json` に同期
+  * ✅ ブランド **S2J Cozy Brew** — `CFBundleDisplayName`、配布パス `/Applications/S2J Cozy Brew.app` (`install-applications.sh`)
+  * ✅ Custom URL — `s2j-cozy-brew://open/security` → `cozyBrewNavigateToSecurity` (Outdated / Warnings は [#23](https://github.com/stein2nd/s2j-cozy-brew/issues/23))
   * ✅ `AppDelegate` クラスの実装 - macOS アプリケーションのライフサイクル管理
-  * ✅ `SingleInstanceLaunchGuard` + `LSMultipleInstancesProhibited` — 二重起動時は既存インスタンスを前面化して終了
+  * ✅ `SingleInstanceLaunchGuard` + `LSMultipleInstancesProhibited` — 二重起動時は既存インスタンスを前面化して終了 (`npm run lint:single-instance-policy`)
     * ✅ `applicationDidFinishLaunching` - アプリケーション起動時にウィンドウを前面に表示
     * ✅ `applicationShouldHandleReopen` - Dock アイコンクリック時にウィンドウを表示
     * ✅ `@NSApplicationDelegateAdaptor` を使用して SwiftUI アプリケーションに統合
@@ -537,8 +550,9 @@ let package = Package(
 #### 11.1.6. テストコード `{@spec:s11-1-6}`
 * ✅ `CozyBrewCoreTests` - BrewBinaryLocator、BrewProcess の基本テスト
 * ✅ `CozyBrewServiceTests` - Models、BrewCache、カタログ API、`brew doctor`、`BrewServiceIntegrationTests`、`BrewEnvironmentFetcherTests`、`CozyBrewAppSettingsTests`
-* ✅ `CozyBrewUIComponentsTests` - `UISnapshotRenderTests` (SwiftUI レンダリング)
+* ✅ `CozyBrewUIComponentsTests` — `UISnapshotRenderTests`、`SourceListCountBadgeFormatTests`、`UpgradeFailureMessagingTests`
 * ✅ `CozyBrewUITests` - macOS UI スモーク (ローカル。正本 [testing_spec.md](testing_spec.md))
+* ✅ リリース資産 — `release:build-distribution` / `release:package-zip` / `release:upload-github-asset` (GitHub Release への `.app` zip、[dependency_updates.md](dependency_updates.md))
 
 #### 11.1.7. CI/CD ワークフロー `{@spec:s11-1-7}`
 * ✅ `.github/workflows/swift-test.yml` - Swift テスト・ワークフロー
@@ -571,36 +585,23 @@ let package = Package(
 
 ### 11.2. ほとんど実装済み機能 (85-95% 完了) `{@spec:s11-2}`
 
-2026-11-14時点で該当なし (サイドバーの S2J Source List 統合は §11.1.4に反映済み)。
+2026-12-05時点で該当なし (v1.2.0時点の Must / Should は [status.md](status.md) で100% 追跡)。
 
 ### 11.3. 未実装機能 `{@spec:s11-3}`
 
 #### 11.3.1. ローカライズ `{@spec:s11-3-1}`
 * ✅ 英語 (en) / 日本語 (ja) — `Sources/CozyBrewUIComponents/Resources/{en,ja}.lproj/Localizable.strings`
 * ✅ `CozyBrewL10n` 経由で主要 UI 文言を参照。macOS **優先する言語** (`Locale.preferredLanguages`) + `CFBundleLocalizations` (`en`,`ja`) + framework 内 locale 解決 ([security_spec.md §4.1](security_spec.md#41-ローカライズ-security_specs4-1))
-* ⚠️ `Localizable.stringsdict`・複数形・残存の英語ハードコード (`CozyBrewApp` メニュー About / brew 未導入手順、外部 SPM) は Backlog
+* ⚠️ `Localizable.stringsdict`、複数形、残存の英語ハードコード (`BrewNotAvailableView`、一部メニュー、外部 SPM About 文言など) は §12 (Backlog)
 
 #### 11.3.2. CI/CD `{@spec:s11-3-2}`
-* ✅ `.github/workflows/` ディレクトリを作成済み
-* ✅ `.github/workflows/swift-test.yml` - Swift テスト・ワークフロー
-  * ✅ ジョブ構成を2つに: `test-macos`、`build-release`
-  * ✅ Swift Package テスト (`swift test --enable-code-coverage`)
-  * ✅ コードカバレッジの Codecov へのアップロード (`macos` フラグ)
-  * ✅ リリースビルド (`swift build -c release`)
-  * ✅ ビルド成果物のアップロード (Artifacts)
-* ✅ `.github/workflows/docs-lint.yml` - ドキュメント・リント・ワークフロー
-  * ✅ `lint-docs` ジョブ: `@s2j/docs-linter` (Node.js v24、`npm ci` / `npm run lint:docs`)
-* ✅ `scripts/test-local.sh` - ローカルテスト実行スクリプト (統合版)
-  * ✅ コミット前に CI/CD と同じテストを実行して問題を早期発見
-  * ✅ macOS/iPadOS 対応の汎用スクリプト
-  * ✅ Package.swift からのデフォルト値自動検出
-  * ✅ 優先順位: 1. コマンドライン引数 (npm スクリプトからの引数含む) > 2. 自動検出 (Package.swift から) > 3. 環境変数 > 4. デフォルト値
-  * ✅ 環境変数による柔軟なカスタマイズ
+
+§11.1.7と同一。GitHub Actions 三系統 + ローカル `test-local.sh` は **完了**。配布用 `.app` zip の GitHub Release 添付は **手動** `release:upload-github-asset` (notarize / CI 自動アップロードは Backlog、[status.md §ゲート外 G1](status.md))。
 
 #### 11.3.3. その他 `{@spec:s11-3-3}`
 * ✅ Cakebrew からの設定移行 (`CakebrewMigration`、オプション)
 * ✅ 主要画面の VoiceOver 対応 (`accessibilityLabel`、オーバーレイ `.isModal`)。細部・キーボードショートカットは §12.2.1Backlog
-* ❌ UI スナップショット・テスト
+* ⚠️ UI ゴールデンスナップショット (ピクセル一致) は未採用。`UISnapshotRenderTests` でレンダリング・メトリクス検証のみ
 
 #### 11.3.4. パッケージ操作 UI (`InstallFlowView` 統合) `{@spec:s11-3-4}`
 * ✅ **Install** — `InstallFlowView` シート (一覧・詳細)
@@ -613,21 +614,21 @@ let package = Package(
 **実装完了率の算出方法**:
 * 各カテゴリーを0% (未実装)、50% (部分実装)、100% (完全実装) で評価します。
 * 下表の **9カテゴリー** の算術平均を全体完了率とします (重み付けは均等)。
-* 再計算日の前提: カタログ、App Icon、サイドバー フェーズ2、Install/Upgrade All、**en/ja ローカライズ (初期)** まで完了。
+* 再計算日の前提: **v1.2.0** (2026-12-05) — Workspace Shell、Maintenance Store / Security (#21/#22)、単一プロセス、**S2J Cozy Brew** ブランド、Cask アップグレード L10n、GitHub Release zip 手順まで反映。正本版は `package.json` **1.2.0**。
 
-**カテゴリー別完了率** (2026-11-22時点):
+**カテゴリー別完了率** (2026-12-05時点):
 
 | カテゴリー | 完了率 | 備考 |
 | --- | --- | --- |
-| Swift Package 基盤 | 100% | `Package.swift`、SPM 依存 pin、`swift:ncu*`、ローカル `lint:swift` (`xcode:generate` 含む) / `lint:build` |
+| Swift Package 基盤 | 100% | `Package.swift`、SPM pin、`swift:ncu*`、`lint:swift` (`lint:maintenance-app-group` / `lint:single-instance-policy` 含む)、`release:*` マイルストーン |
 | CozyBrewCore | 100% | 全機能を実装済み |
-| CozyBrewService | 100% | 一覧・操作に加え Formulae/Casks カタログ、`brew doctor` パース等 |
-| CozyBrewUIComponents | 100% | サイドバー フェーズ2、`InstallFlowView` (Install)、`Upgrade All` 確認 |
-| CozyBrewApp Target | 100% | S2J `AboutView` (SwiftUI `Window`)、App Icon、`AppDelegate`、Homebrew 未導入フロー |
-| テストコード | 100% | UT + `BrewServiceIntegrationTests` + `UISnapshotRenderTests` + ローカル XCUITest ([testing_spec.md](testing_spec.md)) |
-| ローカライズ | 100% | en/ja `Localizable.strings` + `CozyBrewL10n` (システム優先言語に追従。一部英語は §11.3.1 `Backlog`) |
-| CI/CD | 100% | `swift-test` + `docs-lint` + `swift-quality` (`version:check` / `lint:swift`、Periphery は Release + IndexStore) |
-| Xcode プロジェクト | 100% | XcodeGen、`CozyBrewApp` スキーム、リソース一式、`npm run xcode:generate` |
+| CozyBrewService | 100% | カタログ、`brew doctor`、Maintenance merge / vulns コア |
+| CozyBrewUIComponents | 100% | Workspace Shell、Upgrade 失敗 L10n、Catalog バッジ、Environment / Security UI |
+| CozyBrewApp Target | 100% | **S2J Cozy Brew**、`s2j-cozy-brew.xcodeproj`、Custom URL `open/security`、単一プロセス |
+| テストコード | 100% | UT + 統合 + `UpgradeFailureMessagingTests` + ローカル XCUITest ([testing_spec.md](testing_spec.md)) |
+| ローカライズ | 100% | en/ja + Cask アップグレード周辺 (§11.3.1の残り文言は Backlog) |
+| CI/CD | 100% | `swift-test` + `docs-lint` + `swift-quality` |
+| Xcode プロジェクト | 100% | XcodeGen、`CozyBrewApp` スキーム、`npm run xcode:generate` |
 
 **全体実装の完了率**:
 
@@ -638,7 +639,8 @@ let package = Package(
 **100%** (テストコードエクステンションを含むカテゴリー平均)
 
 * **カテゴリー平均**: 9区分すべて100% (テストエクステンション・初期 L10n を反映)
-* **Should (プロダクトゴール)**: tap/untap GUI、インストール履歴、README 表示、Cakebrew 移行は完了 ([status.md §プロダクト Should](status.md))
+* **Should (プロダクトゴール)**: tap/untap、履歴、README、Cakebrew 移行、Maintenance / Security は完了 ([status.md §プロダクト Should](status.md))
+* **リリース**: GitHub [v1.2.0](https://github.com/stein2nd/s2j-cozy-brew/releases/tag/v1.2.0) + 配布 zip (`release:upload-github-asset`)
 * **CI**: `swift-test` / `docs-lint` / `swift-quality` (`version:check` + `lint:swift`)
 
 ### 11.5. 品質評価 `{@spec:s11-5}`
@@ -653,10 +655,9 @@ let package = Package(
   * 依存関係が明確
   * 再利用性を考慮した設計
 
-* **テスト**: ⚠️ 改善の余地あり
-  * 基本テストは実装済み
-  * カバレッジ向上が必要
-  * 統合テスト、UI テストは未実装
+* **テスト**: ✅ 基盤は良好 (⚠️ カバレッジ、XCUITest の CI 組込みは Backlog)
+  * `BrewServiceIntegrationTests`、UI コンポーネントテスト、ローカル `CozyBrewUITests` は実装済み
+  * Codecov 連携は CI 実行。ゴールデン UI スナップショットは未採用
 
 * **ドキュメント**: ✅ 良好
   * コードにコメントを記載
@@ -668,9 +669,34 @@ let package = Package(
 
 本章では、「今後の予定」を記載します。
 
-**残りの未実装・部分実装の機能**:
+**残りの未実装・部分実装の機能** (v1.2.0時点。Must / Should の完了状況は [status.md](status.md))。
 
 ### 12.1. 短期での改善予定 (1-3ヵ月) `{@spec:s12-1}`
+
+#### 12.1.0. Issue `#21` / `#22` フォローアップ (オープン) `{@spec:s12-1-0}`
+
+[#21](https://github.com/stein2nd/s2j-cozy-brew/issues/21) / [#22](https://github.com/stein2nd/s2j-cozy-brew/issues/22) は CozyBrew 側 P0– P5を完了済み。以下は close 時に切り出した **Maintenance 連携 UX** の拡張です。
+
+**[#23 改善: Custom URL で Outdated / Warnings を開く (`open/outdated`, `open/warnings`)](https://github.com/stein2nd/s2j-cozy-brew/issues/23)**
+
+* 現状: **`s2j-cozy-brew://open/security` のみ** (`MainWorkspaceShell.onOpenURL` → `cozyBrewNavigateToSecurity`)
+* ゴール:
+  * `s2j-cozy-brew://open/outdated` — Outdated (または Installed packages → Outdated) を選択・前面化
+  * `s2j-cozy-brew://open/warnings` — Warnings (`cozyBrewNavigateToWarnings` 相当)
+  * `open/security` と同型の URL パース、`SingleInstanceLaunchGuard` との組み合わせ
+  * [maintenance-sharing-spec.md](maintenance-sharing-spec.md) の Custom URL 表を実装済みに更新
+* 完了の目安: URL ハンドラのテスト1本以上、README / maintenance ミラーの URL 一覧更新
+* 非目標: 件数を URL パラメータで渡す (正本は `maintenance-snapshot.json`)、CLI Manager 側の発火 UI (別 Issue 可)
+
+**[#24 改善: brew user-state の outdated / doctor 確認済み UI (vulns と三軸 parity)](https://github.com/stein2nd/s2j-cozy-brew/issues/24)**
+
+* 現状: **vulns** の「確認済みにする」(`acknowledgeBrewVulns`) のみ。`user-state.json` の **outdated / doctor** 軸に同等の明示 UI は未提供
+* ゴール:
+  * Outdated / Warnings で baseline を記録する UI (vulns と同レベルの明示操作)
+  * `acknowledgments.brew.outdated` / `doctor` と対応 `fingerprints.*` を Store 正本に合わせて更新
+  * [S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager) の対等 R/W を維持
+* 完了の目安: 三軸の意味と vulns 実装との対照を `docs/` に追記、Store フィクスチャテスト、Outdated / Warnings のツールバーまたは一覧からの導線
+* 非目標: Refresh 成功だけでの silent acknowledge、`npm` / `composer` の user-state (CLI Manager 主管)
 
 #### 12.1.1. 外部パッケージ統合の完成 `{@spec:s12-1-1}`
 * ✅ **S2J Source List 統合 (フェーズ1)** — `S2JSourceListAdapter`、`CozyBrewSourceListSidebar`、`MainWorkspaceShell` に `S2JSourceList.SidebarView` を載せる (フラット6セクション、Warnings オレンジバッジ、`s2j-source-list` v2.0.14以降)
@@ -684,29 +710,17 @@ let package = Package(
 #### 12.1.2. ローカライズ (初期対応) `{@spec:s12-1-2}`
 * ✅ en / ja `Localizable.strings` (`CozyBrewUIComponents/Resources`)
 * ✅ 実行時の言語選択 (システム優先言語 + `CFBundleLocalizations`、§11.3.1)
-* **残り**: メニューバー英語直書き、`stringsdict`、外部 SPM / 翻訳カバレッジ拡大
+* ✅ v1.2.0: Cask 単体アップグレードのオーバーレイ・失敗意訳・ターミナル委譲 UI (`CozyBrewL10n+UpgradeFailure`)
+* **残り**: メニューバー英語直書き、`stringsdict`、`BrewNotAvailableView` 等、外部 SPM / 翻訳カバレッジ拡大
 
 #### 12.1.3. CI/CD ワークフロー `{@spec:s12-1-3}`
-* ✅ `.github/workflows/swift-test.yml` の作成 (完了)
-  * ✅ `test-macos` ジョブ: Swift Package テスト (`swift test --enable-code-coverage`)
-  * ✅ `build-release` ジョブ: リリースビルド (`swift build -c release`)
-  * ✅ コード・カバレッジの Codecov へのアップロード (`macos` フラグ)
-  * ✅ ビルド成果物のアップロード (Artifacts)
-* ✅ `.github/workflows/docs-lint.yml` の作成 (完了)
-  * ✅ `lint-docs` ジョブ: `@s2j/docs-linter` (Node.js v24)
-* ✅ `scripts/test-local.sh` の作成 (完了)
-  * ✅ macOS/iPadOS 対応の汎用ローカルテストスクリプト
-  * ✅ Swift Package テスト、Xcode プロジェクト生成とテスト、iOS/iPadOS テストを統合
-  * ✅ Package.swift から自動でデフォルト値を検出する機能を実装
-  * ✅ 優先順位: 1. コマンドライン引数 (npm スクリプトからの引数含む) > 2. 自動検出 (Package.swift から) > 3. 環境変数 > 4. デフォルト値
-  * ✅ 環境変数によるカスタマイズ対応
-* ✅ テスト・カバレッジ・レポートの生成 (実装済み - Codecov へのアップロード)
-* ✅ `.github/workflows/swift-quality.yml` (`version:check` + `lint:swift`、§11.1.7と同一手順)
+
+§11.1.7: **完了**。残り: GitHub Release への **`.app` zip 自動アップロード**、notarize (手動 `release:upload-github-asset` は v1.2.0で運用開始)。
 
 #### 12.1.4. テストカバレッジ向上 `{@spec:s12-1-4}`
-* BrewManager の統合テスト
-* UI コンポーネントのユニットテスト
-* エッジケースのテスト追加
+
+* ✅ `BrewServiceIntegrationTests`、`UpgradeFailureMessagingTests`、`UISnapshotRenderTests` (基盤あり)
+* **残り**: BrewManager のさらなる統合シナリオ、エッジケース、`CozyBrewUITests` の CI 組込み、カバレッジ閾値
 
 ### 12.2. 中期での改善予定 (3-6ヵ月) `{@spec:s12-2}`
 
@@ -727,15 +741,15 @@ let package = Package(
 * クラッシュレポートの統合 (opt-in)
 
 #### 12.2.4. UI/UX 改善 `{@spec:s12-2-4}`
-* パッケージ検索のリアルタイム更新
-* インストール履歴の表示
+
+* ✅ インストール履歴 — `BrewOperationHistoryStore` + サイドバー History
+* パッケージ検索のリアルタイム更新 (現状はクライアントフィルターで十分 — [status.md G3](status.md))
 * 依存関係ツリーの可視化
 * ダークモード対応の確認と調整
 
 #### 12.2.5. Cakebrew からの移行機能 `{@spec:s12-2-5}`
-* Cakebrew 設定ファイルの検出
-* 移行ウィザードの実装
-* インストール履歴の移行
+
+* ✅ `CakebrewMigration` 検出シート + 履歴取り込み (Settings から再実行可)
 
 ### 12.3. 長期での改善予定 (6ヵ月以上) `{@spec:s12-3}`
 
