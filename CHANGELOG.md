@@ -4,6 +4,8 @@
 
 ## 1.2.0 - 2026-12-05
 
+* **リリース:** `release:build-distribution` / `release:package-zip` / `release:upload-github-asset` — タグ付き GitHub Release に配布 zip (`S2J-Cozy-Brew-<version>-macOS.zip`) を添付する手順を [dependency_updates.md](docs/dependency_updates.md) に明記
+
 * **バージョン:** `package.json` / アプリケーション表示バージョンを **1.2.0** に更新
 * **ブランディング:** UI 正式名称を **S2J Cozy Brew** に統一 (`CFBundleDisplayName`、L10n、About、メニュー、カタログ API の User-Agent デフォルト値)
 * **配布:** `/Applications/S2J Cozy Brew.app` に複製 (`install-applications.sh`、CLI Manager 同型)

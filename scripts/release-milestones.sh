@@ -5,6 +5,8 @@
 #   before-release-build — Xcode Release Build の直前
 #   after-release-build  — Release Build のあと (Acknowledgements)
 #   before-tag-push      — git tag push / GitHub Release の直前
+#   build-distribution   — build:release → ack:generate (配布ビルド + ACK)
+#   upload-github-release — zip 化して GitHub Release に .app を添付
 #
 set -euo pipefail
 
@@ -19,6 +21,8 @@ Usage: ./scripts/release-milestones.sh <milestone>
   before-release-build 配布用 Release の前: version:check → swift:ncu
   after-release-build  Release ビルド後: ack:doctor → ack:generate
   before-tag-push      タグ push 前: version:check → swift:ncu → lint:docs
+  build-distribution   build:release → ack:doctor → ack:generate
+  upload-github-release  package-release-zip → gh release upload (タグは package.json 版)
 EOF
 }
 
@@ -55,6 +59,20 @@ case "$milestone" in
     run_npm swift:ncu
     run_npm lint:docs
     echo "OK: CHANGELOG.md 追記・コミット・tag v\$(node -p \"require('./package.json').version\") を忘れずに。"
+    echo "    gh release create のあと npm run release:upload-github-asset で .app zip を添付します。"
+    ;;
+  build-distribution)
+    echo "== build-distribution: 配布用 Release + Acknowledgements =="
+    run_npm build:release
+    run_npm ack:doctor
+    run_npm ack:generate
+    echo "OK: build/DerivedData に Release .app。ACK が変わったらコミットしてから tag を打ってください。"
+    ;;
+  upload-github-release)
+    echo "== upload-github-release: GitHub Release へ配布 zip を添付 =="
+    ./scripts/package-release-zip.sh
+    ./scripts/upload-github-release-asset.sh
+    echo "OK: S2J-Cozy-Brew-<version>-macOS.zip を Release にアップロードしました。"
     ;;
   ""|-h|--help|help)
     usage

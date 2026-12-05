@@ -254,7 +254,7 @@
 
 | # | 内容 | 備考 |
 | --- | --- | --- |
-| G1 | GitHub Release への `.app` / notarize 自動添付 | 配布方針は未確定 ([dependency_updates.md](dependency_updates.md)) |
+| G1 | GitHub Release への `.app` zip 添付 | ✅ 手動: `release:upload-github-asset` (notarize / CI 自動化は未実装) |
 | G2 | Mac App Store 提出 | Sandbox 見直しが別途必要 |
 | G3 | `brew search --json` を GUI 検索に使用 | 現状はクライアントフィルターで十分 |
 | G4 | brew 未導入 UI の DEBUG 強制分岐 | [ux_flows_spec §3.4](ux_flows_spec.md) |

@@ -412,10 +412,10 @@ When you open the `s2j-about-window`, please verify that the `AboutHeaderOptions
 **アプリケーションのバージョン番号**:
 
 <!-- 
-The `version` and `buildNumber` in `package.json` are the official values (which are also synchronized with the version and build information displayed in the “About” section). Before distribution, run `npm run version:sync` (or `version:bump-build`). For milestones immediately before tagging, follow the checklist in [dependency_updates.md](docs/dependency_updates.md), such as `npm run release:before-tag-push`.
+The `version` and `buildNumber` in `package.json` are the official values (which are also synchronized with the version and build information displayed in the “About” section). Before distribution, run `npm run version:sync` (or `version:bump-build`). Follow the release checklist in [dependency_updates.md](docs/dependency_updates.md): `release:build-distribution`, tag push, `gh release create`, then **`npm run release:upload-github-asset`** to attach `S2J-Cozy-Brew-<version>-macOS.zip`.
  -->
 
-`package.json` の `version` / `buildNumber` が正本です (About のバージョン・ビルド表示とも連動)。配布前は `npm run version:sync` (または `version:bump-build`)。タグ直前のマイルストーンは `npm run release:before-tag-push` など [dependency_updates.md](docs/dependency_updates.md) のチェックリストどおりです。
+`package.json` の `version` / `buildNumber` が正本です (About のバージョン、ビルド表示とも連動)。配布前は `npm run version:sync` (または `version:bump-build`)。[dependency_updates.md](docs/dependency_updates.md) のチェックリストに従い、`release:build-distribution` → タグ、`gh release create` → **`npm run release:upload-github-asset`** で GitHub Release に `.app` zip を添付します。
 
 ## Contributing
 
