@@ -1,6 +1,7 @@
-# S2J Cozy Brew — ワークスペース・シェル仕様
+# S2J Cozy Brew — Workspace shell 仕様
 
-> **状態:** 確定案。CLI Manager の [workspace_shell_spec.md](https://github.com/stein2nd/s2j-cli-manager/blob/main/docs/workspace_shell_spec.md) と **同型の骨格** を採用します (横断契約は [xcode-common-specs COMMON_SPEC.md §4](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/COMMON_SPEC.md))。
+> **状態:** 確定案。**S2J Cozy Brew 固有** (Homebrew 軸、ファイル対応) の正本です。  
+> **横断 (導入判断、プロトコル、ペイン種別):** [xcode-common-specs WORKSPACE_SHELL.md](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/WORKSPACE_SHELL.md)。ファイル対応は [COMMON_SPEC.md §4](https://github.com/stein2nd/xcode-common-specs/blob/main/docs/COMMON_SPEC.md)。CLI Manager との差分参照: [workspace_shell_spec.md](https://github.com/stein2nd/s2j-cli-manager/blob/main/docs/workspace_shell_spec.md)。
 
 ---
 
