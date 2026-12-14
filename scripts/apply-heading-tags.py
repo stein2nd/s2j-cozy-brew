@@ -20,11 +20,11 @@ EN_WORDS_RE = re.compile(r"[A-Za-z][A-Za-z0-9_-]*")
 MANUAL_SUFFIXES = frozenset({"heading-tags", "heading-tags-anchors", "quick-ref"})
 
 TARGETS = [
+    "docs/ack-sbom-license-trace.md",
     "docs/apple-developer-app-group-setup.md",
     "docs/architecture.md",
     "docs/brew_integration_spec.md",
     "docs/brew-vulns-spec.md",
-    "docs/maintenance-sharing-spec.md",
     "docs/dependency_updates.md",
     "docs/design_spec.md",
     "docs/maintenance-sharing-spec.md",
@@ -38,6 +38,7 @@ TARGETS = [
     "docs/testing_spec.md",
     "docs/ux_flows_spec.md",
     "docs/workspace_shell_spec.md",
+    "docs_mod/README.md",
 ]
 
 

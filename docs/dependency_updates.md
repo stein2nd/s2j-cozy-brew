@@ -53,12 +53,15 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 2. バージョン: `package.json` の `version` / `buildNumber` を更新 (Build のみなら **`npm run version:bump-build`**)
 3. 同期: **`npm run version:sync`** (`bump-build` はここまで含む)
 4. 品質: **`npm run lint:swift`** (日常どおり)
-5. 配布ビルド: **`npm run release:before-release-build`** のあと **`npm run release:build-distribution`** (または `build:release` → **`npm run release:after-release-build`**)
-6. `ACKNOWLEDGEMENTS.md` が変わったらコミットに含める → Run でスモーク
-7. 公開前: CHANGELOG 追記 → commit → **`npm run release:before-tag-push`** → `git push` → `git tag v*` → `git push origin v*` → **`gh release create v*`** (本文は CHANGELOG)
-8. **`npm run release:upload-github-asset`** — 手順5の Release `.app` を zip し、同じタグの GitHub Release に添付 (notarize は別途)
+5. **Ack 用 Syft (fork):** [anchore/syft](https://github.com/anchore/syft) 本体に [stein2nd/syft `s2j/notice-filesystem-enrichment`](https://github.com/stein2nd/syft/tree/s2j/notice-filesystem-enrichment) がマージされるまで、**`ack:doctor` / `ack:generate` は fork ビルド必須**です。[`ack.config.json`](../ack.config.json) の `tools.syftPath` (開発機では隣接 clone の `../syft/bin/syft`) と `syft.extraArgs` (Notice filesystem enrichment) が有効なバイナリを指していることを、配布ビルドの直前に確認してください。ビルド手順は [ack-sbom-license-trace.md § Fork Syft](ack-sbom-license-trace.md#fork-syft-notice-enrichment-cozy-ack-traces-fork-syft) (`docs_mod` の `npm run build:go`)。
+6. 配布ビルド: **`npm run release:before-release-build`** のあと **`npm run release:build-distribution`** (または `build:release` → **`npm run release:after-release-build`**)
+7. `ACKNOWLEDGEMENTS.md` が変わったらコミットに含める → Run でスモーク
+8. 公開前: CHANGELOG 追記 → commit → **`npm run release:before-tag-push`** → `git push` → `git tag v*` → `git push origin v*` → **`gh release create v*`** (本文は CHANGELOG)
+9. **`npm run release:upload-github-asset`** — 手順6の Release `.app` を zip し、同じタグの GitHub Release に添付 (notarize は別途)
 
-`npm run ack:generate` は Syft が Release `.app` の `CFBundleShortVersionString` を SBOM に載せるため、生成のあと **`scripts/sync-ack-host-from-package.mjs`** で Components 表のホスト行 Version を `package.json` の `version` に上書きします (`ack.config.json` の `pipeline.noticeProductName` が行名の正本)。
+`npm run ack:generate` は Syft が Release `.app` の `CFBundleShortVersionString` を SBOM に載せるため、生成のあと **`scripts/sync-ack-host-from-package.mjs`** で Components 表のホスト行 Version を `package.json` の `version` に上書きします (`pipeline.noticeProductNameRef` / `noticeProductName` が製品名の正本)。依存の `(unknown)` License を SPDX 上で追うときは **`npm run ack:generate:intermediate`** のあと [ack-sbom-license-trace.md](ack-sbom-license-trace.md) / **`npm run ack:trace-sbom`**、Syft/cataloger 検証は **`npm run ack:trace-sbom:partials`**、バージョン A/B は **`npm run ack:syft-ab-checkouts`**、`syft.extraArgs` 検証は **`npm run ack:syft-extraargs-experiments`**、上流 vs fork Notice の比較は **`npm run ack:compare-syft-variants`** ([ack-sbom-license-trace § A/B](ack-sbom-license-trace.md#上流-syft-vs-fork--ack-成果物-ab-2026-12-13-cozy-ack-traces-fork-syft-remeasure))、監査済み License は **`ack.package-overrides.json`** / `pipeline.packageOverrides` ([ack-sbom-license-trace § P8](ack-sbom-license-trace.md#p8-受け入れ-packageoverrides-cozy-ack-traces-package-overrides-p8)) ([ADR-008 ホスト手順](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/decisions/008-spm-sbom-license-and-copyright.md) / [s2j-acknowledgements 手順書](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/sbom-license-copyright-trace.md) 準拠)。
+
+**CI と fork Syft:** [`.github/workflows/swift-quality.yml`](../.github/workflows/swift-quality.yml) と [`.github/workflows/swift-test.yml`](../.github/workflows/swift-test.yml) は **現状 `ack:doctor` / `ack:generate` を呼びません** (`lint:swift`・`swift test`・`version:check` のみ)。そのため **PR/Push の CI が `../syft/bin/syft` 欠如で落ちることはありません**。将来、Ack の再生成や `ACKNOWLEDGEMENTS.md` 整合を CI に載せる場合は、その **macOS job 内だけ** fork を checkout、ビルドし、`tools.syftPath` をワークスペース内のパス (例: `build/tools/syft`) に合わせるか、相当する overlay 設定が必要です。上流マージ後は Homebrew 等の Syft で `extraArgs` が通れば、fork 専用の CI 手順は外せます。
 
 `lint:swift` のたびに `version:sync` は不要です。**配布・タグの直前** だけ上記マイルストーンを使います。
 
@@ -77,9 +80,11 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 * **Release で `bundle format unrecognized` (CodeSign):** 埋め込み framework に **`Versions/A/Resources/Info.plist` がない** と失敗します。`settingGroups.embeddedFramework` に `GENERATE_INFOPLIST_FILE: YES` を含めること (XcodeGen で `groups` のみにしたとき plist 生成が落ちることがある)。修正後は **Clean Build Folder** または `rm -rf build/DerivedData` を推奨。
 * **Run 時 `Library not loaded: @rpath/S2JMaintenanceStore_…PackageProduct` / Team ID 不一致:** 自前 framework (Core / Service / UI) **だけ** が SPM をリンクしていると、Package 製品がアプリケーションに埋め込まれず dyld が DerivedData 内を探して署名不一致になることがあります。`CozyBrewApp` ターゲットから **`S2JMaintenanceStore` / `S2JSourceList` / `S2JAboutWindow` を直接リンク** する (`project.yml` 参照)。Xcode が Package 埋め込みを担うため **`embed: true` は付けない** (二重コピーで `Unexpected duplicate tasks` になる)。変更後は **Product → Clean Build Folder** を推奨。
 * **「Update to recommended settings」:** ダイアログの主な内容は次のとおり。**Perform Changes する前に** `project.yml` と重複しないか確認し、正本は `npm run xcode:generate` を推奨します。
-  * **Disable Code Signing** (各 framework) — 上記と同じ。`settingGroups.embeddedFramework` で吸収済み。
-  * **モジュール Verifier の有効化** — `ENABLE_MODULE_VERIFIER: YES` と `MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS: gnu11 gnu++14` (framework グループ)。
-  * **Missing Localizability** — Project の `CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED` (en/ja 向け)。
+  * **Disable Code Signing** (各 framework): 上記と同じ。`settingGroups.embeddedFramework` で吸収済み。
+  * **モジュール Verifier の有効化**: `ENABLE_MODULE_VERIFIER: YES` と `MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS: gnu11 gnu++14` (framework グループ)。
+  * **Missing Localizability**: Project の `CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED` (en/ja 向け)。
+  * **Enable Register App Groups** (`CozyBrewApp`): `group.com.s2j.maintenance` 利用時は `REGISTER_APP_GROUPS: YES` を `CozyBrewApp` の `settings` に記載 (entitlements だけでは Xcode 推奨が残る)。`lint:maintenance-app-group` が `project.yml` / 生成済み `project.pbxproj` を検証します。
+* **Project > Info > Configurations が Debug に戻る:** `options.defaultConfig: Release` を指定しないと `xcodegen` 後は **Debug が command-line デフォルト** になります。Release に直したあと上記 **Register App Groups** 等の推奨ダイアログが出やすいので、**Xcode で手変更せず** `project.yml` を直して `npm run xcode:generate` してください。
 
 ### Periphery (ローカル vs CI) `{@dependency_updates:s-periphery-vs-ci}`
 
@@ -88,7 +93,7 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 | **ローカル Mac** | `brew install periphery` (または PATH 上の3.x)。Xcode が入っていれば通常そのまま `npm run lint:swift` 可能 |
 | **GitHub Actions** | `.github/workflows/swift-quality.yml` が正本。Release **3.8.0** zip + `DYLD_LIBRARY_PATH` (Xcode toolchain の `libIndexStore.dylib`)。Homebrew formula は deprecated 注釈が Actions に出るほか、過去に Release 直置きのみだと runner で IndexStore 未解決で abort したため CI では使わない |
 
-workflow 内の `PERIPHERY_VERSION` を上げるときは、ローカルでも同じ版を試し、`lint:periphery` が通ることを確認してからコミットします。
+workflow 内の `PERIPHERY_VERSION` を上げるときは、ローカルでも同じバージョンを試し、`lint:periphery` が通ることを確認してからコミットします。
 
 ### SPM の pin が変わったか見るには `{@dependency_updates:s-spm-pin}`
 

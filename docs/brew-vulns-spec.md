@@ -30,7 +30,7 @@
 | --- | --- | --- | --- |
 | **Warnings** | `brew doctor` | 環境・設定の診断メッセージ | サイドバー最上位、オレンジバッジ |
 | **Security** / **Vulnerabilities** | `brew vulns` | OSV.dev ベースの **CVE/GHSA** | **新規** (doctor バッジを流用しない) |
-| Outdated | `brew outdated` | 新版あり | 既存 |
+| Outdated | `brew outdated` | 新バージョンあり | 既存 |
 |  (補助、v1非必須) | `brew outdated --vulnerable` | Outdated **かつ** 脆弱性あり | 本 Issue の主指標にしない |
 
 `brew audit` は Formula **メンテナー向けスタイル監査** であり、本機能と **無関係** とします。

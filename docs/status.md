@@ -2,8 +2,9 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 最終更新 | 2026-12-05 |
-| アプリケーション版 (正本) | `package.json` → **1.2.0** (build **8**) — リリース [v1.2.0](https://github.com/stein2nd/s2j-cozy-brew/releases/tag/v1.2.0)。開発中の変更は [CHANGELOG.md](../CHANGELOG.md) `unreleased` |
+| 最終更新 | 2026-12-14 |
+| アプリケーションバージョン (正本) | `package.json` → **1.2.0** (build **8**) — リリース [v1.2.0](https://github.com/stein2nd/s2j-cozy-brew/releases/tag/v1.2.0)。開発中の変更は [CHANGELOG.md](../CHANGELOG.md) `unreleased` |
+| Ack / OSS Notice | fork Syft + `@s2j/acknowledgements` **v0.5.1** (予定) — [ack-sbom-license-trace.md](ack-sbom-license-trace.md) (A/B **2026-12-13**、**focus #8** 再生成 **2026-12-14**) |
 | SPM pin | `s2j-source-list` `83dcf0d` / `main`、`s2j-about-window` `c923dfc` / `main`、`s2j-maintenance-store` `ee037e1` |
 
 ---
@@ -34,7 +35,8 @@
 | `brew vulns`、Security (#22) | [brew-vulns-spec.md](brew-vulns-spec.md) |
 | Maintenance Store、他アプリケーション連携 (#21) | [maintenance-sharing-spec.md](maintenance-sharing-spec.md) |
 | #21/#22実装順 (P0– P5) | [docs_mod/README.md](../docs_mod/README.md)、[maintenance-sharing-spec §8](maintenance-sharing-spec.md) |
-| 版番号・リリース手順 | [dependency_updates.md](dependency_updates.md) |
+| バージョン番号、リリース手順 | [dependency_updates.md](dependency_updates.md) |
+| SPM SBOM / License、Copyright トレース | [ack-sbom-license-trace.md](ack-sbom-license-trace.md) |
 
 **運用:** マイルストーン完了や完了率の再計算のたびに本ファイルの **最終更新** と下表を更新し、詳細は [SPEC.md §11](SPEC.md) と同期する。
 
@@ -74,7 +76,8 @@
 * [x] 細分化 spec と [SPEC.md](SPEC.md) が現行実装と同期 ([overview §2.1.1](overview.md))
 * [x] GitHub Actions `docs-lint.yml` (`npm run lint:docs`)
 * [x] 見出しタグと `npm run docs:heading-tags`
-* [x] [dependency_updates.md](dependency_updates.md) (npm / SPM、リリース手順)
+* [x] [dependency_updates.md](dependency_updates.md) (npm / SPM、リリース手順、fork Syft 必須の配布チェックリスト)
+* [x] [ack-sbom-license-trace.md](ack-sbom-license-trace.md) (Ack SBOM トレース、上流 vs fork 比較 **2026-12-13**)
 * [x] [testing_spec.md](testing_spec.md) (テスト層、CI 範囲)
 * [x] [brew-vulns-spec.md](brew-vulns-spec.md) (Issue [#22](https://github.com/stein2nd/s2j-cozy-brew/issues/22)、`brew vulns`)
 * [x] [maintenance-sharing-spec.md](maintenance-sharing-spec.md) (Issue [#21](https://github.com/stein2nd/s2j-cozy-brew/issues/21)、Maintenance Store)
@@ -173,7 +176,7 @@
 * [x] `AppDelegate` / ウィンドウ前面表示
 * [x] `AppIcon.appiconset`
 * [x] `MARKETING_VERSION` / `buildNumber` → `Info.plist`
-* [x] Ack 生成 (`ack:doctor` / `ack:generate`、Release `.app` 前提)
+* [x] Ack 生成 (`ack:doctor` / `ack:generate`、Release `.app` 前提。[`tools.syftPath`](../ack.config.json) + fork Syft enrichment、ホスト行 `sync-ack-host-from-package`、比較は `ack:compare-syft-variants`、**ADR-008** ホスト検証は [ack-sbom-license-trace § checklist](ack-sbom-license-trace.md#検証チェックリスト-adr-008--cozy-brew-ホスト完了-ack-sbom-license-trace-s-adr008-checklist) **完了**)
 * [x] 単一プロセス (`LSMultipleInstancesProhibited` + `SingleInstanceLaunchGuard`)
 
 ### 日常 brew GUI (Must) `{@status:s-brew-gui-must}`
@@ -268,7 +271,7 @@
 
 ## 全体スナップショット (カテゴリー別) `{@status:s-h020}`
 
-[SPEC.md §11.4](SPEC.md#114-実装完了率) と同期 (**v1.2.0** / 2026-12-05)。完了条件の機械集計は [§100% チェックリスト](#status-s100) を参照。
+[SPEC.md §11.4](SPEC.md#114-実装完了率) と同期 (**v1.2.0** / 2026-12-13付記)。完了条件の機械集計は [§100% チェックリスト](#status-s100) を参照。
 
 | カテゴリー | 完了率 | ひと言 |
 | --- | --- | --- |
@@ -302,7 +305,7 @@
 | インストール履歴 | ✅ | `Application Support` 永続化 + History タブ |
 | 詳細 README | ✅ | caveats / GitHub README |
 | Cakebrew 移行 | ✅ | 初回検出シート (オプション) |
-| About / License / Acknowledgements | ✅ | **S2J Cozy Brew**、`AboutView`、Ack ホスト行 `sync-ack-host-from-package` |
+| About / License / Acknowledgements | ✅ | **S2J Cozy Brew**、`AboutView`、fork Syft 生成の `ACKNOWLEDGEMENTS.md` (Notice `(unknown)` **19→15** 行、詳細 [ack-sbom-license-trace](ack-sbom-license-trace.md)) |
 | Settings / Homebrew 環境 | ✅ | G6/G7 ([ux_flows_spec §6](ux_flows_spec.md)) |
 | バージョン同期 (`version` / `buildNumber`) | ✅ | `npm run version:sync` |
 | Cask アップグレード失敗意訳・ターミナル委譲 | ✅ | `CozyBrewL10n+UpgradeFailure` (v1.2.0) |
@@ -326,6 +329,7 @@
 | 5 | L10n 残り (`stringsdict`、メニューバー英語直書き、`BrewNotAvailableView` 等) | 部分完了 ([§12.1.2](SPEC.md#1212-ローカライズ-初期対応-specs12-1-2)) |
 | 6 | GitHub Release への `.app` zip **CI 自動アップロード** / notarize | 手動 `release:upload-github-asset` 運用中 ([G1](#status-gates)) |
 | 7 | 統合シナリオ拡充・`CozyBrewUITests` の CI 組込み | Backlog ([§12.1.4](SPEC.md#1214-テストカバレッジ向上-specs12-1-4)) |
+| 8 | Ack: GPL 著作権ノイズ / `textual` 複合 SPDX の整理 | **P1** — Notice **表分裂**は Ack **v0.5.1** で解消 (**2026-12-14**、[§ focus #8](ack-sbom-license-trace.md#ack-051--notice-表-focus-8-再生成-2026-12-14-ack-sbom-license-trace-s-ack-051-focus8))。`s2j-*` 文言、`textual` MIT 化は fork P2 / 案 C |
 
 **直近でフォーカスから外れたもの (参考):** S2J Source List フェーズ2、`InstallFlowView` + Upgrade All、CI `swift-quality` (`lint:swift` / `version:check`)、**brew vulns / Security** ([#22](https://github.com/stein2nd/s2j-cozy-brew/issues/22))、**Maintenance Store** ([#21](https://github.com/stein2nd/s2j-cozy-brew/issues/21)) (P0– P5完了)、en/ja 初期 L10n + Cask アップグレード失敗意訳 — **v1.2.0**。
 
@@ -335,7 +339,7 @@
 
 詳細は [CHANGELOG.md](../CHANGELOG.md) / [SPEC.md §11.1](SPEC.md) を参照。
 
-* **v1.0.12** — S2J Source List サイドバー統合、版同期スクリプト、SPM pin 更新
+* **v1.0.12** — S2J Source List サイドバー統合、バージョン同期スクリプト、SPM pin 更新
 * About / License / Acknowledgements (バンドル連携)
 * Formulae/Casks カタログ API、`brew doctor` Warnings タブ
 * `package.json` 正本の Version / Build 同期 (`release:*` マイルストーン)
@@ -345,6 +349,7 @@
 * **v1.0.19– v1.0.20** — プロダクト Should、L10n、テストエクステンション、CI untap ダイアログ修正
 * **v1.1.1– v1.1.3** — Catalog UX、Environment サイドバー統合、`MainWorkspaceShell` 分割、単一プロセス
 * **v1.2.0** — **S2J Cozy Brew** ブランド、Maintenance / Security (#21/#22)、Cask アップグレード L10n、配布 zip 手順、Ack 同期
+* **unreleased** — fork Syft + Ack **v0.5.0**、`ack-sbom-license-trace`、上流 vs fork Notice 比較、SBOM トレース npm ([CHANGELOG](../CHANGELOG.md) `unreleased`)
 
 ---
 
@@ -352,3 +357,4 @@
 
 * [specs.md](specs.md) — 仕様書一覧
 * [dependency_updates.md](dependency_updates.md) — 依存更新・リリースチェックリスト
+* [ack-sbom-license-trace.md](ack-sbom-license-trace.md) — Ack SBOM / Notice トレース、fork Syft A/B

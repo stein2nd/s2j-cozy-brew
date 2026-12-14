@@ -1,0 +1,11 @@
+{
+  "pipeline": {
+    "packageOverrides": [
+      {
+        "match": { "name": "textual", "version": "0.5.0" },
+        "license": "MIT",
+        "copyright": "Copyright (c) 2024 Guille Gonzalez"
+      }
+    ]
+  }
+}

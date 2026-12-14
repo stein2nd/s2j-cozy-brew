@@ -1,37 +1,39 @@
 # OSS Notice for S2J Cozy Brew
 
-_Generated: 2026-12-05_
+_Generated: 2026-12-14_
 
 This product includes open source software components listed below. The full license texts are reproduced in the Licenses section.
+
+Copyright © 2024 S2J. All rights reserved.
 
 ## Components
 
 | Name | Version | License | Copyright |
 |---|---|---|---|
-| S2J Cozy Brew | 1.2.0 | GPL-3.0-or-later |  |
-| s2j-about-window | 3.0.15 | GPL-3.0-or-later |  |
-| s2j-maintenance-store | 0.0.1 | GPL-3.0-or-later |  |
-| s2j-source-list | 2.0.27 | GPL-3.0-or-later |  |
-| swift-concurrency-extras | 1.3.1 |  |  |
-| swift-concurrency-extras | 1.3.2 |  |  |
-| swift-concurrency-extras | 1.4.3 |  |  |
-| swift-custom-dump | 1.3.3 |  |  |
-| swift-custom-dump | 1.7.3 |  |  |
-| swift-docc-plugin | 1.0.0 |  |  |
-| swift-docc-plugin | 1.3.0 |  |  |
-| swift-docc-symbolkit | 1.0.0 |  |  |
-| swift-issue-reporting | 2.1.2 |  |  |
-| swift-snapshot-testing | 1.18.7 |  |  |
-| swift-snapshot-testing | 1.19.7 |  |  |
-| swift-syntax | 600.0.1 |  |  |
-| swift-syntax | 602.0.0 |  |  |
-| swift-syntax | 604.0.0 |  |  |
-| swiftui-math | 0.1.0 |  |  |
-| textual | 0.5.0 |  |  |
-| viewinspector | 0.10.5 |  |  |
-| xctest-dynamic-overlay | 1.5.2 |  |  |
-| xctest-dynamic-overlay | 1.8.0 |  |  |
-| xctest-dynamic-overlay | 1.8.1 |  |  |
+| S2J Cozy Brew | 1.2.1 | GPL-3.0-or-later |  |
+| s2j-about-window | 3.0.15 | GPL-3.0-or-later | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>; Copyright (C) <year>  <name of author> |
+| s2j-maintenance-store | 0.0.1 | GPL-3.0-or-later | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>; Copyright (C) <year>  <name of author> |
+| s2j-source-list | 2.0.27 | GPL-3.0-or-later | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>; Copyright (C) <year>  <name of author> |
+| swift-concurrency-extras | 1.3.1 | MIT | Copyright (c) 2023 Point-Free |
+| swift-concurrency-extras | 1.3.2 | MIT | Copyright (c) 2023 Point-Free |
+| swift-concurrency-extras | 1.4.3 | MIT | Copyright (c) 2023 Point-Free |
+| swift-custom-dump | 1.3.3 | (unknown) |  |
+| swift-custom-dump | 1.7.3 | (unknown) |  |
+| swift-docc-plugin | 1.0.0 | (unknown) |  |
+| swift-docc-plugin | 1.3.0 | (unknown) |  |
+| swift-docc-symbolkit | 1.0.0 | (unknown) |  |
+| swift-issue-reporting | 2.1.2 | (unknown) |  |
+| swift-snapshot-testing | 1.18.7 | (unknown) |  |
+| swift-snapshot-testing | 1.19.7 | (unknown) |  |
+| swift-syntax | 600.0.1 | (unknown) |  |
+| swift-syntax | 602.0.0 | (unknown) |  |
+| swift-syntax | 604.0.0 | (unknown) |  |
+| swiftui-math | 0.1.0 | MIT | Copyright (c) 2026 Guille Gonzalez; Copyright (c) 2023 Computer Inspirations (SwiftMath); Copyright (c) 2013 MathChat (iosMath) |
+| textual | 0.5.0 | MIT AND LicenseRef-f4ef1845bfaf7cd68affb6ba7f9f15b2e205712757302ab13357601fac492616 | Copyright (c) 2024 Guille Gonzalez |
+| viewinspector | 0.10.5 | (unknown) |  |
+| xctest-dynamic-overlay | 1.5.2 | (unknown) |  |
+| xctest-dynamic-overlay | 1.8.0 | (unknown) |  |
+| xctest-dynamic-overlay | 1.8.1 | (unknown) |  |
 
 ## Licenses
 ### GNU General Public License v3.0 or later (`GPL-3.0-or-later`)
@@ -270,17 +272,42 @@ The hypothetical commands `show w' and `show c' should show the appropriate part
 You should also get your employer (if you work as a programmer) or school, if any, to sign a “copyright disclaimer” for the program, if necessary. For more information on this, and how to apply and follow the GNU GPL, see <https://www.gnu.org/licenses/>.
 
 The GNU General Public License does not permit incorporating your program into proprietary programs. If your program is a subroutine library, you may consider it more useful to permit linking proprietary applications with the library. If this is what you want to do, use the GNU Lesser General Public License instead of this License. But first, please read <https://www.gnu.org/philosophy/why-not-lgpl.html>.
+```
+### LicenseRef-f4ef1845bfaf7cd68affb6ba7f9f15b2e205712757302ab13357601fac492616 (`LicenseRef-f4ef1845bfaf7cd68affb6ba7f9f15b2e205712757302ab13357601fac492616`)
+Used by: textual 0.5.0
 
+```text
+(License text not available offline.)
+```
+### MIT License (`MIT`)
+Used by: swift-concurrency-extras 1.3.1, swift-concurrency-extras 1.3.2, swift-concurrency-extras 1.4.3, swiftui-math 0.1.0, textual 0.5.0
+
+```text
+MIT License
+
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 ## Offer of Source Code
 
 This product contains open source software. Where required by the applicable license, you may obtain the corresponding source code.
-
 Source code is available at https://github.com/stein2nd/s2j-cozy-brew.
-
 For questions about open source compliance, contact stein2nd@gmail.com.
+Copyright 2024 S2J
 
-Copyright 2026 S2J
-
-Generated by onot 1.2.0.
+Generated by s2j-oss-notice 0.0.5.

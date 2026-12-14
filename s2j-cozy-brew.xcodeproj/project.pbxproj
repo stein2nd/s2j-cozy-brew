@@ -890,7 +890,7 @@
 				CODE_SIGN_ENTITLEMENTS = CozyBrewApp/CozyBrewApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_TEAM = PJWXCWS5U5;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -900,9 +900,10 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.s2j.CozyBrew;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 6.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -968,7 +969,7 @@
 				CODE_SIGN_ENTITLEMENTS = CozyBrewApp/CozyBrewApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_TEAM = PJWXCWS5U5;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -978,9 +979,10 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.s2j.CozyBrew;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 6.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -1181,7 +1183,7 @@
 				65DCB7F5D7248C6484F14602 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
 		};
 		4416C3B966EC0A20D29E17F5 /* Build configuration list for PBXNativeTarget "CozyBrewUITests" */ = {
 			isa = XCConfigurationList;
@@ -1190,7 +1192,7 @@
 				0BFF3404454DAF613BD3DD5D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
 		};
 		5C80C1FBC4CB68AC414882B8 /* Build configuration list for PBXNativeTarget "CozyBrewUIComponents" */ = {
 			isa = XCConfigurationList;
@@ -1199,7 +1201,7 @@
 				D041D288C14EE35E6B721669 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
 		};
 		A02EC7EDE0BA1CC8BFB4142E /* Build configuration list for PBXNativeTarget "CozyBrewService" */ = {
 			isa = XCConfigurationList;
@@ -1208,7 +1210,7 @@
 				0B233BA85968B727B1099B6C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
 		};
 		B11122150629D315B3131A60 /* Build configuration list for PBXProject "s2j-cozy-brew" */ = {
 			isa = XCConfigurationList;
@@ -1217,7 +1219,7 @@
 				74BEB8474EB894CA9C457753 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
 		};
 		FBF3D439A3CA39A36393B2BF /* Build configuration list for PBXNativeTarget "CozyBrewCore" */ = {
 			isa = XCConfigurationList;
@@ -1226,7 +1228,7 @@
 				8148DCCB8FB9347A5BD7DB28 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
+			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 

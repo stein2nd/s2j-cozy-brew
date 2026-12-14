@@ -2,6 +2,19 @@
 
 ## unreleased
 
+## 1.2.1 - 2026-12-14
+
+* **SPM:** `s2j-source-list` **f3e3a91**、`s2j-about-window` **cfe36c0** (`main` 追従)
+* **Acknowledgements:** `@s2j/acknowledgements` **^0.5.1** (`collapseSpdxCopyrightTextForNoticeTables`) — `tools.syftPath` + [stein2nd/syft `s2j/notice-filesystem-enrichment`](https://github.com/stein2nd/syft/tree/s2j/notice-filesystem-enrichment) + `syft.extraArgs` で `ack:generate` ([anchore/syft](https://github.com/anchore/syft) マージ前は fork 必須 — [dependency_updates.md](docs/dependency_updates.md))
+* **Acknowledgements:** `ACKNOWLEDGEMENTS.md` 再生成 (**2026-12-14**) — Ack **v0.5.1** + fork。**focus #8:** `s2j-*` の GPL 断片による Components **表行分裂を解消**；`swiftui-math` Copyright を **1セル** (`; ` 区切り)。FSF + プレースホルダ、`textual` 複合 SPDX は [ack-sbom-license-trace § focus #8](docs/ack-sbom-license-trace.md#ack-051--notice-表-focus-8-再生成-2026-12-14-ack-sbom-license-trace-s-ack-051-focus8)
+* **Acknowledgements:** `textual@0.5.0` = [gonzalezreal/textual](https://github.com/gonzalezreal/textual) (**`s2j-about-window`** 経由。[Textualize/textual](https://github.com/Textualize/textual) とは別)
+* **Acknowledgements:** [`ack.config.json`](ack.config.json) — `tools.syftPath`、`syft.extraArgs` (fork Notice enrichment)、`pipeline.packageOverrides` / [`ack.package-overrides.json`](ack.package-overrides.json)。fork 有効時は `textual` が Syft 先 SPDX 化で override **0行パッチ** になりうる
+* **Acknowledgements:** 上流 vs fork の Notice / SBOM 比較 (**2026-12-13**) — `npm run ack:compare-syft-variants`、`(unknown)` **19→15** 行 (fork)。記録は [ack-sbom-license-trace.md](docs/ack-sbom-license-trace.md)
+* **開発:** Ack SBOM トレース — `ack:trace-sbom*`、`ack:syft-ab-checkouts`、`ack:syft-extraargs-experiments`、`scripts/compare-ack-syft-variants.mjs` 他 ([ack-sbom-license-trace.md](docs/ack-sbom-license-trace.md))
+* **開発:** `scripts/sync-ack-host-from-package.mjs` — `noticeProductNameRef` (`xcodegen-display-name`) 対応、ホスト Components 行の重複除去
+* **開発:** `project.yml` — `defaultConfig: Release`、`REGISTER_APP_GROUPS: YES`。`onot.yaml` コメント整備 (`copyright_year: 2024`)
+* **docs:** 新規 [ack-sbom-license-trace.md](docs/ack-sbom-license-trace.md) (**ADR-008** ホスト検証完了、cataloger 実験記録)。`dependency_updates.md` に fork Syft 必須、CI 注記。`status` / `specs` / `SPEC` / `README` を同期
+
 ## 1.2.0 - 2026-12-05
 
 * **リリース:** `release:build-distribution` / `release:package-zip` / `release:upload-github-asset` — タグ付き GitHub Release に配布 zip (`S2J-Cozy-Brew-<version>-macOS.zip`) を添付する手順を [dependency_updates.md](docs/dependency_updates.md) に明記
@@ -73,7 +86,7 @@
 ## 1.0.26 - 2026-11-24
 
 * SPM pin: `s2j-about-window` → `8aa296d` (3.0.14)、`s2j-source-list` → `a9f8cfd` (2.0.26、`main`)
-* **Acknowledgements**: `ack:generate` で `ACKNOWLEDGEMENTS.md` を依存版に合わせて更新
+* **Acknowledgements**: `ack:generate` で `ACKNOWLEDGEMENTS.md` を依存バージョンに合わせて更新
 
 ## 1.0.25 - 2026-11-24
 

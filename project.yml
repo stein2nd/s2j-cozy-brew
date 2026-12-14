@@ -8,9 +8,15 @@ options:
   developmentLanguage: en
   xcodeVersion: "26.3"
   projectFormat: xcode16_3
+  # Project > Info > Configurations の「command-line builds」既定 (Debug に戻らないようにする)
+  defaultConfig: Release
   usesTabs: false
   indentWidth: 4
   tabWidth: 4
+
+configs:
+  Debug: debug
+  Release: release
 
 settings:
   base:
@@ -121,8 +127,10 @@ targets:
       DEVELOPMENT_TEAM: PJWXCWS5U5
       ENABLE_HARDENED_RUNTIME: true
       ENABLE_APP_SANDBOX: false
-      MARKETING_VERSION: "1.2.0"
-      CURRENT_PROJECT_VERSION: "8"
+      # Xcode「Enable Register App Groups」推奨 (group.* を Developer プロファイルへ登録)
+      REGISTER_APP_GROUPS: YES
+      MARKETING_VERSION: "1.2.1"
+      CURRENT_PROJECT_VERSION: "9"
       VERSIONING_SYSTEM: "apple-generic"
     dependencies:
       - target: CozyBrewCore

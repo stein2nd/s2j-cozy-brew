@@ -10,10 +10,17 @@
     ]
   },
   "tools": {
-    "venvPath": "venv"
+    "venvPath": "venv",
+    "syftPath": "../syft/bin/syft"
+  },
+  "syft": {
+    "extraArgs": [
+      "--notice-filesystem-enrichment",
+      "--notice-filesystem-enrichment-copyright"
+    ]
   },
   "pipeline": {
-    "noticeProductName": "S2J Cozy Brew",
+    "engine": "oss-notice",
     "feluda": true,
     "feludaArgs": [
       "--sbom-input",
@@ -26,6 +33,14 @@
       "codecov/*",
       "maxim-lobanov/*"
     ],
+    "noticeProductNameRef": { "from": "xcodegen-display-name" },
+    "packageOverrides": [
+      {
+        "match": { "name": "textual", "version": "0.5.0" },
+        "license": "MIT",
+        "copyright": "Copyright (c) 2024 Guille Gonzalez"
+      }
+    ],
     "onotFormat": "md",
     "onotConfig": "onot.yaml"
   },
@@ -34,6 +49,9 @@
     "scheme": "CozyBrewApp",
     "configuration": "Release",
     "productName": "CozyBrewApp.app",
-    "merge": ["app", "spm-checkouts"]
+    "merge": [
+      "app",
+      "spm-checkouts"
+    ]
   }
 }

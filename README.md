@@ -73,7 +73,7 @@ S2J CozyBrew は、Homebrew パッケージを管理するためのモダンな 
 * **シングル・インスタンス**: 二重起動時は既存ウィンドウを前面化 (`LSMultipleInstancesProhibited` + `SingleInstanceLaunchGuard`)
 * **brew 未導入**: 全画面 `BrewNotAvailableView` (opt-in で公式インストールスクリプトを実行可能)
 * **Cakebrew からの移行**: 旧 Cakebrew 設定の検出時に、オプションで履歴などをインポート
-* **Settings…** (⌘,): Cozy Brew 専用 (`CozyBrewSettingsView` — 版・ビルド番号、**Homebrew 環境…** ショートカット、Cakebrew 再取り込み、テレメトリ opt-in 保存のみ)
+* **Settings…** (⌘,): Cozy Brew 専用 (`CozyBrewSettingsView` — バージョン、ビルド番号、**Homebrew 環境…** ショートカット、Cakebrew 再取り込み、テレメトリ opt-in 保存のみ)
 * **Homebrew 環境…** (⇧⌘ E): メインサイドバーの **Environment** を選択 (`brew config`、主要パス、CozyBrew データを read-only — コピー / Finder / ターミナル) — [ux_flows_spec §6](docs/ux_flows_spec.md)
 * **About / License**: [S2J About Window](https://github.com/stein2nd/s2j-about-window) (v3.0.12以降) の `AboutView` を SwiftUI `Window` で表示 — クラシック横ヘッダー (`classicHorizontal`)、バージョン + ビルド番号、下段 **GitHub Repository** (`primaryLink`)。GPL / Acknowledgements はバンドルからオフライン表示 (`CozyBrewAbout`)
 * **ローカライズ**: 英語・日本語 — macOS **優先言語** に追従 (`CozyBrewL10n` + `Localizable.strings`。[security_spec §4.1](docs/security_spec.md))。**Warnings** の本文は Homebrew が返す **英語の `brew doctor` 原文** (UI ラベル以外は `Localizable.strings` 対象外)。en 更新後は `npm run l10n:sync-ja`
@@ -218,7 +218,7 @@ Homebrew がインストールされ、検出されると:
 For implementation details, see [docs/overview.md](docs/overview.md) §2.1, [docs/status.md](docs/status.md), [docs/ux_flows_spec.md](docs/ux_flows_spec.md), and [docs/workspace_shell_spec.md](docs/workspace_shell_spec.md). The [CHANGELOG](CHANGELOG.md) serves as the official record of changes in released and development versions (including release **1.1.2** — main integration of Environment, the Catalog Refresh branch, and the separation of Workspace Shell into `unreleased`, among others).
  -->
 
-実装の詳細は [docs/overview.md](docs/overview.md) §2.1、[docs/status.md](docs/status.md)、[docs/ux_flows_spec.md](docs/ux_flows_spec.md)、[docs/workspace_shell_spec.md](docs/workspace_shell_spec.md) を参照してください。リリース済み版・開発中の変更は [CHANGELOG](CHANGELOG.md) を正本とします (配布版 **1.1.2** — Environment のメイン統合、カタログ Refresh 分岐、`unreleased` に Workspace Shell 分割など)。
+実装の詳細は [docs/overview.md](docs/overview.md) §2.1、[docs/status.md](docs/status.md)、[docs/ux_flows_spec.md](docs/ux_flows_spec.md)、[docs/workspace_shell_spec.md](docs/workspace_shell_spec.md) を参照してください。リリース済みバージョン・開発中の変更は [CHANGELOG](CHANGELOG.md) を正本とします (配布バージョン **1.1.2** — Environment のメイン統合、カタログ Refresh 分岐、`unreleased` に Workspace Shell 分割など)。
 
 ## Development
 

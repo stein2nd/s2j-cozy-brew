@@ -467,7 +467,7 @@ let package = Package(
 **配布リリース前 (`package.json` の `version` / `buildNumber` が正本)**
 
 1. SPM — `swift:ncu` → 必要なら `swift:ncu:update` / `swift:install` → **`npm run release:after-spm-update`**
-2. 版 — `version:sync` (または `version:bump-build`) → **`npm run release:before-release-build`**
+2. バージョン — `version:sync` (または `version:bump-build`) → **`npm run release:before-release-build`**
 3. 配布ビルド — **`npm run release:build-distribution`** (`build:release` + `ack:generate` + ACK ホスト行同期)。差分があればコミット
 4. 公開 — CHANGELOG → **`npm run release:before-tag-push`** → `git push` / `git tag v*` / `gh release create`
 5. 資産 — **`npm run release:upload-github-asset`** (`S2J-Cozy-Brew-<version>-macOS.zip` を同タグの GitHub Release に添付)
@@ -567,7 +567,7 @@ let package = Package(
   * ✅ `lint-docs` ジョブ: Markdown ドキュメントの表記揺れ検出 (`@s2j/docs-linter`)
     * ✅ `actions/checkout@v5`、Node.js v24 (`actions/setup-node@v5`)、Runner `ubuntu-24.04`
     * ✅ `npm ci` と `npm run lint:docs` (`README.md`、`CHANGELOG.md`、`docs/**/*.md`)
-* ✅ `.github/workflows/swift-quality.yml` - Swift 品質・版同期チェック (正本: リポジトリ直下の YAML)
+* ✅ `.github/workflows/swift-quality.yml` - Swift 品質・バージョン同期チェック (正本: リポジトリ直下の YAML)
   * ✅ `version-check` ジョブ (`ubuntu-24.04`): `npm ci` → `npm run version:check` (`package.json` と `project.yml` / `Info.plist` の同期)
   * ✅ `lint-swift` ジョブ (`macos-latest`):
     * `maxim-lobanov/setup-xcode@v1` (`latest-stable`) のあと、`DYLD_LIBRARY_PATH` に `$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/lib` を設定 (Periphery が IndexStore を読むため)
@@ -823,7 +823,7 @@ let package = Package(
 
 ### 5. CI ワークフロー補足 `{@spec:s5-2}`
 
-**実装状況**: ✅ **完全実装** - Swift テスト、`docs-lint`、`swift-quality` (版同期 + Swift lint) が実装済み
+**実装状況**: ✅ **完全実装** - Swift テスト、`docs-lint`、`swift-quality` (バージョン同期 + Swift lint) が実装済み
 
 * 本プロジェクトでは、下記の GitHub Actions ワークフローを導入しています。
     * ✅ `swift-test.yml`: Swift Package のユニットテストの自動実行 (実装済み)
@@ -840,7 +840,7 @@ let package = Package(
         * `actions/checkout@v5`、Node.js v24 (`actions/setup-node@v5`)
         * `npm ci` と `npm run lint:docs`
         * 対象: `README.md`、`CHANGELOG.md`、`docs/**/*.md`
-    * ✅ `swift-quality.yml`: 版同期と Swift 品質 (実装済み)
+    * ✅ `swift-quality.yml`: バージョン同期と Swift 品質 (実装済み)
       * **`version-check` ジョブ** (`runs-on: ubuntu-24.04`): Node.js v24、`npm run version:check`
       * **`lint-swift` ジョブ** (`runs-on: macos-latest`): Setup Xcode → IndexStore 用 `DYLD_LIBRARY_PATH` → Homebrew (xcodegen / SwiftLint / SwiftFormat) + Periphery Release **3.8.0** → `npm run lint:swift` (詳細は §11.1.7)
 * **ローカルテストスクリプト**:
