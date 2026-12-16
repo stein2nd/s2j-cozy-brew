@@ -49,6 +49,7 @@
     "scheme": "CozyBrewApp",
     "configuration": "Release",
     "productName": "CozyBrewApp.app",
+    "appPath": "build/DerivedData/Build/Products/Release/CozyBrewApp.app",
     "merge": [
       "app",
       "spm-checkouts"

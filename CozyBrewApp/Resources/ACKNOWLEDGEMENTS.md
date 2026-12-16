@@ -1,6 +1,6 @@
 # OSS Notice for S2J Cozy Brew
 
-_Generated: 2026-12-14_
+_Generated: 2026-12-16_
 
 This product includes open source software components listed below. The full license texts are reproduced in the Licenses section.
 
@@ -10,10 +10,10 @@ Copyright © 2024 S2J. All rights reserved.
 
 | Name | Version | License | Copyright |
 |---|---|---|---|
-| S2J Cozy Brew | 1.2.1 | GPL-3.0-or-later |  |
-| s2j-about-window | 3.0.15 | GPL-3.0-or-later | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>; Copyright (C) <year>  <name of author> |
-| s2j-maintenance-store | 0.0.1 | GPL-3.0-or-later | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>; Copyright (C) <year>  <name of author> |
-| s2j-source-list | 2.0.27 | GPL-3.0-or-later | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>; Copyright (C) <year>  <name of author> |
+| S2J Cozy Brew | 1.2.2 | GPL-3.0-or-later |  |
+| s2j-about-window | 3.0.16 | GPL-3.0-or-later | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>; Copyright (C) <year>  <name of author> |
+| s2j-maintenance-store | 0.0.2 | GPL-3.0-or-later | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>; Copyright (C) <year>  <name of author> |
+| s2j-source-list | 2.0.28 | GPL-3.0-or-later | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>; Copyright (C) <year>  <name of author> |
 | swift-concurrency-extras | 1.3.1 | MIT | Copyright (c) 2023 Point-Free |
 | swift-concurrency-extras | 1.3.2 | MIT | Copyright (c) 2023 Point-Free |
 | swift-concurrency-extras | 1.4.3 | MIT | Copyright (c) 2023 Point-Free |
@@ -37,7 +37,7 @@ Copyright © 2024 S2J. All rights reserved.
 
 ## Licenses
 ### GNU General Public License v3.0 or later (`GPL-3.0-or-later`)
-Used by: S2J Cozy Brew 1.2.0, s2j-about-window 3.0.15, s2j-maintenance-store 0.0.1, s2j-source-list 2.0.27
+Used by: S2J Cozy Brew 1.2.2, s2j-about-window 3.0.16, s2j-maintenance-store 0.0.2, s2j-source-list 2.0.28
 
 ```text
 GNU GENERAL PUBLIC LICENSE

@@ -59,7 +59,7 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 8. 公開前: CHANGELOG 追記 → commit → **`npm run release:before-tag-push`** → `git push` → `git tag v*` → `git push origin v*` → **`gh release create v*`** (本文は CHANGELOG)
 9. **`npm run release:upload-github-asset`** — 手順6の Release `.app` を zip し、同じタグの GitHub Release に添付 (notarize は別途)
 
-`npm run ack:generate` は Syft が Release `.app` の `CFBundleShortVersionString` を SBOM に載せるため、生成のあと **`scripts/sync-ack-host-from-package.mjs`** で Components 表のホスト行 Version を `package.json` の `version` に上書きします (`pipeline.noticeProductNameRef` / `noticeProductName` が製品名の正本)。依存の `(unknown)` License を SPDX 上で追うときは **`npm run ack:generate:intermediate`** のあと [ack-sbom-license-trace.md](ack-sbom-license-trace.md) / **`npm run ack:trace-sbom`**、Syft/cataloger 検証は **`npm run ack:trace-sbom:partials`**、バージョン A/B は **`npm run ack:syft-ab-checkouts`**、`syft.extraArgs` 検証は **`npm run ack:syft-extraargs-experiments`**、上流 vs fork Notice の比較は **`npm run ack:compare-syft-variants`** ([ack-sbom-license-trace § A/B](ack-sbom-license-trace.md#上流-syft-vs-fork--ack-成果物-ab-2026-12-13-cozy-ack-traces-fork-syft-remeasure))、監査済み License は **`ack.package-overrides.json`** / `pipeline.packageOverrides` ([ack-sbom-license-trace § P8](ack-sbom-license-trace.md#p8-受け入れ-packageoverrides-cozy-ack-traces-package-overrides-p8)) ([ADR-008 ホスト手順](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/decisions/008-spm-sbom-license-and-copyright.md) / [s2j-acknowledgements 手順書](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/sbom-license-copyright-trace.md) 準拠)。
+`npm run ack:generate` は Syft が Release `.app` の `CFBundleShortVersionString` を SBOM に載せるため、生成のあと **`scripts/sync-ack-host-from-package.mjs`** で Components 表のホスト行 Version を `package.json` の `version` に上書きします (`pipeline.noticeProductNameRef` / `noticeProductName` が製品名の正本)。**`npm run build:release*`** は `-derivedDataPath build/DerivedData` を使うため、[ack.config.json](../ack.config.json) の **`xcode.appPath`** を同じ配下の `CozyBrewApp.app` に固定しています (**`@s2j/acknowledgements` ^0.5.2** 以降、`appPath` から `build/DerivedData` 根を正しく推し `SourcePackages/checkouts` をスキャン)。未設定だと `~/Library/.../DerivedData` や **`.build/checkouts`** の古い checkout を読み、Version がずれます。`ack:generate` は **`CozyBrewApp/Resources/ACKNOWLEDGEMENTS.md` のみ** 更新するので、About で確認する前に **Release を再ビルド** するか、インストール済み `.app` を作り直してください。依存の `(unknown)` License を SPDX 上で追うときは **`npm run ack:generate:intermediate`** のあと [ack-sbom-license-trace.md](ack-sbom-license-trace.md) / **`npm run ack:trace-sbom`**、Syft/cataloger 検証は **`npm run ack:trace-sbom:partials`**、バージョン A/B は **`npm run ack:syft-ab-checkouts`**、`syft.extraArgs` 検証は **`npm run ack:syft-extraargs-experiments`**、上流 vs fork Notice の比較は **`npm run ack:compare-syft-variants`** ([ack-sbom-license-trace § A/B](ack-sbom-license-trace.md#上流-syft-vs-fork--ack-成果物-ab-2026-12-13-cozy-ack-traces-fork-syft-remeasure))、監査済み License は **`ack.package-overrides.json`** / `pipeline.packageOverrides` ([ack-sbom-license-trace § P8](ack-sbom-license-trace.md#p8-受け入れ-packageoverrides-cozy-ack-traces-package-overrides-p8)) ([ADR-008 ホスト手順](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/decisions/008-spm-sbom-license-and-copyright.md) / [s2j-acknowledgements 手順書](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/sbom-license-copyright-trace.md) 準拠)。
 
 **CI と fork Syft:** [`.github/workflows/swift-quality.yml`](../.github/workflows/swift-quality.yml) と [`.github/workflows/swift-test.yml`](../.github/workflows/swift-test.yml) は **現状 `ack:doctor` / `ack:generate` を呼びません** (`lint:swift`・`swift test`・`version:check` のみ)。そのため **PR/Push の CI が `../syft/bin/syft` 欠如で落ちることはありません**。将来、Ack の再生成や `ACKNOWLEDGEMENTS.md` 整合を CI に載せる場合は、その **macOS job 内だけ** fork を checkout、ビルドし、`tools.syftPath` をワークスペース内のパス (例: `build/tools/syft`) に合わせるか、相当する overlay 設定が必要です。上流マージ後は Homebrew 等の Syft で `extraArgs` が通れば、fork 専用の CI 手順は外せます。
 
@@ -109,14 +109,14 @@ Xcode のオレンジ表示は **Git / 未保存** 向けで、「このサー�
 
 ### `S2JMaintenanceStore` (`s2j-maintenance-store`) `{@dependency_updates:s-s2jmaintenancestore-s2j-maintenance-store}`
 
-Maintenance JSON / Merger SPI は **[s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store)** が正本です。CozyBrew は **`revision` 固定** (`Package.swift` と `project.yml` を同一に保つ)。
+Maintenance JSON / Merger SPI は **[s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store)** が正本です。CozyBrew は **`s2j-source-list` / `s2j-about-window` と同様 `branch: main` 追従** (`Package.swift` と `project.yml` を同一に保つ)。
 
 | 項目 | 値 |
 | --- | --- |
 | URL | `https://github.com/stein2nd/s2j-maintenance-store.git` |
-| pin (現行) | `ee037e154dc7f3733dd8fbc106b1f76b5217f6a1` (`v0.0.1`) |
+| 追従 | `main` (実 revision は `Package.resolved` を正とする) |
 
-Store API 変更時は [s2j-maintenance-store CHANGELOG](https://github.com/stein2nd/s2j-maintenance-store/blob/main/CHANGELOG.md) を確認してから pin を上げます。Periphery / Merger ユニットテストの正本は Store リポの `lint:periphery` です。
+friend アプリケーション ([S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager)) も **同じ `main` 追従** にそろえ、App Group 上の merge 契約がずれないようにします。Store API 変更時は [s2j-maintenance-store CHANGELOG](https://github.com/stein2nd/s2j-maintenance-store/blob/main/CHANGELOG.md) を確認し、取り込み後は両アプリケーションでビルド・スモークします。Periphery / Merger ユニットテストの正本は Store リポの `lint:periphery` です。
 
 ### `s2j-source-list` の最低バージョン `{@dependency_updates:s-s2j-source-list}`
 
@@ -153,7 +153,7 @@ CozyBrew のサイドバーは **`s2j-source-list` v2.0.14以降** を前提と�
 
 ---
 
-## SPM (`s2j-source-list` / `s2j-about-window`) `{@dependency_updates:s-spm-s2j-source-list-s2j-about-window}`
+## SPM (`s2j-maintenance-store` / `s2j-source-list` / `s2j-about-window`) `{@dependency_updates:s-spm-s2j-source-list-s2j-about-window}`
 
 npm / Composer と同じ考え方を、`scripts/swift-deps.sh` と `package.json` のスクリプトで行います。
 
@@ -184,7 +184,7 @@ swift build
 
 ### 現在の `Package.swift` (`branch: "main"`) `{@dependency_updates:s-package-swift-branch-main}`
 
-`s2j-source-list` と `s2j-about-window` は **`main` ブランチ追従** です。
+`s2j-maintenance-store`・`s2j-source-list`・`s2j-about-window` は **`main` ブランチ追従** です。
 
 * **`swift:ncu`:** `Package.resolved` の revision と GitHub の `main` 先頭を比較します。
 * **`swift:ncu:update`:** `Package.swift` は変更不要 (`branch: main` のため)。続けて `swift:install` 相当で最新 `main` を取得します。

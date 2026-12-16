@@ -1,5 +1,5 @@
 {
-  "originHash" : "e8f7a689af3a4a7544f76b6dffc4e10436e09e218d7a7523c4d3dd40d4543f63",
+  "originHash" : "4ebdae68707f485d57e7b5a6574b46b1b8bb6642cc79a3c302558a9161feca2d",
   "pins" : [
     {
       "identity" : "s2j-about-window",
@@ -15,6 +15,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/stein2nd/s2j-maintenance-store.git",
       "state" : {
+        "branch" : "main",
         "revision" : "5ceb9dd00044d2e1945fbfcc68645f0d5d275be8"
       }
     },

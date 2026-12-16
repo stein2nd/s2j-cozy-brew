@@ -11,10 +11,7 @@ let package = Package(
         .library(name: "CozyBrewUIComponents", targets: ["CozyBrewUIComponents"]),
     ],
     dependencies: [
-        .package(
-            url: "https://github.com/stein2nd/s2j-maintenance-store.git",
-            revision: "5ceb9dd00044d2e1945fbfcc68645f0d5d275be8"
-        ),
+        .package(url: "https://github.com/stein2nd/s2j-maintenance-store.git", branch: "main"),
         .package(url: "https://github.com/stein2nd/s2j-source-list.git", branch: "main"),
         .package(url: "https://github.com/stein2nd/s2j-about-window.git", branch: "main"),
     ],

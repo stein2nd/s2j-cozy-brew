@@ -1,7 +1,7 @@
 {
   "name": "s2j-cozy-brew",
-  "version": "1.2.1",
-  "buildNumber": 9,
+  "version": "1.2.2",
+  "buildNumber": 10,
   "description": "Using SwiftUI, reimplement the AppKit-based \"Cakebrew\".",
   "type": "module",
   "author": "Koutarou ISHIKAWA",
@@ -75,7 +75,7 @@
     "ack:compare-syft-variants": "node ./scripts/compare-ack-syft-variants.mjs"
   },
   "devDependencies": {
-    "@s2j/acknowledgements": "^0.5.1",
+    "@s2j/acknowledgements": "^0.5.2",
     "@s2j/docs-linter": "^1.0.39",
     "@s2j/oss-notice": "^0.0.5"
   },

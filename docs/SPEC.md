@@ -614,7 +614,7 @@ let package = Package(
 **実装完了率の算出方法**:
 * 各カテゴリーを0% (未実装)、50% (部分実装)、100% (完全実装) で評価します。
 * 下表の **9カテゴリー** の算術平均を全体完了率とします (重み付けは均等)。
-* 再計算日の前提: **v1.2.0** (2026-12-05) — Workspace Shell、Maintenance Store / Security (#21/#22)、単一プロセス、**S2J Cozy Brew** ブランド、Cask アップグレード L10n、GitHub Release zip 手順まで反映。正本版は `package.json` **1.2.0**。
+* 再計算日の前提: **v1.2.0** (2026-12-05) — Workspace Shell、Maintenance Store / Security (#21/#22)、単一プロセス、**S2J Cozy Brew** ブランド、Cask アップグレード L10n、GitHub Release zip 手順まで反映。正本バージョンは `package.json` **1.2.0**。
 
 **カテゴリー別完了率** (2026-12-05時点):
 

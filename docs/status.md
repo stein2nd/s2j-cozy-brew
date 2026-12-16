@@ -2,10 +2,10 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 最終更新 | 2026-12-14 |
-| アプリケーションバージョン (正本) | `package.json` → **1.2.0** (build **8**) — リリース [v1.2.0](https://github.com/stein2nd/s2j-cozy-brew/releases/tag/v1.2.0)。開発中の変更は [CHANGELOG.md](../CHANGELOG.md) `unreleased` |
-| Ack / OSS Notice | fork Syft + `@s2j/acknowledgements` **v0.5.1** (予定) — [ack-sbom-license-trace.md](ack-sbom-license-trace.md) (A/B **2026-12-13**、**focus #8** 再生成 **2026-12-14**) |
-| SPM pin | `s2j-source-list` `83dcf0d` / `main`、`s2j-about-window` `c923dfc` / `main`、`s2j-maintenance-store` `ee037e1` |
+| 最終更新 | 2026-12-16 |
+| アプリケーションバージョン (正本) | `package.json` → **1.2.2** (build **10**) — リリース [v1.2.2](https://github.com/stein2nd/s2j-cozy-brew/releases/tag/v1.2.2)。開発中の変更は [CHANGELOG.md](../CHANGELOG.md) `unreleased` |
+| Ack / OSS Notice | fork Syft + `@s2j/acknowledgements` **v0.5.2** — [ack-sbom-license-trace.md](ack-sbom-license-trace.md) |
+| SPM pin | `s2j-source-list` `51ed7e2` / `main`、`s2j-about-window` `adc717d` / `main`、`s2j-maintenance-store` `5ceb9dd` / `main` |
 
 ---
 
@@ -121,7 +121,7 @@
 
 **P4: App Group 本番ストア**
 
-* [x] App Group Entitlement + `S2JMaintenanceStore` (friend: CozyBrew + [CLI Manager](https://github.com/stein2nd/s2j-cli-manager)) — Store は [s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) pin、署名済みビルドに Group 反映
+* [x] App Group Entitlement + `S2JMaintenanceStore` (friend: CozyBrew + [CLI Manager](https://github.com/stein2nd/s2j-cli-manager)) — Store は [s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) **`main` 追従**、署名済みビルドに Group 反映
 * [x] Public decode による `maintenance-snapshot.json` 読取
 * [x] Custom URL 受信 (仮スキーム §1.1) — 少なくとも `…/open/security`
 * [x] 手順・検証: [apple-developer-app-group-setup.md](apple-developer-app-group-setup.md)、`lint:maintenance-app-group` / `verify:maintenance-app-group`

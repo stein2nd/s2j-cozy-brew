@@ -2,6 +2,13 @@
 
 ## unreleased
 
+## 1.2.2 - 2026-12-16
+
+* **SPM:** `s2j-maintenance-store` を (v1.2.1の **v0.0.1** / `ee037e15` から) **v0.0.2** (`5ceb9dd`) に更新。`project.yml` / `Package.swift` は **`branch: main` 追従** に変更 (`revision` 固定を廃止し `swift:ncu` と他 S2J 依存と同じ運用)。friend の [S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager) も同方針
+* **SPM:** `s2j-source-list` **51ed7e2**、`s2j-about-window` **adc717d** (`main` 追従、`Package.resolved` 更新)
+* **docs:** [dependency_updates.md](docs/dependency_updates.md) / [status.md](docs/status.md) に Store の `main` 追従と現行 pin を反映。[SPEC.md](docs/SPEC.md) 完了率表の「正本版」→「正本バージョン」
+* **Acknowledgements:** `@s2j/acknowledgements` **^0.5.2** — `build/DerivedData` 向け `xcode.appPath` と SPM `SourcePackages/checkouts` 解決の修正を取り込み。[`ack.config.json`](ack.config.json) に配布 `.app` パスを明記。`ACKNOWLEDGEMENTS.md` 再生成
+
 ## 1.2.1 - 2026-12-14
 
 * **SPM:** `s2j-source-list` **f3e3a91**、`s2j-about-window` **cfe36c0** (`main` 追従)
