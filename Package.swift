@@ -13,7 +13,7 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/stein2nd/s2j-maintenance-store.git",
-            revision: "ee037e154dc7f3733dd8fbc106b1f76b5217f6a1"
+            revision: "5ceb9dd00044d2e1945fbfcc68645f0d5d275be8"
         ),
         .package(url: "https://github.com/stein2nd/s2j-source-list.git", branch: "main"),
         .package(url: "https://github.com/stein2nd/s2j-about-window.git", branch: "main"),
