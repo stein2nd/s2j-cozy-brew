@@ -76,12 +76,14 @@ if [[ "$DO_BUILD" == true ]]; then
     rm -rf "$DERIVED_DATA"
   fi
   echo "== Release ビルド (derivedDataPath: $DERIVED_DATA) =="
+  npm run --silent xcode:generate
   xcodebuild build \
     -project "$PROJECT" \
     -scheme "$SCHEME" \
     -configuration "$CONFIGURATION" \
     -destination 'platform=macOS' \
     -derivedDataPath "$DERIVED_DATA"
+  "$ROOT/scripts/refresh-committed-xcodeproj.sh"
 fi
 
 if [[ -z "$SRC" ]]; then

@@ -2,6 +2,30 @@
 
 ## unreleased
 
+## 1.2.3 - 2026-12-18
+
+* **バージョン:** アプリケーション / `package.json` **1.2.3**
+* **SPM:** `main` 追従 pin 更新 — `s2j-maintenance-store` **cd5093c**、`s2j-source-list` **c87b2e2**、`s2j-about-window` **2944fd6** (`Package.resolved` / Xcode workspace)
+
+### Fixed
+
+* `scripts/swift-deps.sh`: `swift:ncu` — 外部 `.package` なしリポでの誤終了 **1**、`v` 付き Git tag の `latest tag` 誤表示、`main` 最新 (`✓`) でも `latest tag` を出す (S2J 共通・兄弟リポ横展開)
+
+### Added
+
+* `scripts/lint-periphery.sh`: ローカル Periphery (Xcode toolchain / IndexStore 固定。swiftly PATH 衝突回避)
+* `scripts/release-commit-lib.sh` / `refresh-committed-xcodeproj.sh` / `check-release-working-tree.sh`: Git 追跡の `.xcodeproj`、Ack、`Package.resolved` 等のリリース前正規化 (S2J 横展開の正本)
+* `scripts/sync-package-version.mjs`: SPM **ライブラリ** 向け `version:sync` (兄弟リポ用。本リポは従来の `sync-app-version.mjs`)
+
+### Changed
+
+* `scripts/swift-deps.sh`: S2J 共通実装に更新 (`project.yml` から Xcode `Package.resolved` 自動同期、`xcrun swift` / `TOOLCHAINS` 解除、`swift package reset` 失敗時は `update` 続行、`SWIFT_DEPS_SKIP_RESET`)
+* `scripts/release-milestones.sh` / `install-applications.sh` / `spm-pin-diff.sh`: リリースマイルストーンと `project.yml` `name:` からの Xcode `Package.resolved` 解決 (兄弟リポ同型)。`ack.config.json` がない場合は Ack / `upload-github-release` をスキップ
+* `package.json`: `lint:periphery` → `lint-periphery.sh`、`release:refresh-xcodeproj` / `release:check-commit-paths`、`swift:pin-diff`
+* `docs/SPEC.md` / `specs.md` / `dependency_updates.md` / `architecture.md` / `status.md` / `testing_spec.md` / `README.md`: 開発、リリース、SPM (`swift:ncu` 表示例) を仕様に反映
+* `docs/dependency_updates.md`: `check` / `install` と `Package.resolved` 未生成 (依存なしリポ向け)、§リリース用補助スクリプト、`swift:ncu` 表示例 (Git tag / Releases の関係) を追記
+* `docs/ack-sbom-license-trace.md`: 見出しタグ整備に伴うアンカー更新
+
 ## 1.2.2 - 2026-12-16
 
 * **SPM:** `s2j-maintenance-store` を (v1.2.1の **v0.0.1** / `ee037e15` から) **v0.0.2** (`5ceb9dd`) に更新。`project.yml` / `Package.swift` は **`branch: main` 追従** に変更 (`revision` 固定を廃止し `swift:ncu` と他 S2J 依存と同じ運用)。friend の [S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager) も同方針
@@ -13,7 +37,7 @@
 
 * **SPM:** `s2j-source-list` **f3e3a91**、`s2j-about-window` **cfe36c0** (`main` 追従)
 * **Acknowledgements:** `@s2j/acknowledgements` **^0.5.1** (`collapseSpdxCopyrightTextForNoticeTables`) — `tools.syftPath` + [stein2nd/syft `s2j/notice-filesystem-enrichment`](https://github.com/stein2nd/syft/tree/s2j/notice-filesystem-enrichment) + `syft.extraArgs` で `ack:generate` ([anchore/syft](https://github.com/anchore/syft) マージ前は fork 必須 — [dependency_updates.md](docs/dependency_updates.md))
-* **Acknowledgements:** `ACKNOWLEDGEMENTS.md` 再生成 (**2026-12-14**) — Ack **v0.5.1** + fork。**focus #8:** `s2j-*` の GPL 断片による Components **表行分裂を解消**；`swiftui-math` Copyright を **1セル** (`; ` 区切り)。FSF + プレースホルダ、`textual` 複合 SPDX は [ack-sbom-license-trace § focus #8](docs/ack-sbom-license-trace.md#ack-051--notice-表-focus-8-再生成-2026-12-14-ack-sbom-license-trace-s-ack-051-focus8)
+* **Acknowledgements:** `ACKNOWLEDGEMENTS.md` 再生成 (**2026-12-14**) — Ack **v0.5.1** + fork。**focus #8:** `s2j-*` の GPL 断片による Components **表行分裂を解消**；`swiftui-math` Copyright を **1セル** (`; ` 区切り)。FSF + プレースホルダ、`textual` 複合 SPDX は [ack-sbom-license-trace § focus #8](docs/ack-sbom-license-trace.md#ack-v051--notice-表-focus-8-再生成-2026-12-14-ack-sbom-license-trace-s-ack-v0-notice-focus)
 * **Acknowledgements:** `textual@0.5.0` = [gonzalezreal/textual](https://github.com/gonzalezreal/textual) (**`s2j-about-window`** 経由。[Textualize/textual](https://github.com/Textualize/textual) とは別)
 * **Acknowledgements:** [`ack.config.json`](ack.config.json) — `tools.syftPath`、`syft.extraArgs` (fork Notice enrichment)、`pipeline.packageOverrides` / [`ack.package-overrides.json`](ack.package-overrides.json)。fork 有効時は `textual` が Syft 先 SPDX 化で override **0行パッチ** になりうる
 * **Acknowledgements:** 上流 vs fork の Notice / SBOM 比較 (**2026-12-13**) — `npm run ack:compare-syft-variants`、`(unknown)` **19→15** 行 (fork)。記録は [ack-sbom-license-trace.md](docs/ack-sbom-license-trace.md)

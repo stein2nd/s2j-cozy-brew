@@ -129,7 +129,7 @@ targets:
       ENABLE_APP_SANDBOX: false
       # Xcode「Enable Register App Groups」推奨 (group.* を Developer プロファイルへ登録)
       REGISTER_APP_GROUPS: YES
-      MARKETING_VERSION: "1.2.2"
+      MARKETING_VERSION: "1.2.3"
       CURRENT_PROJECT_VERSION: "10"
       VERSIONING_SYSTEM: "apple-generic"
     dependencies:

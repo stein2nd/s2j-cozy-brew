@@ -47,7 +47,7 @@ Ack は `tools.syftPath` を解決します ([s2j-acknowledgements `pipeline.md`
 | 指標 | 上流 | fork |
 | --- | ---: | ---: |
 | License `(unknown)` 行 | **19** | **15** |
-| `s2j-*` の Copyright 列 | 空 (従来どおり) | fork で FSF + プレースホルダ (**2026-12-14:** Ack **0.5.1** で **表分裂のみ** 解消、[§ focus #8](#ack-051--notice-表-focus-8-再生成-2026-12-14-ack-sbom-license-trace-s-ack-051-focus8)) |
+| `s2j-*` の Copyright 列 | 空 (従来どおり) | fork で FSF + プレースホルダ (**2026-12-14:** Ack **v0.5.1** で **表分裂のみ** 解消、[§ focus #8](#ack-v051--notice-表-focus-8-再生成-2026-12-14-ack-sbom-license-trace-s-ack-v0-notice-focus)) |
 | MIT 系の Copyright 列 | 空 (`textual` のみ override で埋まる) | `swift-concurrency-extras`×3 / `swiftui-math` / `textual` で取得 |
 
 **License 列だけが変わった行 (5件)**
@@ -77,7 +77,7 @@ Ack は `tools.syftPath` を解決します ([s2j-acknowledgements `pipeline.md`
 * **Copyright:** fork の `--notice-filesystem-enrichment-copyright` は MIT 系で有効。GPL 製品は **抽出ノイズ** あり → fork 側または onot 表マッピングで絞る。
 * `textual` は上流では **override 必須**、fork では Syft が SPDX 化するが **表現が複合 SPDX**。単一 **MIT** にそろえるなら override を維持し SBOM 後段で正規化する案を検討。**パッケージ正体** は [gonzalezreal/textual](https://github.com/gonzalezreal/textual) **0.5.0** — SPM 経路は **`s2j-about-window` → textual** (About の `Textual`)。
 
-### Ack **v0.5.1** — Notice 表 **focus #8** 再生成 (2026-12-14) `{@ack-sbom-license-trace:s-ack-051-focus8}`
+### Ack **v0.5.1** — Notice 表 **focus #8** 再生成 (2026-12-14) `{@ack-sbom-license-trace:s-ack-v0-notice-focus}`
 
 [@s2j/acknowledgements **v0.5.1**](https://github.com/stein2nd/s2j-acknowledgements) (`collapseSpdxCopyrightTextForNoticeTables` — Feluda の前に `copyrightText` 改行を **`; `** に) + **fork Syft** で `ack:generate` を再実行したホスト記録です。
 
@@ -96,7 +96,7 @@ Ack は `tools.syftPath` を解決します ([s2j-acknowledgements `pipeline.md`
 
 **残タスク (focus #8続き):** `s2j-*` の Copyright **文言** を製品著者にそろえる (fork 抽出改善 or `packageOverrides`)。`textual` の License を単一 **MIT** にするかは **案 C** ([P8](#p8受け入れ-packageoverrides-cozy-ack-trace-s-p8-packageoverrides) / override 監査)。
 
-### 再現 `{@ack-sbom-license-trace:s-h007}`
+### 再現 `{@ack-sbom-license-trace:s-h008}`
 
 ```bash
 cd ../syft/docs_mod && npm run build:go
@@ -114,11 +114,11 @@ npm run ack:compare-syft-variants
 npm run ack:trace-sbom:partials
 ```
 
-## いつ使うか `{@ack-sbom-license-trace:s-h008}`
+## いつ使うか `{@ack-sbom-license-trace:s-h009}`
 
 `npm run ack:generate` のあと、依存の License が `(unknown)` のまま残る場合は、**ScanCode を足す前** に、Syft / Feluda / ホスト補完のどこで止まっているかを切り分けます。
 
-## 手順 (短縮) `{@ack-sbom-license-trace:s-h009}`
+## 手順 (短縮) `{@ack-sbom-license-trace:s-h010}`
 
 1. **Release** で `CozyBrewApp` をビルド済みにする (DerivedData に `.app` と `SourcePackages/checkouts`)。
 2. 中間 SBOM を残して生成:
@@ -152,7 +152,7 @@ npm run ack:trace-sbom -- swift-syntax --version 602.0.0
 
 当時の SBOM 集計 (`packages[]` 24件): GPL-3.0-or-later **4** / missing_or_noassertion **20**。
 
-## パイプライン上のファイル `{@ack-sbom-license-trace:s-h011}`
+## パイプライン上のファイル `{@ack-sbom-license-trace:s-h012}`
 
 `build/oss-notice/` は `.gitignore` 対象です。**generate 直後** にローカルでトレースを実施します。
 
@@ -187,7 +187,7 @@ npm run ack:trace-sbom -- swift-syntax --version 602.0.0
 3. (任意) `generate --verbose` の `syft scan dir:…` 行をコピーし、出力先だけ変えて手動再実行。
 4. Syft バージョン A/B: 下節。`ack.config.json` の `syft.extraArgs` cataloger 実験は **partial-1** で効果確認してから Ack 側 ADR を更新。
 
-### 記録スナップショット (2026-12-11) `{@ack-sbom-license-trace:s-h015}`
+### 記録スナップショット (2026-12-11) `{@ack-sbom-license-trace:s-h016}`
 
 | 項目 | 値 |
 | --- | --- |
@@ -260,7 +260,7 @@ npm run ack:syft-extraargs-experiments
 # JSON: build/oss-notice/syft-ab/extraargs/extraargs-report.json
 ```
 
-### バケツ3、GPL Copyright 横断 (2026-12-13) `{@ack-sbom-license-trace:s-bucket3-gpl-copyright}`
+### バケツ3、GPL Copyright 横断 (2026-12-13) `{@ack-sbom-license-trace:s-gpl-copyright}`
 
 [ADR-008](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/decisions/008-spm-sbom-license-and-copyright.md) の **非目標** (バケツ3の License/Copyright 自動100%) と、fork **P2** の既知課題を、ホストで **再現確認** し方針を固定しました (`npm run ack:compare-syft-variants` / [§ A/B](#上流-syft-vs-fork--ack-成果物-ab-2026-12-13-cozy-ack-trace-s-h002))。
 
@@ -268,20 +268,20 @@ npm run ack:syft-extraargs-experiments
 | --- | --- | --- |
 | **バケツ3** License | 上流、fork とも `swift-syntax@602.0.0` 等 **15行** が Notice `(unknown)` のまま (fork はバケツ2分だけ **−4**) | **案 D** (スキャン・表ノイズ削減) + **案 C** (必要行のみ `packageOverrides`)。cataloger / `extraArgs` では閉じない |
 | **バケツ3** Copyright | ツリーなし行は上流どおり **空** | fork でも自動補完なし → 案 C |
-| **GPL `s2j-*` Copyright** | fork で `copyrightText` に **GPL 本文断片** → (2026-12-13) Notice 表が複数行化 |  (2026-12-14) **Ack v0.5.1** で表分裂は解消、[§ focus #8 再生成](#ack-051--notice-表-focus-8-再生成-2026-12-14-ack-sbom-license-trace-s-ack-051-focus8)。セル内容の正規化は **fork P2** or **案 C** ([status.md focus #8](status.md#status-focus)) |
+| **GPL `s2j-*` Copyright** | fork で `copyrightText` に **GPL 本文断片** → (2026-12-13) Notice 表が複数行化 |  (2026-12-14) **Ack v0.5.1** で表分裂は解消、[§ focus #8 再生成](#ack-v051--notice-表-focus-8-再生成-2026-12-14-ack-sbom-license-trace-s-ack-v0-notice-focus)。セル内容の正規化は **fork P2** or **案 C** ([status.md focus #8](status.md#status-focus)) |
 
-### 検証チェックリスト (ADR-008) — Cozy Brew ホスト完了 `{@ack-sbom-license-trace:s-adr008-checklist}`
+### 検証チェックリスト (ADR-008) — Cozy Brew ホスト完了 `{@ack-sbom-license-trace:s-adr-008-cozy-brew}`
 
 正本の全項目: [ADR-008 § 未検証チェックリスト](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/decisions/008-spm-sbom-license-and-copyright.md#未検証チェックリスト-adr-更新トリガー-008-spm-sbom-license-and-copyrights-adr)。**2026-12-13:** 本ホストで実施可能な項目はすべて `[x]`。anchore 上流への fork マージのみ Ack リポジトリ側で未完了 (Cozy Brew は [dependency_updates.md](dependency_updates.md) で fork 運用を明記)。
 
-* [x] **partial-1** 単体 histogram + `syft version` 記録 ([§ 記録スナップショット](#記録スナップショット-2026-12-11-ack-sbom-license-trace-s-h015)、fork 後は [§ A/B](#上流-syft-vs-fork--ack-成果物-ab-2026-12-13-cozy-ack-trace-s-h002))
+* [x] **partial-1** 単体 histogram + `syft version` 記録 ([§ 記録スナップショット](#記録スナップショット-2026-12-11-ack-sbom-license-trace-s-h016)、fork 後は [§ A/B](#上流-syft-vs-fork--ack-成果物-ab-2026-12-13-cozy-ack-trace-s-h002))
 * [x] `swift-syntax@602.0.0`: checkouts 直下に **ディレクトリなし** (Syft が lock/埋め込みメタから列挙)
 * [x] Syft バージョン A/B (**1.18.0 / 1.20.0 / 1.57.2**): partial-1 **減少なし**、`licenseDeclared` 差分 **0**
 * [x] `syft.extraArgs` / enrich で **partial-1** histogram (**2026-12-11**、[上表](#syftextraargs--cataloger-実験-2026-12-11-ack-sbom-license-trace-s-syft-extraargs-cataloger)) — **上流ではバケツ2不変**
 * [x] **案 C** `packageOverrides` — **P8-07/08** ([下節](#p8受け入れ-packageoverrides-cozy-ack-trace-s-p8-packageoverrides))
-* [x] **fork** Notice enrichment + **`tools.syftPath`** (Ack **v0.5.0**) — **バケツ2** MIT **4行**の License SPDX 化 ([§ A/B](#上流-syft-vs-fork--ack-成果物-ab-2026-12-13-cozy-ack-trace-s-h002))
-* [x] **バケツ3** — fork 後も Notice `(unknown)` **15行**、代表 `swift-syntax@602.0.0` **不変** ([§ バケツ3・GPL Copyright 横断](#バケツ3gpl-copyright-横断-2026-12-13-ack-sbom-license-trace-s-bucket3-gpl-copyright)) → **案 D / 案 C**
-* [x] **GPL `copyrightText` ノイズ** — 再現・方針確定。**Notice 表分裂**は Ack **0.5.1** で解消 ([§ 2026-12-14](#ack-051--notice-表-focus-8-再生成-2026-12-14-ack-sbom-license-trace-s-ack-051-focus8))。FSF + プレースホルダ文言は **backlog**
+* [x] **fork** Notice enrichment + **`tools.syftPath`** (Ack **v0.5.0**) — **バケツ2** MIT **4行** の License SPDX 化 ([§ A/B](#上流-syft-vs-fork--ack-成果物-ab-2026-12-13-cozy-ack-trace-s-h002))
+* [x] **バケツ3** — fork 後も Notice `(unknown)` **15行**、代表 `swift-syntax@602.0.0` **不変** ([§ バケツ3・GPL Copyright 横断](#バケツ3gpl-copyright-横断-2026-12-13-ack-sbom-license-trace-s-gpl-copyright)) → **案 D / 案 C**
+* [x] **GPL `copyrightText` ノイズ** — 再現・方針確定。**Notice 表分裂** は Ack **v0.5.1** で解消 ([§ 2026-12-14](#ack-v051--notice-表-focus-8-再生成-2026-12-14-ack-sbom-license-trace-s-ack-v0-notice-focus))。FSF + プレースホルダ文言は **backlog**
 
 ## P8受け入れ: `packageOverrides` `{@cozy-ack-trace:s-p8-packageoverrides}`
 

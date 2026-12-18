@@ -262,7 +262,7 @@ friend アプリケーションが **対等** に R/W する acknowledged baseli
 | 段階 | 置き場 |
 | --- | --- |
 | P0〜 P2 | `CozyBrewCore` 内 `@_spi(S2JFriend)` (暫定。または `Maintenance/` サブフォルダー) |
-| P4以降 | 共有 SPM **`S2JMaintenanceStore`** に集約 (App Group パス、decode、Merger、SPI) |
+| **P4以降 (現行)** | 共有 SPM **`S2JMaintenanceStore`** — [s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) 正本 (App Group パス、decode、Merger、SPI) |
 
 | 軸 | 入力 (canonical) | 格納形式 |
 | --- | --- | --- |

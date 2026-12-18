@@ -2,10 +2,10 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 最終更新 | 2026-12-16 |
-| アプリケーションバージョン (正本) | `package.json` → **1.2.2** (build **10**) — リリース [v1.2.2](https://github.com/stein2nd/s2j-cozy-brew/releases/tag/v1.2.2)。開発中の変更は [CHANGELOG.md](../CHANGELOG.md) `unreleased` |
-| Ack / OSS Notice | fork Syft + `@s2j/acknowledgements` **v0.5.2** — [ack-sbom-license-trace.md](ack-sbom-license-trace.md) |
-| SPM pin | `s2j-source-list` `51ed7e2` / `main`、`s2j-about-window` `adc717d` / `main`、`s2j-maintenance-store` `5ceb9dd` / `main` |
+| 最終更新 | 2026-12-18 |
+| アプリケーションバージョン (正本) | `package.json` → **1.2.3** (build **10**) — [CHANGELOG 1.2.3](../CHANGELOG.md#123---2026-12-18)。直前の配布タグ [v1.2.2](https://github.com/stein2nd/s2j-cozy-brew/releases/tag/v1.2.2) |
+| Ack / OSS Notice | fork Syft + `@s2j/acknowledgements` **^0.5.2** — [ack-sbom-license-trace.md](ack-sbom-license-trace.md) |
+| SPM pin (`main`) | `s2j-source-list` **c87b2e2**、`s2j-about-window` **2944fd6**、`s2j-maintenance-store` **cd5093c** ([`Package.resolved`](../Package.resolved)) |
 
 ---
 
@@ -53,7 +53,7 @@
 | CozyBrewApp ターゲット (Must) | 実装済み | 100 | [§App ターゲット](#status-app) (8/8) |
 | 日常 brew GUI (Must) | 実装済み | 100 | [§brew GUI](#status-brew-gui) (8/8) |
 | CozyBrewUIComponents | 実装済み | 100 | [§UI コンポーネント](#status-ui) (10/10) |
-| CI、ローカル品質 | 実装済み | 100 | [§CI・品質](#status-s-status-ci) (10/10) |
+| CI、ローカル品質 | 実装済み | 100 | [§CI・品質](#status-s-ci) (14/14) |
 | ローカライズ・アクセシビリティ | 実装済み | 100 | [§ローカライズ・アクセシビリティ](#status-l10n-a11y) (4/4) |
 | テストエクステンション (UI / 統合) | 実装済み | 100 | [§テスト拡張](#status-quality-ui) (4/4) |
 | プロダクトゴール (Should) | 実装済み | 100 | [§プロダクト Should](#status-should-product) (7/7) |
@@ -76,7 +76,7 @@
 * [x] 細分化 spec と [SPEC.md](SPEC.md) が現行実装と同期 ([overview §2.1.1](overview.md))
 * [x] GitHub Actions `docs-lint.yml` (`npm run lint:docs`)
 * [x] 見出しタグと `npm run docs:heading-tags`
-* [x] [dependency_updates.md](dependency_updates.md) (npm / SPM、リリース手順、fork Syft 必須の配布チェックリスト)
+* [x] [dependency_updates.md](dependency_updates.md) (npm / SPM、`swift:ncu` 表示例、リリース補助 `release-commit-lib` 系、fork Syft 配布チェックリスト)
 * [x] [ack-sbom-license-trace.md](ack-sbom-license-trace.md) (Ack SBOM トレース、上流 vs fork 比較 **2026-12-13**)
 * [x] [testing_spec.md](testing_spec.md) (テスト層、CI 範囲)
 * [x] [brew-vulns-spec.md](brew-vulns-spec.md) (Issue [#22](https://github.com/stein2nd/s2j-cozy-brew/issues/22)、`brew vulns`)
@@ -137,9 +137,9 @@
 
 * [x] `Package.swift` — macOS **15.0**、`swift-tools-version` 6.0
 * [x] `Package.resolved` と Xcode 側 pin をコミット同期
-* [x] `npm run swift:ncu` / `swift:install` ([`scripts/swift-deps.sh`](../scripts/swift-deps.sh))
+* [x] `npm run swift:ncu` / `swift:ncu:update` / `swift:install` / `swift:pin-diff` ([`swift-deps.sh`](../scripts/swift-deps.sh) / [`spm-pin-diff.sh`](../scripts/spm-pin-diff.sh) — `v` 付き Git tag、Xcode `Package.resolved` 同期)
 * [x] `npm run version:sync` / `version:check` / `version:bump-build`
-* [x] `npm run lint:swift` (xcodegen → `lint:maintenance-app-group` → SwiftLint / SwiftFormat / Periphery)
+* [x] `npm run lint:swift` (xcodegen → `lint:maintenance-app-group` → SwiftLint / SwiftFormat → [`lint-periphery.sh`](../scripts/lint-periphery.sh))
 * [x] `lint:maintenance-app-group` / `verify:maintenance-app-group` ([apple-developer-app-group-setup.md](apple-developer-app-group-setup.md))
 * [x] `project.yml` + `npm run xcode:generate`
 * [x] 外部 SPM: `s2j-source-list` / `s2j-about-window` (`main` 追従)
@@ -176,7 +176,7 @@
 * [x] `AppDelegate` / ウィンドウ前面表示
 * [x] `AppIcon.appiconset`
 * [x] `MARKETING_VERSION` / `buildNumber` → `Info.plist`
-* [x] Ack 生成 (`ack:doctor` / `ack:generate`、Release `.app` 前提。[`tools.syftPath`](../ack.config.json) + fork Syft enrichment、ホスト行 `sync-ack-host-from-package`、比較は `ack:compare-syft-variants`、**ADR-008** ホスト検証は [ack-sbom-license-trace § checklist](ack-sbom-license-trace.md#検証チェックリスト-adr-008--cozy-brew-ホスト完了-ack-sbom-license-trace-s-adr008-checklist) **完了**)
+* [x] Ack 生成 (`ack:doctor` / `ack:generate`、Release `.app` 前提。[`tools.syftPath`](../ack.config.json) + fork Syft enrichment、ホスト行 `sync-ack-host-from-package`、比較は `ack:compare-syft-variants`、**ADR-008** ホスト検証は [ack-sbom-license-trace § checklist](ack-sbom-license-trace.md#検証チェックリスト-adr-008--cozy-brew-ホスト完了-ack-sbom-license-trace-s-adr-008-cozy-brew) **完了**)
 * [x] 単一プロセス (`LSMultipleInstancesProhibited` + `SingleInstanceLaunchGuard`)
 
 ### 日常 brew GUI (Must) `{@status:s-brew-gui-must}`
@@ -215,8 +215,12 @@
 * [x] `.github/workflows/swift-quality.yml` (`npm run version:check` on Ubuntu、`npm run lint:swift` on macOS)
 * [x] `lint-swift`: Homebrew で xcodegen / SwiftLint / SwiftFormat、Periphery **3.8.0** は [GitHub Release](https://github.com/peripheryapp/periphery/releases) + `DYLD_LIBRARY_PATH` (Xcode `libIndexStore.dylib`)。Homebrew formula は upstream アーカイブで deprecated のため CI では使わない
 * [x] `npm run test:local` / `test:local:macOS`
-* [x] `npm run release:*` マイルストーン ([dependency_updates.md](dependency_updates.md))
-* [x] `npm run swift:pin-diff`
+* [x] `npm run release:*` マイルストーン ([dependency_updates.md](dependency_updates.md) §リリース用補助)
+* [x] `release:refresh-xcodeproj` / `release:check-commit-paths` ([`release-commit-lib.sh`](../scripts/release-commit-lib.sh))
+* [x] `lint:periphery` → [`lint-periphery.sh`](../scripts/lint-periphery.sh) (ローカル swiftly 対策)
+* [x] Ack SBOM トレース npm (`ack:trace-sbom*` 他、[ack-sbom-license-trace.md](ack-sbom-license-trace.md))
+* [x] `npm run swift:pin-diff` ([`spm-pin-diff.sh`](../scripts/spm-pin-diff.sh))
+* [x] `npm run swift:ncu` — [`swift-deps.sh`](../scripts/swift-deps.sh) (`main` revision 比較 + **`latest tag`** 参考行。`v` 付き Git tag 対応。[dependency_updates §表示例](dependency_updates.md#swiftncu-の表示例-branch-main))
 * [x] CI で `npm run lint:swift`
 * [x] CI で `npm run version:check`
 * [x] `npm run lint:single-instance-policy` (`lint:swift` 内)
@@ -271,18 +275,18 @@
 
 ## 全体スナップショット (カテゴリー別) `{@status:s-h020}`
 
-[SPEC.md §11.4](SPEC.md#114-実装完了率) と同期 (**v1.2.0** / 2026-12-13付記)。完了条件の機械集計は [§100% チェックリスト](#status-s100) を参照。
+[SPEC.md §11.4](SPEC.md#114-実装完了率) と同期 (**v1.2.3** / 2026-12-18)。完了条件の機械集計は [§100% チェックリスト](#status-s100) を参照。
 
 | カテゴリー | 完了率 | ひと言 |
 | --- | --- | --- |
-| Swift Package 基盤 | 100% | SPM pin、`swift:ncu*`、`lint:swift`、`release:*` マイルストーン |
+| Swift Package 基盤 | 100% | SPM pin、`swift-deps.sh` (`latest tag` 行)、`lint:swift`、`release:*` + `release-commit-lib` 系 |
 | CozyBrewCore | 100% | 検出・プロセス・インストーラ |
 | CozyBrewService | 100% | カタログ、`brew doctor`、Maintenance merge / vulns |
 | CozyBrewUIComponents | 100% | Workspace Shell、Upgrade 失敗 L10n、Catalog バッジ、Environment / Security |
 | CozyBrewApp Target | 100% | **S2J Cozy Brew**、`s2j-cozy-brew.xcodeproj`、Custom URL `open/security`、単一プロセス |
 | テストコード | 100% | UT + 統合 + `UpgradeFailureMessagingTests`。XCUITest はローカル |
 | ローカライズ | 100% | en/ja + Cask アップグレード周辺 (残り文言は Backlog) |
-| CI/CD | 100% | `swift-test` + `docs-lint` + `swift-quality` |
+| CI/CD | 100% | 三系統 workflow + ローカル `lint-periphery.sh` / `release:check-commit-paths` |
 | Xcode プロジェクト | 100% | XcodeGen、`CozyBrewApp` スキーム、`npm run xcode:generate` |
 
 **全体 (カテゴリー平均): 100%** —9区分 ([SPEC.md §11.4](SPEC.md#114-実装完了率))
@@ -293,7 +297,7 @@
 
 | 領域 | 状態 | メモ |
 | --- | --- | --- |
-| サイドバー (S2J Source List) | ✅ フェーズ2 | `SourceItem.group` (Installed packages / Catalog)。v2.0.14+ 前提 |
+| サイドバー (S2J Source List) | ✅ フェーズ2 | `SourceItem.group` (Installed packages / Catalog)。pin **c87b2e2** / `main` |
 | カタログ Formulae/Casks | ✅ | ページ分割・キャッシュ |
 | brew 一覧 / 検索 / 詳細 | ✅ | クライアント検索 |
 | install / uninstall / upgrade | ✅ | 行・詳細から直実行 |
@@ -310,7 +314,8 @@
 | バージョン同期 (`version` / `buildNumber`) | ✅ | `npm run version:sync` |
 | Cask アップグレード失敗意訳・ターミナル委譲 | ✅ | `CozyBrewL10n+UpgradeFailure` (v1.2.0) |
 | Custom URL (Maintenance) | ✅ 一部 | `s2j-cozy-brew://open/security` ([#23](https://github.com/stein2nd/s2j-cozy-brew/issues/23) で outdated / warnings 予定) |
-| GitHub Release 配布 zip | ✅ 手動 | `release:package-zip` / `release:upload-github-asset` ([G1](#status-gates)) |
+| GitHub Release 配布 zip | ✅ 手動 | `release:package-zip` / `release:upload-github-asset`。**1.2.3** 配布前は `release:build-distribution` → `release:check-commit-paths` ([G1](#status-gates)) |
+| 開発・リリース基盤 (1.2.3) | ✅ | `lint-periphery.sh`、`release-commit-lib` 系、`swift-deps` 横展開 — [CHANGELOG 1.2.3](../CHANGELOG.md#123---2026-12-18) |
 | `brew vulns` / Security (#22) | ✅ | Security タブ・`refreshSecuritySnapshot()` ([§P0–P5](#status-issue-21-22)) |
 | Maintenance Store / CLI 連携 (#21) | ✅ (CozyBrew) | `S2JMaintenanceStore`、Merger、App Group ([§P0–P5](#status-issue-21-22)) |
 
@@ -318,7 +323,7 @@
 
 ## 進行中の focus (短期) `{@status:s-focus}`
 
-[SPEC.md §12.1](SPEC.md#121-短期での改善予定-1-3ヵ月) と同期。**v1.2.0** (2026-12-05) 時点。優先は上から検討。
+[SPEC.md §12.1](SPEC.md#121-短期での改善予定-1-3ヵ月) と同期。**v1.2.3** 時点。優先は上から検討。
 
 | # | initiative | 状態 |
 | --- | --- | --- |
@@ -329,9 +334,9 @@
 | 5 | L10n 残り (`stringsdict`、メニューバー英語直書き、`BrewNotAvailableView` 等) | 部分完了 ([§12.1.2](SPEC.md#1212-ローカライズ-初期対応-specs12-1-2)) |
 | 6 | GitHub Release への `.app` zip **CI 自動アップロード** / notarize | 手動 `release:upload-github-asset` 運用中 ([G1](#status-gates)) |
 | 7 | 統合シナリオ拡充・`CozyBrewUITests` の CI 組込み | Backlog ([§12.1.4](SPEC.md#1214-テストカバレッジ向上-specs12-1-4)) |
-| 8 | Ack: GPL 著作権ノイズ / `textual` 複合 SPDX の整理 | **P1** — Notice **表分裂**は Ack **v0.5.1** で解消 (**2026-12-14**、[§ focus #8](ack-sbom-license-trace.md#ack-051--notice-表-focus-8-再生成-2026-12-14-ack-sbom-license-trace-s-ack-051-focus8))。`s2j-*` 文言、`textual` MIT 化は fork P2 / 案 C |
+| 8 | Ack: GPL 著作権ノイズ / `textual` 複合 SPDX の整理 | **P1** — Notice **表分裂** は Ack **v0.5.1** で解消 (**2026-12-14**、[§ focus #8](ack-sbom-license-trace.md#ack-v051--notice-表-focus-8-再生成-2026-12-14-ack-sbom-license-trace-s-ack-v0-notice-focus))。`s2j-*` 文言、`textual` MIT 化は fork P2 / 案 C |
 
-**直近でフォーカスから外れたもの (参考):** S2J Source List フェーズ2、`InstallFlowView` + Upgrade All、CI `swift-quality` (`lint:swift` / `version:check`)、**brew vulns / Security** ([#22](https://github.com/stein2nd/s2j-cozy-brew/issues/22))、**Maintenance Store** ([#21](https://github.com/stein2nd/s2j-cozy-brew/issues/21)) (P0– P5完了)、en/ja 初期 L10n + Cask アップグレード失敗意訳 — **v1.2.0**。
+**直近でフォーカスから外れたもの (参考):** **v1.2.3** 開発基盤 (`swift-deps` / `lint-periphery` / `release-commit`)、S2J Source List フェーズ2、`InstallFlowView` + Upgrade All、CI `swift-quality`、**brew vulns / Security** ([#22](https://github.com/stein2nd/s2j-cozy-brew/issues/22))、**Maintenance Store** ([#21](https://github.com/stein2nd/s2j-cozy-brew/issues/21)) (P0– P5完了)、Ack fork Syft トレース (**v1.2.1**)、SPM `main` 追従 (**v1.2.2**) — 詳細は [CHANGELOG](../CHANGELOG.md)。
 
 ---
 
@@ -349,12 +354,13 @@
 * **v1.0.19– v1.0.20** — プロダクト Should、L10n、テストエクステンション、CI untap ダイアログ修正
 * **v1.1.1– v1.1.3** — Catalog UX、Environment サイドバー統合、`MainWorkspaceShell` 分割、単一プロセス
 * **v1.2.0** — **S2J Cozy Brew** ブランド、Maintenance / Security (#21/#22)、Cask アップグレード L10n、配布 zip 手順、Ack 同期
-* **unreleased** — fork Syft + Ack **v0.5.0**、`ack-sbom-license-trace`、上流 vs fork Notice 比較、SBOM トレース npm ([CHANGELOG](../CHANGELOG.md) `unreleased`)
+* **v1.2.1– v1.2.2** — fork Syft / Ack **v0.5.x**、`ack-sbom-license-trace`、SPM `main` 追従、Store pin 更新
+* **v1.2.3** — `lint-periphery.sh`、`release-commit-lib` 系、`swift-deps` (SemVer tag / `latest tag` 表示)、兄弟リポ横展開 ([CHANGELOG 1.2.3](../CHANGELOG.md#123---2026-12-18))
 
 ---
 
 ## 関連リンク `{@status:s-h024}`
 
 * [specs.md](specs.md) — 仕様書一覧
-* [dependency_updates.md](dependency_updates.md) — 依存更新・リリースチェックリスト
+* [dependency_updates.md](dependency_updates.md) — 依存更新、`swift:ncu` 表示例、リリースチェックリスト
 * [ack-sbom-license-trace.md](ack-sbom-license-trace.md) — Ack SBOM / Notice トレース、fork Syft A/B

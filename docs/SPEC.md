@@ -122,8 +122,14 @@ S2J CozyBrew (Swift Package 名: `s2j-cozy-brew`) は、AppKit で実装され�
 ├┬─ tools/
 │└─ docs-linter  # Git サブモジュール『Docs Linter』
 ├┬─ scripts/
-│├─ test-local_macOS.sh
-│└─ test-local.sh
+│├─ swift-deps.sh / spm-pin-diff.sh  # SPM 更新・pin 差分
+│├─ sync-app-version.mjs  # package.json ↔ CozyBrewApp (version:sync)
+│├─ lint-periphery.sh  # Periphery (Xcode toolchain 固定)
+│├─ release-milestones.sh / release-commit-lib.sh / refresh-committed-xcodeproj.sh / check-release-working-tree.sh
+│├─ install-applications.sh / package-release-zip.sh / upload-github-release-asset.sh  # 配布 .app
+│├─ trace-ack-sbom.mjs 他  # Ack SBOM トレース (ack-sbom-license-trace.md)
+│├─ test-local_macOS.sh / test-local.sh
+│└─ (一覧は [dependency_updates.md](dependency_updates.md) の npm 表・§リリース用補助)
 ├┬─ s2j-cozy-brew.xcodeproj  # Xcode プロジェクト (XcodeGen で生成済み)
 │├─ project.pbxproj
 │└┬─ project.xcworkspace/
@@ -468,8 +474,8 @@ let package = Package(
 
 1. SPM — `swift:ncu` → 必要なら `swift:ncu:update` / `swift:install` → **`npm run release:after-spm-update`**
 2. バージョン — `version:sync` (または `version:bump-build`) → **`npm run release:before-release-build`**
-3. 配布ビルド — **`npm run release:build-distribution`** (`build:release` + `ack:generate` + ACK ホスト行同期)。差分があればコミット
-4. 公開 — CHANGELOG → **`npm run release:before-tag-push`** → `git push` / `git tag v*` / `gh release create`
+3. 配布ビルド — **`npm run release:build-distribution`** (`build:release` + `ack:generate` + ACK ホスト行同期)。**`release:check-commit-paths`** の案内どおりコミット
+4. 公開 — CHANGELOG → **`npm run release:before-tag-push`** (`check-release-working-tree --require-clean`) → `git push` / `git tag v*` / `gh release create`
 5. 資産 — **`npm run release:upload-github-asset`** (`S2J-Cozy-Brew-<version>-macOS.zip` を同タグの GitHub Release に添付)
 
 ## 11. 実装状況サマリー `{@spec:s11}`
@@ -485,7 +491,8 @@ let package = Package(
   * ✅ `swift-tools-version: 6.0` に更新済み (Swift v6.3.x 対応)
 * ✅ 依存関係の管理 (`s2j-source-list` / `s2j-about-window` とも **`main` 追従**、`Package.resolved` で revision 固定)
 * ✅ 依存関係の更新スクリプト (`swift:ncu` / `swift:ncu:update` / `swift:install`、`scripts/swift-deps.sh`、手順は [dependency_updates.md](dependency_updates.md))
-* ✅ ローカル Swift 品質チェック (`package.json` の `lint:swift` / `lint:build`、`CozyBrewApp` スキーム、`.swiftlint.yml` / `.periphery.yml` / `.swift-version`)。`lint:swift` は `lint:maintenance-app-group` (App Group 正本) を含む。`lint:periphery` は開発 Mac の `PATH` 上の Periphery (多くは Homebrew formula) を使用。CI とは導入経路が異なる (§11.1.7)
+* ✅ ローカル Swift 品質チェック (`package.json` の `lint:swift` / `lint:build`、`CozyBrewApp` スキーム、`.swiftlint.yml` / `.periphery.yml` / `.swift-version`)。`lint:swift` は `lint:maintenance-app-group` (App Group 正本) を含む。`lint:periphery` は [`scripts/lint-periphery.sh`](../scripts/lint-periphery.sh) で Xcode toolchain / IndexStore を固定 (swiftly の PATH 衝突回避。§11.1.7)
+* ✅ リリース補助 (`release-milestones.sh`、`release-commit-lib.sh` 系、`sync-app-version.mjs`、`spm-pin-diff.sh`。手順 [dependency_updates.md](dependency_updates.md))
 * ✅ ビルド成功確認
 
 #### 11.1.2. CozyBrewCore モジュール `{@spec:s11-1-2}`
@@ -573,7 +580,8 @@ let package = Package(
     * `maxim-lobanov/setup-xcode@v1` (`latest-stable`) のあと、`DYLD_LIBRARY_PATH` に `$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/lib` を設定 (Periphery が IndexStore を読むため)
     * Homebrew: `xcodegen` / `swiftlint` / `swiftformat`
     * Periphery **3.8.0**: [GitHub Release](https://github.com/peripheryapp/periphery/releases) zip を `$(brew --prefix)/bin/periphery` に配置。Homebrew core formula は upstream アーカイブで deprecated 注釈が出るほか、Release 直置きだけでは runner 上で `libIndexStore.dylib` が解決できないことがあるため、formula/cask/`/usr/local/bin` 直置きは CI では採用しない
-    * `npm ci` → `npm run lint:swift` (`xcode:generate` → `lint:maintenance-app-group` → SwiftLint → SwiftFormat → Periphery scan)
+    * `npm ci` → `npm run lint:swift` (`xcode:generate` → `lint:maintenance-app-group` → SwiftLint → SwiftFormat → `lint-periphery.sh`)
+  * ✅ **ローカルとの整合**: 上記 `lint-swift` と同じ `npm run lint:swift` を開発 Mac でも実行。Periphery だけは [`lint-periphery.sh`](../scripts/lint-periphery.sh) が CI の `DYLD_LIBRARY_PATH` + Xcode `swift` と同型の環境を組み立てる ([dependency_updates §Periphery](dependency_updates.md#periphery-ローカル-vs-ci))
 * ✅ `scripts/test-local.sh` - ローカル・テスト実行スクリプト (統合版)
   * ✅ macOS/iPadOS 対応の汎用スクリプト
   * ✅ Swift Package テストの実行

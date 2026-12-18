@@ -175,7 +175,7 @@ To build the application from source:
 
 ```zsh
 swift test
-npm run lint:swift      # SwiftLint / SwiftFormat / Periphery + policy scripts
+npm run lint:swift      # xcodegen → policies → SwiftLint / SwiftFormat → Periphery (`lint-periphery.sh`)
 npm run lint:docs
 npm run verify:maintenance-app-group   # 署名済みビルドで Store パス確認
 ```
@@ -252,10 +252,14 @@ This project follows a hybrid structure that includes both a Swift package and a
   * `CozyBrewService/` — `BrewManager`、モデル、キャッシュ、doctor / vulns / カタログ API、Maintenance スナップショット連携、操作履歴、環境スナップショット (`BrewEnvironmentInfo`)、`CozyBrewAppSettings`
   * `CozyBrewUIComponents/` — `MainWindowView` (chrome) / `MainWorkspaceShell` / `BrewWorkspaceDetail` 等、Install フロー、詳細・失敗 UI、`CozyBrewSettingsView` / `BrewEnvironmentDetailView`、`SourceListCountBadgeFormat`、en/ja リソース
 * `CozyBrewApp/` — SwiftUI `@main` (`WindowGroup` + `Settings` + About の `Window`)、`SingleInstanceLaunchGuard`、`CozyBrewAbout` (本文、`primaryLink`、License / Ack リソース名)
-* `scripts/install-applications.sh` — Release `CozyBrewApp.app` のビルド、`/Applications/S2J Cozy Brew.app` への `ditto` (`npm run build:release` / `install:applications*`)
+* `scripts/install-applications.sh` — Release `CozyBrewApp.app` のビルド、`/Applications/S2J Cozy Brew.app` への `ditto` (`npm run build:release` / `install:applications*`。完了後 `refresh-committed-xcodeproj`)
+* `scripts/lint-periphery.sh` — Periphery (`npm run lint:periphery`。Xcode toolchain / IndexStore 固定。[dependency_updates §Periphery](docs/dependency_updates.md))
+* `scripts/swift-deps.sh` — SPM の `swift:ncu*` / `swift:install` (`xcrun swift`、`project.yml` から Xcode `Package.resolved` 同期、`latest tag` 参考行 — [dependency_updates §表示例](docs/dependency_updates.md#swiftncu-の表示例-branch-main))
+* `scripts/release-milestones.sh` / `release-commit-lib.sh` / `refresh-committed-xcodeproj.sh` / `check-release-working-tree.sh` — リリース・マイルストーンと Git 追跡パス ([dependency_updates §リリース用補助](docs/dependency_updates.md))
 * `scripts/verify-maintenance-app-group.sh` — App Group entitlements / コンテナ確認 (`npm run verify:maintenance-app-group`)
 * `scripts/verify-single-instance-policy.sh` — 単一プロセス契約のソース検証 (`npm run lint:single-instance-policy`)
 * `scripts/sync-localizable-strings.py` — `en.lproj` → `ja.lproj` キー追随 (`npm run l10n:sync-ja` / `l10n:check-ja`)
+* `scripts/trace-ack-sbom.mjs` 他 — Ack SBOM トレース (`npm run ack:trace-sbom*`。[ack-sbom-license-trace.md](docs/ack-sbom-license-trace.md))
 * `Tests/` — `CozyBrewCoreTests` / `CozyBrewServiceTests` / `CozyBrewUIComponentsTests` / `CozyBrewUITests` (XCUITest はローカル)
 * `docs/` — 仕様・状態 ([docs/specs.md](docs/specs.md) 索引、[docs/status.md](docs/status.md)、[docs/workspace_shell_spec.md](docs/workspace_shell_spec.md)、[docs/SPEC.md](docs/SPEC.md))
 * `Package.swift` / `Package.resolved` — SPM (依存: [s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store)、`s2j-source-list`、`s2j-about-window`)
@@ -349,7 +353,8 @@ Daily quality checks (similar to CI's `swift-quality` / `docs-lint`):
 
 ```zsh
 npm run lint:docs          # README / CHANGELOG / docs (textlint)
-npm run lint:swift         # xcodegen → App Group (Main) → Single Process → SwiftLint → SwiftFormat → Periphery
+npm run lint:swift         # xcodegen → App Group (Main) → Single Process → SwiftLint → SwiftFormat → lint-periphery.sh
+npm run swift:pin-diff     # Package.resolved の pin 差分 (Cursor 補助)
 npm run l10n:check-ja      # en / ja Key matches in Localizable.strings
 npm run l10n:sync-ja       # Align “ja” with the structure of “en” (use English placeholder names for new keys)
 npm run verify:maintenance-app-group   # Local: Signed .app and Group container (optional)
@@ -380,9 +385,10 @@ npm (ドキュメント lint) と SPM ([S2J Maintenance Store](https://github.co
 **SPM:**
 
 ```zsh
-npm run swift:ncu          # pin Check for updates
+npm run swift:ncu          # pin vs main / from: (shows latest tag; exit 1 if behind main)
 npm run swift:ncu:update   # Update → install (Package.resolved / Xcode workspace)
 npm run swift:install      # resolve + Copy Package.resolved to the workspace
+npm run swift:pin-diff     # Package.resolved diff summary
 npm run xcode:generate     # Still required even after adding .swift files to Sources/
 swift build
 ```
@@ -412,10 +418,10 @@ When you open the `s2j-about-window`, please verify that the `AboutHeaderOptions
 **アプリケーションのバージョン番号**:
 
 <!-- 
-The `version` and `buildNumber` in `package.json` are the official values (which are also synchronized with the version and build information displayed in the “About” section). Before distribution, run `npm run version:sync` (or `version:bump-build`). Follow the release checklist in [dependency_updates.md](docs/dependency_updates.md): `release:build-distribution`, tag push, `gh release create`, then **`npm run release:upload-github-asset`** to attach `S2J-Cozy-Brew-<version>-macOS.zip`.
+The `version` and `buildNumber` in `package.json` are the official values (which are also synchronized with the version and build information displayed in the “About” section). Before distribution, run `npm run version:sync` (or `version:bump-build`). Follow the release checklist in [dependency_updates.md](docs/dependency_updates.md): `release:build-distribution`, **`release:check-commit-paths`**, **`release:before-tag-push`**, tag push, `gh release create`, then **`npm run release:upload-github-asset`** to attach `S2J-Cozy-Brew-<version>-macOS.zip`.
  -->
 
-`package.json` の `version` / `buildNumber` が正本です (About のバージョン、ビルド表示とも連動)。配布前は `npm run version:sync` (または `version:bump-build`)。[dependency_updates.md](docs/dependency_updates.md) のチェックリストに従い、`release:build-distribution` → タグ、`gh release create` → **`npm run release:upload-github-asset`** で GitHub Release に `.app` zip を添付します。
+`package.json` の `version` / `buildNumber` が正本です (About のバージョン、ビルド表示とも連動)。配布前は `npm run version:sync` (または `version:bump-build`)。[dependency_updates.md](docs/dependency_updates.md) のチェックリストに従い、`release:build-distribution` → **`release:check-commit-paths`** でコミット → **`release:before-tag-push`** → タグ、`gh release create` → **`npm run release:upload-github-asset`** で GitHub Release に `.app` zip を添付します。
 
 ## Contributing
 

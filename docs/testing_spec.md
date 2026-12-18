@@ -13,8 +13,11 @@
 | **UI コンポーネント** | `swift test` (`CozyBrewUIComponentsTests`) | ✅ 同上 (レンダリング・メトリクス) | ❌ |
 | **XCUITest (macOS)** | `xcodebuild test -scheme CozyBrewApp` | ❌ (未組込み・ローカル / 手動) | 起動のみ (brew なくても可) |
 | **実 brew E2E** | 開発者 Mac で手動スモーク | ❌ | ✅ |
+| **Swift 静的解析・バージョン同期** | `npm run lint:swift` / `version:check` | ✅ `swift-quality.yml` | ❌ (Periphery は直前の `xcodebuild` 由来 Index を利用) |
 
-**原則:** CI では **決定的** な `swift test` のみをゲートとする。実機の `brew install` 等は本リポジトリの CI 範囲外 ([overview.md](overview.md))。
+**原則:** CI では **決定的** な `swift test` に加え、**`swift-quality.yml`** で `lint:swift` と `version:check` をゲートとする。実機の `brew install` 等は本リポジトリの CI 範囲外 ([overview.md](overview.md))。
+
+**`lint:swift`:** `xcodegen` → App Group / 単一インスタンス検証 → SwiftLint → SwiftFormat → [`lint-periphery.sh`](../scripts/lint-periphery.sh) (ローカルは CI と同型の Xcode toolchain。swiftly の PATH 衝突回避は [dependency_updates.md §Periphery](dependency_updates.md))。
 
 **ビルド注意:** `CozyBrewUIComponents` は SPM ターゲットとしても `swift test` / Periphery がコンパイルする。macOS 向け SwiftUI の一部 API (例: `confirmationDialog(item:)`) は Xcode アプリケーション・ターゲットと可用性が異なる場合があるため、ライブラリ側は `isPresented` 等の互換パターンを優先する。
 

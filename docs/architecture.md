@@ -30,7 +30,8 @@
   * SPM の推奨: `npm run swift:ncu` で確認 → `npm run swift:ncu:update` で最新化 → `swift build` で確認。
   * 現在は `Package.swift` で各リポジトリの `main` を参照し、確定 revision は `Package.resolved` に記録します。
   * サイドバー利用時は **`s2j-source-list` v2.0.14以降** を前提とします (SwiftUI の選択警告を修正。詳細は [dependency_updates.md](dependency_updates.md))。
-  * ローカル Swift lint: `npm run lint:swift` (`xcode:generate` → `lint:maintenance-app-group` → SwiftLint / SwiftFormat / Periphery。Periphery は PATH 依存。CI は [dependency_updates.md §Periphery](dependency_updates.md#periphery-ローカル-vs-ci) / `swift-quality.yml`)。
+  * ローカル Swift lint: `npm run lint:swift` (`xcode:generate` → `lint:maintenance-app-group` → SwiftLint / SwiftFormat → [`lint-periphery.sh`](../scripts/lint-periphery.sh))。swiftly の PATH に左右されないよう Xcode toolchain を固定。CI は [dependency_updates.md §Periphery](dependency_updates.md#periphery-ローカル-vs-ci) / `swift-quality.yml`。
+  * リリース補助: [`release-milestones.sh`](../scripts/release-milestones.sh)、[`release-commit-lib.sh`](../scripts/release-commit-lib.sh) 系 — [dependency_updates.md §リリース用補助](dependency_updates.md#リリース用補助スクリプト-xcodeproj--追跡パス)。
   * ローカライズ: `CozyBrewL10n` + `Resources/{en,ja}.lproj/Localizable.strings` (CozyBrewUIComponents)。実行時は `Locale.preferredLanguages` と framework の `bundle.localizations` を突き合わせて解決。アプリケーション `Info.plist` は `CFBundleLocalizations` (`en`,`ja`)。正本は [security_spec.md §4.1](security_spec.md#41-ローカライズ-security_specs4-1)。
 
 ---
