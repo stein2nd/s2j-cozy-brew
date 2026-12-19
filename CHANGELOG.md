@@ -2,6 +2,19 @@
 
 ## unreleased
 
+## 1.2.4 - 2026-12-19
+
+* **バージョン:** アプリケーション / `package.json` **1.2.4**
+
+### Fixed
+
+* **Acknowledgements:** fork Syft ブランチ [`s2j/gpl-appendix-copyright-marker`](https://github.com/stein2nd/syft/tree/s2j/gpl-appendix-copyright-marker) (ADR-002): GPL 付録の `one line to give the program` 直後の著者 `Copyright` 行を SBOM に載せ、`s2j-about-window` / `s2j-maintenance-store` / `s2j-source-list` の Components **Copyright** 列から FSF 行と `<year>` プレースホルダを除去。**focus #8** 文言側 ([ack-sbom-license-trace.md](docs/ack-sbom-license-trace.md))。`ack:generate` 再生成 (**2026-12-19**)
+
+### Changed
+
+* **SPM:** `main` 追従 pin 更新: `s2j-about-window` **2aeef0d**、`s2j-maintenance-store` **842a605**、`s2j-source-list` **eadd7dc** (`Package.resolved` / Xcode workspace)
+* **LICENSE:** GPL 付録 How to Apply の `<year>  <name of author>` を `Copyright (C) 2024  Koutarou Ishikawa` に記入
+
 ## 1.2.3 - 2026-12-18
 
 * **バージョン:** アプリケーション / `package.json` **1.2.3**
