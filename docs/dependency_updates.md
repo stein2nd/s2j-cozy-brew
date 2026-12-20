@@ -17,10 +17,11 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 | スクリプト | 用途 |
 | --- | --- |
 | `npm run xcode:generate` | `project.yml` から `s2j-cozy-brew.xcodeproj` を再生成 (`Sources/` に `.swift` を追加したあと必須) |
-| `npm run lint:swift` | `xcode:generate` → `lint:maintenance-app-group` → SwiftLint → SwiftFormat → Periphery |
+| `npm run lint:swift` | `xcode:generate` → `lint:maintenance-app-group` → SwiftLint → SwiftFormat → **`lint:build-index-for-periphery`** → `lint:periphery` |
 | `npm run lint:maintenance-app-group` | App Group 正本チェック (`verify-maintenance-app-group.sh --sources-only`、`CozyBrewApp.entitlements` + `project.yml`) |
 | `npm run verify:maintenance-app-group` | ローカル: 署名済み `.app` の entitlements と Group コンテナ ([apple-developer-app-group-setup.md](apple-developer-app-group-setup.md)) |
-| `npm run lint:periphery` | `scripts/lint-periphery.sh` → `periphery scan --strict` (Xcode toolchain 固定)。PATH 上の `periphery` バイナリが必要 |
+| `npm run lint:build-index-for-periphery` | [`scripts/build-index-for-periphery.sh`](../scripts/build-index-for-periphery.sh) — Index Store 付き `xcodebuild` (`.periphery.yml`) |
+| `npm run lint:periphery` | [`scripts/lint-periphery.sh`](../scripts/lint-periphery.sh) → `periphery scan --strict` (Xcode toolchain 固定)。PATH 上の `periphery` バイナリが必要 |
 | `npm run test:local:macOS` | `swift test` 等 ([testing_spec.md](testing_spec.md) の層どおり) |
 | `npm run swift:install` | SPM の入れ直し (`Package.resolved` 更新 + Xcode 側にコピー)。**lint のたびには実行しない** |
 | `npm run version:sync` | `package.json` の `version` / `buildNumber` → `project.yml`・`Info.plist` → `xcodegen` (アプリケーションの Version / Build の正本) |
@@ -93,7 +94,7 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 
 | 環境 | 推奨 |
 | --- | --- |
-| **ローカル Mac** | `brew install periphery` (または PATH 上の v3.x)。`npm run lint:periphery` は **`scripts/lint-periphery.sh`** 経由で Xcode toolchain と IndexStore を固定 (swiftly の PATH 優先に左右されない) |
+| **ローカル Mac** | `brew install periphery` (または PATH 上の v3.x)。**`lint:swift`** が **`lint:build-index-for-periphery`** で Index を生成したあと、**`lint:periphery`** は **`lint-periphery.sh`** のみ (swiftly の PATH 優先に左右されない) |
 | **GitHub Actions** | `.github/workflows/swift-quality.yml` が正本。Release **3.8.0** zip + `DYLD_LIBRARY_PATH` (Xcode toolchain の `libIndexStore.dylib`)。Homebrew formula は deprecated 注釈が Actions に出るほか、過去に Release 直置きのみだと runner で IndexStore 未解決で abort したため CI では使わない |
 
 **Swift / シェル:** コンパイラの正本は **Xcode** (`xcode-select` / `xcrun`)。SPM は `scripts/swift-deps.sh` が `env -u TOOLCHAINS xcrun swift` を使う。ローカルでは **ログインシェル (Cursor の `zsh -l` 含む) と対話シェルで同じ `which swift` になるよう** `.zprofile` から `.zshrc` を読み、Xcode toolchain を PATH 先頭にする。`~/.swiftly/env.sh` で swiftly を PATH 先頭にしていると、リポの `.swift-version` (`6.0`) と未インストール toolchain で **`swift -version` が失敗し Periphery が abort (終了 `133`)** することがある。swift.org 向けは `cd ~ && swiftly use …` でグローバルデフォルトを変え、**リポ内で `swiftly use` すると `.swift-version` を書き換える** ので注意すること。

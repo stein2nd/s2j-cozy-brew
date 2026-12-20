@@ -2,6 +2,20 @@
 
 ## unreleased
 
+## 1.2.5 - 2026-12-20
+
+* **バージョン:** アプリケーション / `package.json` **1.2.5**
+* **SPM:** `main` 追従 pin 更新 — `s2j-about-window` **bdc4839**、`s2j-maintenance-store` **e4c90ba**、`s2j-source-list` **6c58589** (`Package.resolved` / Xcode workspace)。`ack:generate` (**2026-12-20**)
+
+### Added
+
+* `scripts/build-index-for-periphery.sh`: `.periphery.yml` に従い `COMPILER_INDEX_STORE_ENABLE=YES` で `xcodebuild build` — Periphery 用 Index Store をローカル `lint:swift` の直前に生成 (S2J 共通・兄弟リポ横展開の正本)
+
+### Changed
+
+* `package.json`: `lint:swift` に **`lint:build-index-for-periphery`** → `lint:periphery` の順を追加
+* `docs/dependency_updates.md`: 開発スクリプト表と Periphery 節を上記フローに更新
+
 ## 1.2.4 - 2026-12-19
 
 * **バージョン:** アプリケーション / `package.json` **1.2.4**
