@@ -10,10 +10,10 @@ Copyright © 2024 S2J. All rights reserved.
 
 | Name | Version | License | Copyright |
 |---|---|---|---|
-| S2J Cozy Brew | 1.2.5 | GPL-3.0-or-later |  |
-| s2j-about-window | 3.0.22 | GPL-3.0-or-later | Copyright (C) 2024  Koutarou Ishikawa |
-| s2j-maintenance-store | 0.0.6 | GPL-3.0-or-later | Copyright (C) 2026  Koutarou Ishikawa |
-| s2j-source-list | 2.0.33 | GPL-3.0-or-later | Copyright (C) 2024  Koutarou Ishikawa |
+| S2J Cozy Brew | 1.2.6 | GPL-3.0-or-later |  |
+| s2j-about-window | 3.0.23 | GPL-3.0-or-later | Copyright (C) 2024  Koutarou Ishikawa |
+| s2j-maintenance-store | 0.0.8 | GPL-3.0-or-later | Copyright (C) 2026  Koutarou Ishikawa |
+| s2j-source-list | 2.0.34 | GPL-3.0-or-later | Copyright (C) 2024  Koutarou Ishikawa |
 | swift-concurrency-extras | 1.3.1 | MIT | Copyright (c) 2023 Point-Free |
 | swift-concurrency-extras | 1.3.2 | MIT | Copyright (c) 2023 Point-Free |
 | swift-concurrency-extras | 1.4.3 | MIT | Copyright (c) 2023 Point-Free |
@@ -37,7 +37,7 @@ Copyright © 2024 S2J. All rights reserved.
 
 ## Licenses
 ### GNU General Public License v3.0 or later (`GPL-3.0-or-later`)
-Used by: S2J Cozy Brew 1.2.5, s2j-about-window 3.0.22, s2j-maintenance-store 0.0.6, s2j-source-list 2.0.33
+Used by: S2J Cozy Brew 1.2.6, s2j-about-window 3.0.23, s2j-maintenance-store 0.0.8, s2j-source-list 2.0.34
 
 ```text
 GNU GENERAL PUBLIC LICENSE

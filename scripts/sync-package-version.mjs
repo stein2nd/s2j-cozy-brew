@@ -8,11 +8,14 @@
  *   node scripts/sync-package-version.mjs --bump-build
  *
  * npm: version:sync / version:check / version:bump-build (macOS アプリは sync-app-version.mjs を使用)
+ *
+ * package-lock.json のルート版も package.json の version に追随 (Syft / Ack)。
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { syncPackageLockVersion } from "./sync-package-lock-version.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -101,6 +104,7 @@ function main() {
       process.exit(1);
     }
     console.log(`OK: ${pkgName} ${version} (build ${build}) ↔ project.yml`);
+    syncPackageLockVersion(ROOT, version, { checkOnly: true });
     return;
   }
 
@@ -115,6 +119,8 @@ function main() {
     fs.writeFileSync(PATHS.projectYml, nextYml);
     console.log(`Synced: ${pkgName} ${version} (build ${build})`);
   }
+
+  syncPackageLockVersion(ROOT, version);
 }
 
 main();

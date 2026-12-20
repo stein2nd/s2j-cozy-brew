@@ -24,8 +24,8 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 | `npm run lint:periphery` | [`scripts/lint-periphery.sh`](../scripts/lint-periphery.sh) → `periphery scan --strict` (Xcode toolchain 固定)。PATH 上の `periphery` バイナリが必要 |
 | `npm run test:local:macOS` | `swift test` 等 ([testing_spec.md](testing_spec.md) の層どおり) |
 | `npm run swift:install` | SPM の入れ直し (`Package.resolved` 更新 + Xcode 側にコピー)。**lint のたびには実行しない** |
-| `npm run version:sync` | `package.json` の `version` / `buildNumber` → `project.yml`・`Info.plist` → `xcodegen` (アプリケーションの Version / Build の正本) |
-| `npm run version:check` | 上記が同期済みか確認 (CI 向け) |
+| `npm run version:sync` | `package.json` の `version` / `buildNumber` → `project.yml`・`Info.plist` → `xcodegen`。併せて、**`package-lock.json` のルートバージョン** を `version` に追随 ([`sync-package-lock-version.mjs`](../scripts/sync-package-lock-version.mjs)。Syft / Ack 用。依存ツリーは触らない) |
+| `npm run version:check` | 上記と **`package-lock.json` のルートバージョン** が同期済みか確認 (CI 向け。未同期なら exit **1**) |
 | `npm run version:bump-build` | `buildNumber` を +1してから `version:sync` 相当 |
 | `npm run swift:pin-diff` | [`scripts/spm-pin-diff.sh`](../scripts/spm-pin-diff.sh) — `Package.resolved` の Git 差分 (`project.yml` の `name:` から Xcode 側パスを解決) |
 | `npm run release:after-spm-update` | [`release-milestones.sh`](../scripts/release-milestones.sh) — `swift:ncu` → `xcode:generate` → `lint:build` → `refresh-committed-xcodeproj` |

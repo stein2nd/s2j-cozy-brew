@@ -2,6 +2,21 @@
 
 ## unreleased
 
+## 1.2.6 - 2026-12-20
+
+* **バージョン:** アプリケーション / `package.json` **1.2.6**
+* **SPM:** `main` 追従 pin 更新 — `s2j-about-window` **f51bc09**、`s2j-maintenance-store` **1f22440**、`s2j-source-list` **4a1ba9c** (`Package.resolved` / Xcode workspace)。`ack:generate` (**2026-12-20**)
+
+### Added
+
+* `scripts/sync-package-lock-version.mjs`: `package.json` の `version` を `package-lock.json` ルートバージョンに追随 (Syft / Ack)。S2J 共通・兄弟五リポに横展開の正本
+
+### Changed
+
+* `scripts/sync-app-version.mjs` / `sync-package-version.mjs`: `version:check` / `version:sync` から上記 lock を追随
+* `docs/dependency_updates.md`: `version:check` / `version:sync` に lock ルートバージョンの説明を追記
+* `package-lock.json`: ルートバージョンを **1.2.6** に同期
+
 ## 1.2.5 - 2026-12-20
 
 * **バージョン:** アプリケーション / `package.json` **1.2.5**

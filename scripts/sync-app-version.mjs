@@ -11,11 +11,14 @@
  *   npm run version:sync       # 同期 + xcodegen
  *   npm run version:check      # 同期済みか確認
  *   npm run version:bump-build # buildNumber++ → 同期 + xcodegen
+ *
+ * package-lock.json のルート版も package.json の version に追随 (Syft / Ack)。
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { syncPackageLockVersion } from "./sync-package-lock-version.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -206,6 +209,7 @@ function main() {
       process.exit(1);
     }
     console.log(`OK: CozyBrewApp ${version} (build ${build})`);
+    syncPackageLockVersion(ROOT, version, { checkOnly: true });
     return;
   }
 
@@ -227,6 +231,8 @@ function main() {
   } else {
     console.log(`Synced metadata: CozyBrewApp ${version} (build ${build})`);
   }
+
+  syncPackageLockVersion(ROOT, version);
 }
 
 main();
