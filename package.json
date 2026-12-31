@@ -1,6 +1,6 @@
 {
   "name": "s2j-cozy-brew",
-  "version": "1.2.6",
+  "version": "1.3.0",
   "buildNumber": 10,
   "description": "Using SwiftUI, reimplement the AppKit-based \"Cakebrew\".",
   "type": "module",
@@ -80,9 +80,9 @@
     "ack:compare-syft-variants": "node ./scripts/compare-ack-syft-variants.mjs"
   },
   "devDependencies": {
-    "@s2j/acknowledgements": "^0.5.2",
-    "@s2j/docs-linter": "^1.0.39",
-    "@s2j/oss-notice": "^0.0.5"
+    "@s2j/acknowledgements": "^0.6.0",
+    "@s2j/docs-linter": "^1.0.44",
+    "@s2j/oss-notice": "^0.1.1"
   },
   "allowScripts": {
     "@s2j/docs-linter": true

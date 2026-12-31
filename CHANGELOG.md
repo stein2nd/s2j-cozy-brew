@@ -2,6 +2,21 @@
 
 ## unreleased
 
+## 1.3.0 - 2026-12-31
+
+* **バージョン:** アプリケーション / `package.json` **1.3.0**
+* **SPM:** `main` 追従 pin 更新 — `s2j-about-window` **5130ec9**、`s2j-maintenance-store` **e3ffe4b**、`s2j-source-list` **85dfa62** (`Package.resolved` / Xcode workspace)。`ack:generate` (**2026-12-31**)
+
+### Added
+
+* **About:** 本文を `CozyBrewL10n` + en/ja `Localizable.strings` (`about.markdown`) に移行。謝辞ボタン／生成 `ACKNOWLEDGEMENTS.md`／「ライセンス…」の案内 (`about.acknowledgementsGuidance`)
+
+### Changed
+
+* **Acknowledgements:** `@s2j/acknowledgements` **^0.6.0**、`@s2j/oss-notice` **^0.1.1** — [`ack.config.json`](ack.config.json) に **`pipeline.noticeLocale`: `ja`**。バンドル内 Notice の見出し・表ラベル等を日本語化 (ライセンス条文は従来どおり原文)
+* **Acknowledgements:** `ACKNOWLEDGEMENTS.md` 再生成 (**2026-12-31**)
+* **開発:** `@s2j/docs-linter` **^1.0.44** (`package-lock.json` 更新)
+
 ## 1.2.6 - 2026-12-20
 
 * **バージョン:** アプリケーション / `package.json` **1.2.6**

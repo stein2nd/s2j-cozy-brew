@@ -119,6 +119,16 @@ public enum CozyBrewL10n: Sendable {
         tr("app.menu.about")
     }
 
+    /// About 本文（短い説明）
+    public static var aboutMarkdown: String {
+        tr("about.markdown")
+    }
+
+    /// About 本文（謝辞ボタン／生成ファイルの案内）
+    public static var aboutAcknowledgementsGuidance: String {
+        tr("about.acknowledgementsGuidance")
+    }
+
     // MARK: - Toolbar & search
 
     /// ツールバーで使う表示文言（refresh）

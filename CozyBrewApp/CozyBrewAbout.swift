@@ -1,3 +1,4 @@
+import CozyBrewUIComponents
 import Foundation
 
 /// About ウィンドウに渡す文言・バンドル内リソース名・外部リンクをまとめる。
@@ -14,7 +15,7 @@ enum CozyBrewAbout {
     static let primaryLinkURL = URL(string: "https://github.com/stein2nd/s2j-cozy-brew")!
 
     /// About 本文（Markdown）。アプリ名・バージョン等は `AboutView` 側で表示する。
-    static let markdown = """
-    **S2J Cozy Brew** is a modern SwiftUI app for managing Homebrew packages.
-    """
+    static var markdown: String {
+        "\(CozyBrewL10n.aboutMarkdown)\n\n---\n\n\(CozyBrewL10n.aboutAcknowledgementsGuidance)"
+    }
 }

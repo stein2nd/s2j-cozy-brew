@@ -16,6 +16,10 @@
 "app.navigation_title" = "S2J Cozy Brew";
 "app.menu.about" = "About S2J Cozy Brew";
 
+/* About window body */
+"about.markdown" = "**S2J Cozy Brew** is a modern SwiftUI app for managing Homebrew packages.";
+"about.acknowledgementsGuidance" = "**About Acknowledgements**\n\nThe \"Acknowledgements\" button opens the OSS acknowledgments (`ACKNOWLEDGEMENTS.md`) generated during the build process, shown exactly as generated. The introductory English explanation and the Components table are automatically generated original text. Please use the \"License…\" button for the full text of the terms of use.";
+
 /* Toolbar */
 "toolbar.refresh" = "Refresh";
 "toolbar.refresh.help" = "Run brew update, then reload installed, outdated, and tap lists";
