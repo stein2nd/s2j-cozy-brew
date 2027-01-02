@@ -29,6 +29,10 @@ collect_dirty_paths() {
       fi
       continue
     fi
+    if ! git ls-files --error-unmatch "$p" &>/dev/null; then
+      out+=("$p")
+      continue
+    fi
     if ! git diff --quiet -- "$p" 2>/dev/null; then
       out+=("$p")
       continue
