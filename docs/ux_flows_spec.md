@@ -91,7 +91,7 @@
 | 操作履歴 | サイドバー **History** (`BrewOperationHistoryStore`、install/upgrade/tap 等を記録) |
 | パッケージ詳細 README | `brew info` caveats + GitHub README フォールバック (`PackageDetailView`) |
 | Cakebrew 移行 | 起動時 `com.brunophilipe.Cakebrew.plist` 検出時オプションシート (`CakebrewMigration`) |
-| About | メニュー **About CozyBrew** → `Window(id: about-cozy-brew)` + S2J `AboutView` (License / Acknowledgements バンドル) |
+| About | メニュー **About CozyBrew** → `Window(id: about-cozy-brew)` + `CozyBrewAboutHostView` / S2J `AboutView` (License / Acknowledgements / `.notice.json` バンドル) |
 | Settings | **Settings…** (⌘,) → `CozyBrewSettingsView` (Cozy Brew 専用。`brew config` は **B** に) |
 | Homebrew 環境 | メニュー **Homebrew 環境…** (⇧⌘ E) → メインウィンドウで **Environment** サイドバーを選択 (`cozyBrewNavigateToEnvironment`)。右ペインは `BrewEnvironmentDetailView` |
 

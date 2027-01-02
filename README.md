@@ -232,14 +232,21 @@ This project follows a hybrid structure that includes both a Swift package and a
 
 <!-- 
 * `Sources/` — Swift Package source code
-  * `CozyBrewCore/` — `brew` binary detection, asynchronous `BrewProcess`, installation assistance when not installed, `S2JMaintenanceStore` re-export
-  * `CozyBrewService/` — `BrewManager`, models, cache, doctor / vulns / catalog APIs, Maintenance snapshot integration, operation history, environment snapshots (`BrewEnvironmentInfo`), `CozyBrewAppSettings`
-  * `CozyBrewUIComponents/` — `MainWindowView` (chrome) / `MainWorkspaceShell` / `BrewWorkspaceDetail`, etc., installation flow, detail and failure UI, `CozyBrewSettingsView` / `BrewEnvironmentDetailView`, `SourceListCountBadgeFormat`, en/ja resources
-* `CozyBrewApp/` — SwiftUI `@main` (`WindowGroup` + `Settings` + `About` `Window`), `SingleInstanceLaunchGuard`, `CozyBrewAbout` (body text, `primaryLink`, License / Ack resource names)
-* `scripts/install-applications.sh` — Builds the Release `.app` and copies it to `/Applications` (`npm run build:release` / `install:applications*`)
-* `scripts/verify-maintenance-app-group.sh` — Verifies App Group entitlements and containers (`npm run verify:maintenance-app-group`)
-* `scripts/verify-single-instance-policy.sh` — Verifies the source code against the single-process policy (`npm run lint:single-instance-policy`)
+   * `CozyBrewCore/` — `brew` binary detection, asynchronous `BrewProcess`, installation assistance when not installed, `S2JMaintenanceStore` re-export
+   * `CozyBrewService/` — `BrewManager`, models, cache, doctor / vulns / catalog APIs, Maintenance snapshot integration, operation history, environment snapshots (`BrewEnvironmentInfo`), `CozyBrewAppSettings`
+   * `CozyBrewUIComponents/` — `MainWindowView` (chrome) / `MainWorkspaceShell` / `BrewWorkspaceDetail`, etc., Install flow, detail and failure UI, `CozyBrewSettingsView` / `BrewEnvironmentDetailView`, `SourceListCountBadgeFormat`, en/ja resources 
+* `CozyBrewApp/` — SwiftUI `@main` (`WindowGroup` + `Settings` + `About` `Window`), `SingleInstanceLaunchGuard`, `CozyBrewAbout` + `CozyBrewAboutHostView` (L10n body text and acknowledgments, S2J `AboutView`, `primaryLink`, License / Acknowledgments / **`.notice.json`** resource names)
+* `scripts/install-applications.sh` — Build the `CozyBrewApp.app` release, then install it to `/Applications/S2J Cozy Brew.app` (`npm run build:release` / `install:applications*`. After completion, run `refresh-committed-xcodeproj`)
+* `scripts/apply-heading-tags.py` — Applies heading tags to `docs/**` / `docs_mod/**` (`npm run docs:heading-tags`)
+* `scripts/lint-periphery.sh` — Periphery (`npm run lint:periphery`. Fixed Xcode toolchain / IndexStore. [`.periphery.yml`](.periphery.yml) — [dependency_updates §Periphery](docs/dependency_updates.md))
+* `scripts/swift-deps.sh` — SPM’s `swift:ncu*` / `swift:install` (`xcrun swift`, synchronizes Xcode `Package.resolved` from `project.yml`, reference line for `latest tag` — [dependency_updates §Display Examples](docs/dependency_updates.md#swiftncu-display-examples-branch-main))
+* `scripts/release-milestones.sh` / `release-commit-lib.sh` / `refresh-committed-xcodeproj.sh` / `check-release-working-tree.sh` — Release milestones and Git tracking paths ([dependency_updates §Release Support](docs/dependency_updates.md))
+* `scripts/verify-maintenance-app-group.sh` — App Group entitlements / container verification (`npm run verify:maintenance-app-group`)
+* `scripts/verify-single-instance-policy.sh` — Source code verification for the single-process policy (`npm run lint:single-instance-policy`)
 * `scripts/sync-localizable-strings.py` — Synchronize keys from `en.lproj` to `ja.lproj` (`npm run l10n:sync-ja` / `l10n:check-ja`)
+* `scripts/link-spm-path-packages-for-ack.mjs` — rsync `path:` SPM packages to checkouts for Acknowledgments (at the start of `ack:generate*`)
+* `scripts/sync-ack-host-from-package.mjs` — Synchronize host lines for Acknowledgments Components to `package.json`
+* `scripts/trace-ack-sbom.mjs` and others — Acknowledgements SBOM trace (`npm run ack:trace-sbom*`. [ack-sbom-license-trace.md](docs/ack-sbom-license-trace.md))
 * `Tests/` — `CozyBrewCoreTests` / `CozyBrewServiceTests` / `CozyBrewUIComponentsTests` / `CozyBrewUITests` (XCUITest is local)
 * `docs/` — Specifications and status ([docs/specs.md](docs/specs.md) index, [docs/status.md](docs/status.md), [docs/workspace_shell_spec.md](docs/workspace_shell_spec.md), [docs/SPEC.md](docs/SPEC.md))
 * `Package.swift` / `Package.resolved` — SPM (Dependencies: [s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store), `s2j-source-list`, `s2j-about-window`)
@@ -251,15 +258,18 @@ This project follows a hybrid structure that includes both a Swift package and a
   * `CozyBrewCore/` — `brew` バイナリ検出、非同期 `BrewProcess`、未導入時インストール補助、`S2JMaintenanceStore` 再エクスポート
   * `CozyBrewService/` — `BrewManager`、モデル、キャッシュ、doctor / vulns / カタログ API、Maintenance スナップショット連携、操作履歴、環境スナップショット (`BrewEnvironmentInfo`)、`CozyBrewAppSettings`
   * `CozyBrewUIComponents/` — `MainWindowView` (chrome) / `MainWorkspaceShell` / `BrewWorkspaceDetail` 等、Install フロー、詳細・失敗 UI、`CozyBrewSettingsView` / `BrewEnvironmentDetailView`、`SourceListCountBadgeFormat`、en/ja リソース
-* `CozyBrewApp/` — SwiftUI `@main` (`WindowGroup` + `Settings` + About の `Window`)、`SingleInstanceLaunchGuard`、`CozyBrewAbout` (本文、`primaryLink`、License / Ack リソース名)
+* `CozyBrewApp/` — SwiftUI `@main` (`WindowGroup` + `Settings` + About の `Window`)、`SingleInstanceLaunchGuard`、`CozyBrewAbout` + `CozyBrewAboutHostView` (L10n 本文・謝辞案内、S2J `AboutView`、`primaryLink`、License / Acknowledgements / **`.notice.json`** リソース名)
 * `scripts/install-applications.sh` — Release `CozyBrewApp.app` のビルド、`/Applications/S2J Cozy Brew.app` への `ditto` (`npm run build:release` / `install:applications*`。完了後 `refresh-committed-xcodeproj`)
-* `scripts/lint-periphery.sh` — Periphery (`npm run lint:periphery`。Xcode toolchain / IndexStore 固定。[dependency_updates §Periphery](docs/dependency_updates.md))
+* `scripts/apply-heading-tags.py` — `docs/**` / `docs_mod/**` 見出しタグ (`npm run docs:heading-tags`)
+* `scripts/lint-periphery.sh` — Periphery (`npm run lint:periphery`。Xcode toolchain / IndexStore 固定。[`.periphery.yml`](.periphery.yml) — [dependency_updates §Periphery](docs/dependency_updates.md))
 * `scripts/swift-deps.sh` — SPM の `swift:ncu*` / `swift:install` (`xcrun swift`、`project.yml` から Xcode `Package.resolved` 同期、`latest tag` 参考行 — [dependency_updates §表示例](docs/dependency_updates.md#swiftncu-の表示例-branch-main))
 * `scripts/release-milestones.sh` / `release-commit-lib.sh` / `refresh-committed-xcodeproj.sh` / `check-release-working-tree.sh` — リリース・マイルストーンと Git 追跡パス ([dependency_updates §リリース用補助](docs/dependency_updates.md))
 * `scripts/verify-maintenance-app-group.sh` — App Group entitlements / コンテナ確認 (`npm run verify:maintenance-app-group`)
 * `scripts/verify-single-instance-policy.sh` — 単一プロセス契約のソース検証 (`npm run lint:single-instance-policy`)
 * `scripts/sync-localizable-strings.py` — `en.lproj` → `ja.lproj` キー追随 (`npm run l10n:sync-ja` / `l10n:check-ja`)
-* `scripts/trace-ack-sbom.mjs` 他 — Ack SBOM トレース (`npm run ack:trace-sbom*`。[ack-sbom-license-trace.md](docs/ack-sbom-license-trace.md))
+* `scripts/link-spm-path-packages-for-ack.mjs` — `path:` SPM を Acknowledgements 用 checkouts に rsync (`ack:generate*` の先頭)
+* `scripts/sync-ack-host-from-package.mjs` — Acknowledgements Components のホスト行を `package.json` に同期
+* `scripts/trace-ack-sbom.mjs` 他 — Acknowledgements SBOM トレース (`npm run ack:trace-sbom*`。[ack-sbom-license-trace.md](docs/ack-sbom-license-trace.md))
 * `Tests/` — `CozyBrewCoreTests` / `CozyBrewServiceTests` / `CozyBrewUIComponentsTests` / `CozyBrewUITests` (XCUITest はローカル)
 * `docs/` — 仕様・状態 ([docs/specs.md](docs/specs.md) 索引、[docs/status.md](docs/status.md)、[docs/workspace_shell_spec.md](docs/workspace_shell_spec.md)、[docs/SPEC.md](docs/SPEC.md))
 * `Package.swift` / `Package.resolved` — SPM (依存: [s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store)、`s2j-source-list`、`s2j-about-window`)

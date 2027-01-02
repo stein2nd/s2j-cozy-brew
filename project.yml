@@ -74,11 +74,14 @@ targets:
           - Assets.xcassets
           - Resources/LICENSE.txt
           - Resources/ACKNOWLEDGEMENTS.md
+          - Resources/ACKNOWLEDGEMENTS.notice.json
       - path: CozyBrewApp/Assets.xcassets
         buildPhase: resources
       - path: CozyBrewApp/Resources/LICENSE.txt
         buildPhase: resources
       - path: CozyBrewApp/Resources/ACKNOWLEDGEMENTS.md
+        buildPhase: resources
+      - path: CozyBrewApp/Resources/ACKNOWLEDGEMENTS.notice.json
         buildPhase: resources
     info:
       path: CozyBrewApp/Info.plist
@@ -129,8 +132,8 @@ targets:
       ENABLE_APP_SANDBOX: false
       # Xcode「Enable Register App Groups」推奨 (group.* を Developer プロファイルへ登録)
       REGISTER_APP_GROUPS: YES
-      MARKETING_VERSION: "1.3.0"
-      CURRENT_PROJECT_VERSION: "10"
+      MARKETING_VERSION: "1.4.0"
+      CURRENT_PROJECT_VERSION: "11"
       VERSIONING_SYSTEM: "apple-generic"
     dependencies:
       - target: CozyBrewCore

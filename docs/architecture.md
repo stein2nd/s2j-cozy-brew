@@ -64,7 +64,7 @@
 │├─ workspace_shell_spec.md
 │└─ testing_spec.md
 ├┬─ scripts/
-│├─ apply-heading-tags.py
+│├─ apply-heading-tags.py  # `docs/` + `docs_mod/` を rglob (`npm run docs:heading-tags`)
 │├─ install-applications.sh
 │├─ release-milestones.sh
 │├─ spm-pin-diff.sh
@@ -89,11 +89,13 @@
 │├─ CozyBrewApp.entitlements  # アプリケーション・リソース
 │├─ ContentView.swift  # ルートビュー
 │├─ CozyBrewAbout.swift  # S2J `AboutView` 用本文・リソース名
+│├─ CozyBrewAboutHostView.swift  # S2J `AboutView` / `AboutHeaderOptions` のホスト (`import S2JAboutWindow`)
 │├─ CozyBrewApp.swift  # アプリケーション・エントリーポイント (Homebrew 未検出時のインストール・フロー含む)
 │├─ SingleInstanceLaunchGuard.swift  # 二重起動時は既存インスタンスを前面化
 │├─ Info.plist  # アプリケーション・リソース (`LSMultipleInstancesProhibited`)
 │├┬─ Resources/
 ││├─ ACKNOWLEDGEMENTS.md
+││├─ ACKNOWLEDGEMENTS.notice.json  # oss-notice ボイラープレート (ADR-008 D4)
 ││├─ AppIcon-source.jpg
 ││└─ LICENSE.txt
 │└┬─ Assets.xcassets/  # アプリケーション・リソース
@@ -183,8 +185,8 @@
 
 ### 3.2. About Window `{@architecture:s3-2}`
 
-* [S2J About Window](https://github.com/stein2nd/s2j-about-window) (≥ v3.0.0) の `AboutView` を SwiftUI `Window(id: about-cozy-brew)` で表示します (`openWindow`、初回は画面中央)。
-* アイコン・タイトル・バージョン・著作権はライブラリヘッダー、本文は Markdown (GitHub)。**License** / **Acknowledgements** でバンドル `LICENSE.txt` と `ACKNOWLEDGEMENTS.md` をアプリケーション内表示。メニュー **About CozyBrew** と同一 UI です。
+* [S2J About Window](https://github.com/stein2nd/s2j-about-window) (≥ v3.0.0) の `AboutView` を `CozyBrewAboutHostView` 経由で SwiftUI `Window(id: about-cozy-brew)` に載せます (`openWindow`、初回は画面中央)。
+* アイコン・タイトル・バージョン・著作権はライブラリヘッダー。本文は `CozyBrewL10n` + 謝辞案内。**License** / **Acknowledgements** で `LICENSE.txt`、`ACKNOWLEDGEMENTS.md`、`ACKNOWLEDGEMENTS.notice.json` を表示 (About Window が `notice.*` で UI 文言を l10n)。メニュー **About S2J Cozy Brew** と同一 UI です。
 
 ### 3.3. BrewUIComponents (CozyBrewUIComponents) `{@architecture:s3-3}`
 

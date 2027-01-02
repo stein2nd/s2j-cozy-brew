@@ -86,6 +86,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+def path_package_identities(package_swift_text: str) -> list[tuple[str, str]]:
+    out: list[tuple[str, str]] = []
+    for rel in re.findall(r"\.package\(path:\s*\"([^\"]+)\"\)", package_swift_text):
+        name = Path(rel.rstrip("/")).name or rel
+        out.append((name, rel))
+    return out
+
 package_swift = Path(sys.argv[1]).read_text()
 resolved = json.loads(Path(sys.argv[2]).read_text())
 pins = {p["identity"]: p for p in resolved.get("pins", [])}
@@ -164,7 +171,10 @@ for url, req in from_deps:
     else:
         print(f"✓ {identity}: from \"{req}\" (最新 tag {tag})")
 
-if not branch_deps and not from_deps:
+for name, rel in path_package_identities(package_swift):
+    print(f"○ {name}: path \"{rel}\" (Package.resolved の pins 対象外 — ビルド時に隣接ディレクトリを参照)")
+
+if not branch_deps and not from_deps and not path_package_identities(package_swift):
     print("Package.swift に .package 依存はありません")
 
 sys.exit(1 if outdated else 0)
@@ -286,6 +296,16 @@ cmd_install() {
   echo "swift package update"
   swift_pkg package update
   sync_xcode_resolved
+  python3 - "$PACKAGE_SWIFT" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+text = Path(sys.argv[1]).read_text()
+for rel in re.findall(r'\.package\(path:\s*"([^"]+)"\)', text):
+    name = Path(rel.rstrip("/")).name or rel
+    print(f"参照: {name} ← path \"{rel}\" (pins には載りません)")
+PY
   if [[ -f "$PACKAGE_RESOLVED" ]]; then
     echo "完了: Package.resolved を更新しました"
   elif ! package_swift_has_remote_deps; then

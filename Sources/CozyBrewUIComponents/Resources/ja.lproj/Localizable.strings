@@ -18,7 +18,7 @@
 
 /* About window body */
 "about.markdown" = "**S2J Cozy Brew** は、Homebrew パッケージを管理するモダンな SwiftUI アプリです。";
-"about.acknowledgementsGuidance" = "**謝辞 (Acknowledgements) について**\n\n「謝辞」ボタンから、ビルド時に生成した OSS 謝辞 (`ACKNOWLEDGEMENTS.md`) をそのまま表示しています。冒頭の英語の説明や Components 表は自動生成の原文です。利用条件の全文は「ライセンス…」ボタンを参照してください。";
+"about.acknowledgementsGuidance" = "**謝辞 (Acknowledgements) について**\n\n「謝辞」ボタンから、ビルド時に生成した OSS 告知 (`ACKNOWLEDGEMENTS.notice.json`、必要時は従来の `ACKNOWLEDGEMENTS.md`) を表示します。見出しや表のヘッダーはシステム／アプリの言語に追随します。パッケージ名・著作権表示・ライセンス条文の全文は原文のままです。利用条件の全文は「ライセンス…」ボタンを参照してください。";
 
 /* Toolbar */
 "toolbar.refresh" = "更新";

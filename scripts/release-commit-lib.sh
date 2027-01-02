@@ -68,5 +68,8 @@ build_release_commit_paths() {
   ack_out="$(read_ack_output_path)"
   if [[ -n "$ack_out" ]]; then
     printf '%s\n' "$ack_out"
+    if [[ "$ack_out" == *.md ]]; then
+      printf '%s\n' "${ack_out%.md}.notice.json"
+    fi
   fi
 }

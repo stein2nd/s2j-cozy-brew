@@ -17,6 +17,7 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 | スクリプト | 用途 |
 | --- | --- |
 | `npm run xcode:generate` | `project.yml` から `s2j-cozy-brew.xcodeproj` を再生成 (`Sources/` に `.swift` を追加したあと必須) |
+| `npm run docs:heading-tags` | [`scripts/apply-heading-tags.py`](../scripts/apply-heading-tags.py) — `docs/**` と `docs_mod/**` の `.md` を走査し ATX 見出しに `{@<doc>:s…}` を付与 (ファイル一覧のハードコードなし) |
 | `npm run lint:swift` | `xcode:generate` → `lint:maintenance-app-group` → SwiftLint → SwiftFormat → **`lint:build-index-for-periphery`** → `lint:periphery` |
 | `npm run lint:maintenance-app-group` | App Group 正本チェック (`verify-maintenance-app-group.sh --sources-only`、`CozyBrewApp.entitlements` + `project.yml`) |
 | `npm run verify:maintenance-app-group` | ローカル: 署名済み `.app` の entitlements と Group コンテナ ([apple-developer-app-group-setup.md](apple-developer-app-group-setup.md)) |
@@ -24,14 +25,14 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 | `npm run lint:periphery` | [`scripts/lint-periphery.sh`](../scripts/lint-periphery.sh) → `periphery scan --strict` (Xcode toolchain 固定)。PATH 上の `periphery` バイナリが必要 |
 | `npm run test:local:macOS` | `swift test` 等 ([testing_spec.md](testing_spec.md) の層どおり) |
 | `npm run swift:install` | SPM の入れ直し (`Package.resolved` 更新 + Xcode 側にコピー)。**lint のたびには実行しない** |
-| `npm run version:sync` | `package.json` の `version` / `buildNumber` → `project.yml`・`Info.plist` → `xcodegen`。併せて、**`package-lock.json` のルートバージョン** を `version` に追随 ([`sync-package-lock-version.mjs`](../scripts/sync-package-lock-version.mjs)。Syft / Ack 用。依存ツリーは触らない) |
+| `npm run version:sync` | `package.json` の `version` / `buildNumber` → `project.yml`・`Info.plist` → `xcodegen`。併せて、**`package-lock.json` のルートバージョン** を `version` に追随 ([`sync-package-lock-version.mjs`](../scripts/sync-package-lock-version.mjs)。Syft / Acknowledgements 用。依存ツリーは触らない) |
 | `npm run version:check` | 上記と **`package-lock.json` のルートバージョン** が同期済みか確認 (CI 向け。未同期なら exit **1**) |
 | `npm run version:bump-build` | `buildNumber` を +1してから `version:sync` 相当 |
 | `npm run swift:pin-diff` | [`scripts/spm-pin-diff.sh`](../scripts/spm-pin-diff.sh) — `Package.resolved` の Git 差分 (`project.yml` の `name:` から Xcode 側パスを解決) |
 | `npm run release:after-spm-update` | [`release-milestones.sh`](../scripts/release-milestones.sh) — `swift:ncu` → `xcode:generate` → `lint:build` → `refresh-committed-xcodeproj` |
 | `npm run release:before-release-build` | 同上 — `version:check` → `swift:ncu` |
 | `npm run release:after-release-build` | 同上 — `ack:doctor` → `ack:generate` → `release:check-commit-paths` |
-| `npm run release:build-distribution` | 同上 — `build:release` → Ack → `release:check-commit-paths` |
+| `npm run release:build-distribution` | 同上 — `build:release` → Acknowledgements → `release:check-commit-paths` |
 | `npm run release:refresh-xcodeproj` | `xcodebuild` 後に `project.yml` から `.xcodeproj` を再生成 ([`scripts/refresh-committed-xcodeproj.sh`](../scripts/refresh-committed-xcodeproj.sh)) |
 | `npm run release:check-commit-paths` | リリース追跡パスの未コミット差分と `git add` 候補 ([`scripts/check-release-working-tree.sh`](../scripts/check-release-working-tree.sh) `--suggest`) |
 | `npm run release:before-tag-push` | `git tag` / GitHub Release の直前 (`--require-clean` で追跡パスを検証) |
@@ -42,6 +43,10 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 | `npm run install:applications` | Release `.app` を `/Applications/S2J Cozy Brew.app` に ditto (実行中は中止、`--build` でビルド併用) |
 | `npm run install:applications:build` | 上記と同じ (Release ビルド → 複製) |
 | `npm run install:applications:build:clean` | クリーン後に Release ビルド → `/Applications` に複製 (`--build --clean`) |
+| `npm run ack:doctor` | Acknowledgements 前提 (fork Syft / 設定) の確認 |
+| `npm run ack:generate` | [`link-spm-path-packages-for-ack.mjs`](../scripts/link-spm-path-packages-for-ack.mjs) → `s2j-acknowledgements generate` → [`sync-ack-host-from-package.mjs`](../scripts/sync-ack-host-from-package.mjs) |
+| `npm run ack:generate:intermediate` | 上記 + Syft 中間 SBOM 保持 (`--keep-intermediate --verbose`) |
+| `npm run ack:generate:skip-build` | 既存 Release `.app` / checkouts 前提で上記と同形 (初回または SPM 変更後は `build:release:clean` 推奨) |
 
 ### バージョン番号の正本 (CozyBrewApp) `{@dependency_updates:s-cozybrewapp}`
 
@@ -57,15 +62,17 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 2. バージョン: `package.json` の `version` / `buildNumber` を更新 (Build のみなら **`npm run version:bump-build`**)
 3. 同期: **`npm run version:sync`** (`bump-build` はここまで含む)
 4. 品質: **`npm run lint:swift`** (日常どおり)
-5. **Ack 用 Syft (fork):** [anchore/syft](https://github.com/anchore/syft) 本体に [stein2nd/syft `s2j/notice-filesystem-enrichment`](https://github.com/stein2nd/syft/tree/s2j/notice-filesystem-enrichment) がマージされるまで、**`ack:doctor` / `ack:generate` は fork ビルド必須**です。[`ack.config.json`](../ack.config.json) の `tools.syftPath` (開発機では隣接 clone の `../syft/bin/syft`) と `syft.extraArgs` (Notice filesystem enrichment) が有効なバイナリを指していることを、配布ビルドの直前に確認してください。ビルド手順は [ack-sbom-license-trace.md § Fork Syft](ack-sbom-license-trace.md#fork-syft-notice-enrichment-cozy-ack-traces-fork-syft) (`docs_mod` の `npm run build:go`)。
+5. **Acknowledgements 用 Syft (fork):** [anchore/syft](https://github.com/anchore/syft) 本体に [stein2nd/syft `s2j/notice-filesystem-enrichment`](https://github.com/stein2nd/syft/tree/s2j/notice-filesystem-enrichment) がマージされるまで、**`ack:doctor` / `ack:generate` は fork ビルド必須**です。[`ack.config.json`](../ack.config.json) の `tools.syftPath` (開発機では隣接 clone の `../syft/bin/syft`) と `syft.extraArgs` (Notice filesystem enrichment) が有効なバイナリを指していることを、配布ビルドの直前に確認してください。ビルド手順は [ack-sbom-license-trace.md § Fork Syft](ack-sbom-license-trace.md#fork-syft-notice-enrichment-cozy-ack-traces-fork-syft) (`docs_mod` の `npm run build:go`)。
 6. 配布ビルド: **`npm run release:before-release-build`** のあと **`npm run release:build-distribution`** (または `build:release` → **`npm run release:after-release-build`**)。`build:release*` / `install:applications* --build` は完了後に **`refresh-committed-xcodeproj`** を実行 (`release-commit-lib` 経由)
-7. マイルストーン出力または **`npm run release:check-commit-paths`** で `.xcodeproj` / `ACKNOWLEDGEMENTS.md` / `Package.resolved` 等をコミット → Run でスモーク
+7. マイルストーン出力または **`npm run release:check-commit-paths`** で `.xcodeproj` / `ACKNOWLEDGEMENTS.md` / **`ACKNOWLEDGEMENTS.notice.json`** / `Package.resolved` 等をコミット → Run でスモーク
 8. 公開前: CHANGELOG 追記 → **`npm run release:before-tag-push`** (`--require-clean`) → `git push` → `git tag v*` → `git push origin v*` → **`gh release create v*`** (本文は CHANGELOG)
 9. **`npm run release:upload-github-asset`** — 手順6の Release `.app` を zip し、同じタグの GitHub Release に添付 (notarize は別途)
 
-`npm run ack:generate` は Syft が Release `.app` の `CFBundleShortVersionString` を SBOM に載せるため、生成のあと **`scripts/sync-ack-host-from-package.mjs`** で Components 表のホスト行 Version を `package.json` の `version` に上書きします (`pipeline.noticeProductNameRef` / `noticeProductName` が製品名の正本)。**`npm run build:release*`** は `-derivedDataPath build/DerivedData` を使うため、[ack.config.json](../ack.config.json) の **`xcode.appPath`** を同じ配下の `CozyBrewApp.app` に固定しています (**`@s2j/acknowledgements` ^0.5.2** 以降、`appPath` から `build/DerivedData` 根を正しく推し `SourcePackages/checkouts` をスキャン)。未設定だと `~/Library/.../DerivedData` や **`.build/checkouts`** の古い checkout を読み、Version がずれます。`ack:generate` は **`CozyBrewApp/Resources/ACKNOWLEDGEMENTS.md` のみ** 更新するので、About で確認する前に **Release を再ビルド** するか、インストール済み `.app` を作り直してください。依存の `(unknown)` License を SPDX 上で追うときは **`npm run ack:generate:intermediate`** のあと [ack-sbom-license-trace.md](ack-sbom-license-trace.md) / **`npm run ack:trace-sbom`**、Syft/cataloger 検証は **`npm run ack:trace-sbom:partials`**、バージョン A/B は **`npm run ack:syft-ab-checkouts`**、`syft.extraArgs` 検証は **`npm run ack:syft-extraargs-experiments`**、上流 vs fork Notice の比較は **`npm run ack:compare-syft-variants`** ([ack-sbom-license-trace § A/B](ack-sbom-license-trace.md#上流-syft-vs-fork--ack-成果物-ab-2026-12-13-cozy-ack-traces-fork-syft-remeasure))、監査済み License は **`ack.package-overrides.json`** / `pipeline.packageOverrides` ([ack-sbom-license-trace § P8](ack-sbom-license-trace.md#p8-受け入れ-packageoverrides-cozy-ack-traces-package-overrides-p8)) ([ADR-008 ホスト手順](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/decisions/008-spm-sbom-license-and-copyright.md) / [s2j-acknowledgements 手順書](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/sbom-license-copyright-trace.md) 準拠)。
+`npm run ack:generate` は Syft が Release `.app` の `CFBundleShortVersionString` を SBOM に載せるため、生成のあと **`scripts/sync-ack-host-from-package.mjs`** で Components 表のホスト行 Version を `package.json` の `version` に上書きします (`pipeline.noticeProductNameRef` / `noticeProductName` が製品名の正本)。**`npm run build:release*`** は `-derivedDataPath build/DerivedData` を使うため、[ack.config.json](../ack.config.json) の **`xcode.appPath`** を同じ配下の `CozyBrewApp.app` に固定しています (**`@s2j/acknowledgements` ^0.5.2** 以降、`appPath` から `build/DerivedData` 根を正しく推し `SourcePackages/checkouts` をスキャン)。未設定だと `~/Library/.../DerivedData` や **`.build/checkouts`** の古い checkout を読み、Version がずれます。`ack:generate` は **`CozyBrewApp/Resources/ACKNOWLEDGEMENTS.md`** と同ディレクトリの **`ACKNOWLEDGEMENTS.notice.json`** (**ADR-008** D4、oss-notice ボイラープレート) を更新します。謝辞 UI の **見出し・表ラベル等の表示言語** は `ack.config.json` の `pipeline.noticeLocale` ではなく [**s2j-about-window**](https://github.com/stein2nd/s2j-about-window) の `notice.*` キーで表示時 l10n します (v1.3.0で固定日本語 Markdown を生成していた `noticeLocale` は廃止)。[`release-commit-lib.sh`](../scripts/release-commit-lib.sh) が `.md` に対する `.notice.json` をリリース追跡パスに含めます。About で確認する前に **Release を再ビルド** するか、インストール済み `.app` を作り直してください。依存の `(unknown)` License を SPDX 上で追うときは **`npm run ack:generate:intermediate`** のあと [ack-sbom-license-trace.md](ack-sbom-license-trace.md) / **`npm run ack:trace-sbom`**、Syft/cataloger 検証は **`npm run ack:trace-sbom:partials`**、バージョン A/B は **`npm run ack:syft-ab-checkouts`**、`syft.extraArgs` 検証は **`npm run ack:syft-extraargs-experiments`**、上流 vs fork Notice の比較は **`npm run ack:compare-syft-variants`** ([ack-sbom-license-trace § A/B](ack-sbom-license-trace.md#上流-syft-vs-fork--ack-成果物-ab-2026-12-13-cozy-ack-traces-fork-syft-remeasure))、監査済み License は **`ack.package-overrides.json`** / `pipeline.packageOverrides` ([ack-sbom-license-trace § P8](ack-sbom-license-trace.md#p8-受け入れ-packageoverrides-cozy-ack-traces-package-overrides-p8)) ([ADR-008 ホスト手順](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/decisions/008-spm-sbom-license-and-copyright.md) / [s2j-acknowledgements 手順書](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/sbom-license-copyright-trace.md) 準拠)。
 
-**CI と fork Syft:** [`.github/workflows/swift-quality.yml`](../.github/workflows/swift-quality.yml) と [`.github/workflows/swift-test.yml`](../.github/workflows/swift-test.yml) は **現状 `ack:doctor` / `ack:generate` を呼びません** (`lint:swift`・`swift test`・`version:check` のみ)。そのため **PR/Push の CI が `../syft/bin/syft` 欠如で落ちることはありません**。将来、Ack の再生成や `ACKNOWLEDGEMENTS.md` 整合を CI に載せる場合は、その **macOS job 内だけ** fork を checkout、ビルドし、`tools.syftPath` をワークスペース内のパス (例: `build/tools/syft`) に合わせるか、相当する overlay 設定が必要です。上流マージ後は Homebrew 等の Syft で `extraArgs` が通れば、fork 専用の CI 手順は外せます。
+**ローカル monorepo 開発** (**ADR-010** 検証): 隣接 clone がある環境では `package.json` の `@s2j/acknowledgements` / `@s2j/oss-notice` を `file:../…` に差し替えてよい。**未 commit の `s2j-about-window` を試すときは `project.yml` / `Package.swift` で `path: ../s2j-about-window` を正本にしてよい** (実装確認用)。`path:` だけでは `SourcePackages/checkouts` に複製されないうえ、Syft の `checkouts` 一括スキャンは **symlink 先をたどらない**。`ack:generate` は先頭で [`link-spm-path-packages-for-ack.mjs`](../scripts/link-spm-path-packages-for-ack.mjs) が **rsync で実ディレクトリをミラー** し (`.build` / `build` / `node_modules` 等は除外)、未 commit の `package.json` / `LICENSE` を Components に載せる。**手順:** `npm run build:release:clean` のあと `npm run ack:generate` (リンクは `ack.config.json` の `xcode.appPath` から checkouts を解決)。**タグ付き Release / CI** では `url:` + `branch: main` に戻し、ミラースクリプトは `packages:` に `path:` がなければ何もしない。about-window だけ直したあとは **`ack:generate` のみ** で Components が追随 (checkouts は既存ビルドから生成済みであること)。
+
+**CI と fork Syft:** [`.github/workflows/swift-quality.yml`](../.github/workflows/swift-quality.yml) と [`.github/workflows/swift-test.yml`](../.github/workflows/swift-test.yml) は **現状 `ack:doctor` / `ack:generate` を呼びません** (`lint:swift`・`swift test`・`version:check` のみ)。そのため **PR/Push の CI が `../syft/bin/syft` 欠如で落ちることはありません**。将来、Acknowledgements の再生成や `ACKNOWLEDGEMENTS.md` 整合を CI に載せる場合は、その **macOS job 内だけ** fork を checkout、ビルドし、`tools.syftPath` をワークスペース内のパス (例: `build/tools/syft`) に合わせるか、相当する overlay 設定が必要です。上流マージ後は Homebrew 等の Syft で `extraArgs` が通れば、fork 専用の CI 手順は外せます。
 
 `lint:swift` のたびに `version:sync` は不要です。**配布・タグの直前** だけ上記マイルストーンを使います。
 
@@ -101,6 +108,14 @@ Xcode プロジェクト利用時は、ルートの `Package.resolved` に加え
 
 workflow 内の `PERIPHERY_VERSION` を上げるときは、ローカルでも同じバージョンを試し、`lint:periphery` が通ることを確認してからコミットします。
 
+[`.periphery.yml`](../.periphery.yml) (本リポ):
+
+| キー | 用途 |
+| --- | --- |
+| `retain_swift_ui_previews: true` | SPM 依存 `s2j-about-window` の `#if DEBUG` `PreviewProvider` / `PreviewContent` を未使用扱いにしない (ホストスキームで `lint:periphery` するとき必須) |
+| `retain_unused_imported_modules: [S2JAboutWindow]` | `CozyBrewAboutHostView` の `import S2JAboutWindow` — `AboutView` 利用でも Periphery が unused import と誤判定するため |
+| `exclude_targets: S2JMaintenanceStore` | Cozy Brew は Store の merge API を参照しないため、依存ターゲット全体の偽陽性を除外 (正本 API、Periphery 正本は [s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store)) |
+
 ### リリース用補助スクリプト (xcodeproj / 追跡パス) `{@dependency_updates:s-xcodeproj}`
 
 | スクリプト | 役割 |
@@ -108,12 +123,12 @@ workflow 内の `PERIPHERY_VERSION` を上げるときは、ローカルでも�
 | [`release-commit-lib.sh`](../scripts/release-commit-lib.sh) | `project.yml` の `name:` 読取、追跡パス組み立て (**S2J 共通**。各リポで同一内容を維持) |
 | [`refresh-committed-xcodeproj.sh`](../scripts/refresh-committed-xcodeproj.sh) | `xcodebuild` 後に `npm run xcode:generate` で Git 追跡 `.xcodeproj` を正規化 |
 | [`check-release-working-tree.sh`](../scripts/check-release-working-tree.sh) | refresh 後に未コミット差分を列挙 (`--suggest` / `--require-clean`) |
-| [`release-milestones.sh`](../scripts/release-milestones.sh) | 上記を `release:*` マイルストーンに組込み (`ack.config` なしリポは、Ack をスキップ) |
+| [`release-milestones.sh`](../scripts/release-milestones.sh) | 上記を `release:*` マイルストーンに組込み (`ack.config` なしリポは、Acknowledgements をスキップ) |
 | [`sync-app-version.mjs`](../scripts/sync-app-version.mjs) | macOS **アプリケーション** — `package.json` → `CozyBrewApp` の `project.yml` / `Info.plist` |
 | [`sync-package-version.mjs`](../scripts/sync-package-version.mjs) | **SPM ライブラリ** — `package.json` `version` → 全ターゲットの `MARKETING_VERSION` (兄弟リポ向け。本リポは未使用) |
 | [`package-release-zip.sh`](../scripts/package-release-zip.sh) / [`upload-github-release-asset.sh`](../scripts/upload-github-release-asset.sh) | Release `.app` の zip と GitHub Release 添付 (アプリケーション配布リポ専用) |
 
-追跡対象の例 (本リポ): `{name}.xcodeproj` 配下、`project.yml`、`package.json`、`CHANGELOG.md`、`Package.resolved`、Xcode workspace 内 `Package.resolved`、`CozyBrewApp/Resources/ACKNOWLEDGEMENTS.md`。`.swiftfpm` は Git 追跡時のみ (Package Dashboard 向け)。
+追跡対象の例 (本リポ): `{name}.xcodeproj` 配下、`project.yml`、`package.json`、`CHANGELOG.md`、`Package.resolved`、Xcode workspace 内 `Package.resolved`、`CozyBrewApp/Resources/ACKNOWLEDGEMENTS.md`、**`ACKNOWLEDGEMENTS.notice.json`**。`.swiftfpm` は Git 追跡時のみ (Package Dashboard 向け)。
 
 ### SPM の pin が変わったか見るには `{@dependency_updates:s-spm-pin}`
 
@@ -215,9 +230,21 @@ swift build
 
 **本リポ (CozyBrew):** 外部 `.package` あり。初回 clone 後などで `Package.resolved` がないときは `npm run swift:install` でロックを生成し、以降は `swift:ncu` が pin 差分を報告します (更新候補時は終了コード **1**)。
 
+### `path:` 依存と `Package.resolved` `{@dependency_updates:s-spm-path-package-resolved}`
+
+SwiftPM は **リモート** 依存だけを `Package.resolved` の `pins[]` に書きます。**`.package(path: …)` は pin 対象外**で、`swift:install` 後も `s2j-about-window` 行は **出ません** (不具合ではありません)。解決先は常に `Package.swift` / `project.yml` の相対パス上のツリーです。
+
+| 確認したいこと | 手段 |
+| --- | --- |
+| About Window がビルドに載っているか | Release / `lint:build` が通る、Xcode の Package Dependencies に local 表示 |
+| 隣リポの版 (Acknowledgements Components) | 隣 clone の `package.json` `version` + `ack:generate` ([§ローカル monorepo](#cozybrew-の開発用-npm-スクリプト-抜粋-dependency-updatess-cozybrew-npm) の rsync ミラー) |
+| リリース用 Git revision | **Release 前** に `url:` + `branch: main` に戻し、`swift:install` → `Package.resolved` に pin をコミット |
+
+`npm run swift:ncu` は `path:` 依存について **`○ … (path 依存 — pins 対象外)`** と参考表示します (`branch: main` の revision 比較は行いません)。
+
 ### 現在の `Package.swift` (`branch: "main"`) `{@dependency_updates:s-package-swift-branch-main}`
 
-`s2j-maintenance-store`・`s2j-source-list`・`s2j-about-window` は **`main` ブランチ追従** です。
+`s2j-maintenance-store`・`s2j-source-list` は **`main` ブランチ追従** (`Package.resolved` に pin)。**ローカル開発**で `s2j-about-window` だけ `path:` にしているときは上節のとおり **pin に載りません** (配布時は `url:` + `branch: main` に戻す)。
 
 * **`swift:ncu`:** `Package.resolved` の revision と GitHub の `main` 先頭を比較します。各行の **`latest tag`** は `git ls-remote --tags` から拾った **最新 SemVer Git タグ** (`v2.0.31` / `2.0.31` 両対応) の参考表示です (`✓` / `↑` のどちらでも表示)。GitHub Releases の Latest と一致させるには **リリースと同じ名前で Git tag** を付けます (`gh release create v2.0.31` 等)。**Release の `--title` だけ** では SPM スクリプトには反映されません。`main` 追従の更新先はあくまで **`main` の revision** (矢印の右) です。
 * **`swift:ncu:update`:** `Package.swift` は変更不要 (`branch: main` のため)。続けて `swift:install` 相当で最新 `main` を取得します。

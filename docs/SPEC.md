@@ -124,10 +124,13 @@ S2J CozyBrew (Swift Package 名: `s2j-cozy-brew`) は、AppKit で実装され�
 ├┬─ scripts/
 │├─ swift-deps.sh / spm-pin-diff.sh  # SPM 更新・pin 差分
 │├─ sync-app-version.mjs  # package.json ↔ CozyBrewApp (version:sync)
+│├─ apply-heading-tags.py  # docs_mod/** + docs/** 見出しタグ (discover_targets)
 │├─ lint-periphery.sh  # Periphery (Xcode toolchain 固定)
 │├─ release-milestones.sh / release-commit-lib.sh / refresh-committed-xcodeproj.sh / check-release-working-tree.sh
 │├─ install-applications.sh / package-release-zip.sh / upload-github-release-asset.sh  # 配布 .app
-│├─ trace-ack-sbom.mjs 他  # Ack SBOM トレース (ack-sbom-license-trace.md)
+│├─ link-spm-path-packages-for-ack.mjs  # path: SPM を checkouts に rsync (Acknowledgements 用)
+│├─ sync-ack-host-from-package.mjs  # Acknowledgements Components ホスト行を package.json に同期
+│├─ trace-ack-sbom.mjs 他  # Acknowledgements SBOM トレース (ack-sbom-license-trace.md)
 │├─ test-local_macOS.sh / test-local.sh
 │└─ (一覧は [dependency_updates.md](dependency_updates.md) の npm 表・§リリース用補助)
 ├┬─ s2j-cozy-brew.xcodeproj  # Xcode プロジェクト (XcodeGen で生成済み)
@@ -202,10 +205,11 @@ S2J CozyBrew (Swift Package 名: `s2j-cozy-brew`) は、AppKit で実装され�
 ### 4.3.2. About Window `{@spec:s4-3-2}`
 
 * [S2J About Window](https://github.com/stein2nd/s2j-about-window) (v3.0.0以降) の `AboutView` を組込みます (SwiftUI `Window(id: about-cozy-brew)`)。
-* メニュー **About CozyBrew** から `openWindow(id: about-cozy-brew)` → S2J `AboutView` (SwiftUI `Window`、中央配置)。`.sheet` は使いません。
+* **`CozyBrewAboutHostView`**: `CozyBrewAbout` のリソース名・`CozyBrewL10n` 本文を S2J `AboutView` / `AboutHeaderOptions` に渡すホスト。`import S2JAboutWindow` はここに集約 (`CozyBrewApp.swift` は `CozyBrewAboutHostView()` のみ)。
+* メニュー **About CozyBrew** から `openWindow(id: about-cozy-brew)` → 上記ホスト経由の About (SwiftUI `Window`、中央配置)。`.sheet` は使いません。
 * ヘッダー: Dock と同じアプリケーション・アイコン、`appName` / `Info.plist` のバージョン (任意ビルド番号)、著作権。`AboutHeaderOptions` で `classicHorizontal` + `showBuildNumber`。
-* 本文: `CozyBrewAbout.markdown` (短い説明のみ)。GitHub は下段 **`primaryLink`** (`CozyBrewAbout.primaryLinkTitle` / `primaryLinkURL`)。
-* **License** / **Acknowledgements**: バンドル `CozyBrewApp/Resources/LICENSE.txt` と `ACKNOWLEDGEMENTS.md` を `licenseResourceName` / `acknowledgementsResourceName` でアプリケーション内表示 (オフライン可)。Acknowledgements は onot 生成の Markdown (v3.0.0以降は Textual により表表示に対応)。ウィンドウは標準の閉じる操作で dismiss します。
+* 本文: `CozyBrewL10n.aboutMarkdown` + 区切り + `aboutAcknowledgementsGuidance` (謝辞ボタン・`ACKNOWLEDGEMENTS.md` / `ACKNOWLEDGEMENTS.notice.json`・「ライセンス…」の案内。en/ja `Localizable.strings`)。GitHub は下段 **`primaryLink`**。
+* **License** / **Acknowledgements**: バンドル `LICENSE.txt`、`ACKNOWLEDGEMENTS.md`、**`ACKNOWLEDGEMENTS.notice.json`** (**ADR-008** D4) を About から表示。謝辞の **ボイラープレート文言** は JSON + [**s2j-about-window**](https://github.com/stein2nd/s2j-about-window) の `notice.*` **表示時** l10n (`Locale.preferredLanguages` / アプリケーション単位の言語。`Package.resolved` の有無や `path:` SPM とは無関係)。コンポーネント表のパッケージ名・ライセンス条文は生成物のまま。v3.0.0以降は Textual によりテーブル表示に対応。
 
 ### 4.3.3. BrewCore (s2j-cozy-brew / CozyBrewCore) `{@spec:s4-3-3}`
 
@@ -474,7 +478,7 @@ let package = Package(
 
 1. SPM — `swift:ncu` → 必要なら `swift:ncu:update` / `swift:install` → **`npm run release:after-spm-update`**
 2. バージョン — `version:sync` (または `version:bump-build`) → **`npm run release:before-release-build`**
-3. 配布ビルド — **`npm run release:build-distribution`** (`build:release` + `ack:generate` + ACK ホスト行同期)。**`release:check-commit-paths`** の案内どおりコミット
+3. 配布ビルド — **`npm run release:build-distribution`** (`build:release` + `ack:generate` + Acknowledgements ホスト行同期)。**`release:check-commit-paths`** の案内どおりコミット
 4. 公開 — CHANGELOG → **`npm run release:before-tag-push`** (`check-release-working-tree --require-clean`) → `git push` / `git tag v*` / `gh release create`
 5. 資産 — **`npm run release:upload-github-asset`** (`S2J-Cozy-Brew-<version>-macOS.zip` を同タグの GitHub Release に添付)
 
@@ -491,7 +495,7 @@ let package = Package(
   * ✅ `swift-tools-version: 6.0` に更新済み (Swift v6.3.x 対応)
 * ✅ 依存関係の管理 (`s2j-source-list` / `s2j-about-window` とも **`main` 追従**、`Package.resolved` で revision 固定)
 * ✅ 依存関係の更新スクリプト (`swift:ncu` / `swift:ncu:update` / `swift:install`、`scripts/swift-deps.sh`、手順は [dependency_updates.md](dependency_updates.md))
-* ✅ ローカル Swift 品質チェック (`package.json` の `lint:swift` / `lint:build`、`CozyBrewApp` スキーム、`.swiftlint.yml` / `.periphery.yml` / `.swift-version`)。`lint:swift` は `lint:maintenance-app-group` (App Group 正本) を含む。`lint:periphery` は [`scripts/lint-periphery.sh`](../scripts/lint-periphery.sh) で Xcode toolchain / IndexStore を固定 (swiftly の PATH 衝突回避。§11.1.7)
+* ✅ ローカル Swift 品質チェック (`package.json` の `lint:swift` / `lint:build`、`CozyBrewApp` スキーム、`.swiftlint.yml` / [`.periphery.yml`](../.periphery.yml) (`retain_swift_ui_previews` / `retain_unused_imported_modules: S2JAboutWindow` / `exclude_targets`) / `.swift-version`)。`lint:swift` は `lint:maintenance-app-group` (App Group 正本) を含む。`lint:periphery` は [`scripts/lint-periphery.sh`](../scripts/lint-periphery.sh) で Xcode toolchain / IndexStore を固定 (swiftly の PATH 衝突回避。§11.1.7)
 * ✅ リリース補助 (`release-milestones.sh`、`release-commit-lib.sh` 系、`sync-app-version.mjs`、`spm-pin-diff.sh`。手順 [dependency_updates.md](dependency_updates.md))
 * ✅ ビルド成功確認
 
@@ -537,9 +541,9 @@ let package = Package(
 * ✅ `CozyBrewApp.swift` - アプリケーション・エントリーポイント
   * ✅ Homebrew 未検出時のインストールフロー実装
   * ✅ 自動インストールオプション (opt-in)
-  * ✅ About ウィンドウ (`CozyBrewAbout.swift` + S2J `AboutView` / `Window(id: about-cozy-brew)`)
+  * ✅ About ウィンドウ (`CozyBrewAbout.swift` + `CozyBrewAboutHostView` + S2J `AboutView` / `Window(id: about-cozy-brew)`)
   * ✅ Settings シーン (`CozyBrewSettingsView`)。メニュー **Homebrew 環境…** (⇧⌘ E) は独立 `Window` を開かずメインの Environment を選択
-  * ✅ License / Acknowledgements (`LICENSE.txt` / `ACKNOWLEDGEMENTS.md` バンドル、About 内表示)。`ack:generate` 後は `sync-ack-host-from-package.mjs` でホスト行 Version を `package.json` に同期
+  * ✅ License / Acknowledgements (`LICENSE.txt` / `ACKNOWLEDGEMENTS.md` / `ACKNOWLEDGEMENTS.notice.json` バンドル、About 内表示・表示時 l10n)。`ack:generate` は [`link-spm-path-packages-for-ack.mjs`](../scripts/link-spm-path-packages-for-ack.mjs) (`path`: SPM 時) → generate → `sync-ack-host-from-package.mjs` でホスト行 Version を `package.json` に同期 ([dependency_updates.md](dependency_updates.md) の `ack:generate` / ローカル monorepo 節)
   * ✅ ブランド **S2J Cozy Brew** — `CFBundleDisplayName`、配布パス `/Applications/S2J Cozy Brew.app` (`install-applications.sh`)
   * ✅ Custom URL — `s2j-cozy-brew://open/security` → `cozyBrewNavigateToSecurity` (Outdated / Warnings は [#23](https://github.com/stein2nd/s2j-cozy-brew/issues/23))
   * ✅ `AppDelegate` クラスの実装 - macOS アプリケーションのライフサイクル管理

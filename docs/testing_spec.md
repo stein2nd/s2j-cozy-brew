@@ -17,7 +17,9 @@
 
 **原則:** CI では **決定的** な `swift test` に加え、**`swift-quality.yml`** で `lint:swift` と `version:check` をゲートとする。実機の `brew install` 等は本リポジトリの CI 範囲外 ([overview.md](overview.md))。
 
-**`lint:swift`:** `xcodegen` → App Group / 単一インスタンス検証 → SwiftLint → SwiftFormat → [`lint-periphery.sh`](../scripts/lint-periphery.sh) (ローカルは CI と同型の Xcode toolchain。swiftly の PATH 衝突回避は [dependency_updates.md §Periphery](dependency_updates.md))。
+**`lint:swift`:** `xcodegen` → App Group / 単一インスタンス検証 → SwiftLint → SwiftFormat → **`lint:build-index-for-periphery`** → [`lint-periphery.sh`](../scripts/lint-periphery.sh) (ローカルは CI と同型の Xcode toolchain。[`.periphery.yml`](../.periphery.yml) の `retain_swift_ui_previews` / `retain_unused_imported_modules` 等は [dependency_updates.md §Periphery](dependency_updates.md#periphery-ローカル-vs-ci))。
+
+**`ack:generate`:** Release `.app` 前提。`path:` SPM 利用時は先頭の [`link-spm-path-packages-for-ack.mjs`](../scripts/link-spm-path-packages-for-ack.mjs) で checkouts ミラー → SBOM → [`sync-ack-host-from-package.mjs`](../scripts/sync-ack-host-from-package.mjs)。初回または checkouts 未作成時は `build:release:clean` を先に実行 ([dependency_updates.md](dependency_updates.md)、[ack-sbom-license-trace.md](ack-sbom-license-trace.md))。
 
 **ビルド注意:** `CozyBrewUIComponents` は SPM ターゲットとしても `swift test` / Periphery がコンパイルする。macOS 向け SwiftUI の一部 API (例: `confirmationDialog(item:)`) は Xcode アプリケーション・ターゲットと可用性が異なる場合があるため、ライブラリ側は `isPresented` 等の互換パターンを優先する。
 

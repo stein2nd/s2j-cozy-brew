@@ -2,7 +2,6 @@ import AppKit
 import CozyBrewCore
 import CozyBrewService
 import CozyBrewUIComponents
-import S2JAboutWindow
 import SwiftUI
 
 /// macOS 起動時の前面表示と、Dock 再クリック時のウィンドウ復帰を担当する。
@@ -69,20 +68,8 @@ struct CozyBrewApp: App {
         }
 
         Window("About", id: "about-cozy-brew") {
-            AboutView(
-                content: CozyBrewAbout.markdown,
-                appName: CozyBrewL10n.navigationTitle,
-                headerOptions: AboutHeaderOptions(
-                    style: .classicHorizontal,
-                    showBuildNumber: true,
-                    primaryLinkTitle: CozyBrewAbout.primaryLinkTitle,
-                    primaryLinkURL: CozyBrewAbout.primaryLinkURL
-                ),
-                licenseResourceName: CozyBrewAbout.licenseResourceName,
-                acknowledgementsResourceName: CozyBrewAbout.acknowledgementsResourceName,
-                resourceBundle: .main
-            )
-            .frame(minWidth: 480, minHeight: 480)
+            CozyBrewAboutHostView()
+                .frame(minWidth: 480, minHeight: 480)
         }
         .defaultSize(width: 480, height: 520)
 

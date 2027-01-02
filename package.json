@@ -1,7 +1,7 @@
 {
   "name": "s2j-cozy-brew",
-  "version": "1.3.0",
-  "buildNumber": 10,
+  "version": "1.4.0",
+  "buildNumber": 11,
   "description": "Using SwiftUI, reimplement the AppKit-based \"Cakebrew\".",
   "type": "module",
   "author": "Koutarou ISHIKAWA",
@@ -70,9 +70,9 @@
     "test:local:iOSfull": "./scripts/test-local.sh --ios-device \"iPad Pro\" --ios-version \"15.0\" --enable-xcode-project --xcodegen-auto-install",
     "ack:init": "s2j-acknowledgements init --preset macos-app",
     "ack:doctor": "s2j-acknowledgements doctor --config ack.config.json",
-    "ack:generate": "s2j-acknowledgements generate --config ack.config.json && node scripts/sync-ack-host-from-package.mjs",
-    "ack:generate:intermediate": "s2j-acknowledgements generate --config ack.config.json --keep-intermediate --verbose && node scripts/sync-ack-host-from-package.mjs",
-    "ack:generate:skip-build": "s2j-acknowledgements generate --config ack.config.json && node scripts/sync-ack-host-from-package.mjs",
+    "ack:generate": "node scripts/link-spm-path-packages-for-ack.mjs && s2j-acknowledgements generate --config ack.config.json && node scripts/sync-ack-host-from-package.mjs",
+    "ack:generate:intermediate": "node scripts/link-spm-path-packages-for-ack.mjs && s2j-acknowledgements generate --config ack.config.json --keep-intermediate --verbose && node scripts/sync-ack-host-from-package.mjs",
+    "ack:generate:skip-build": "node scripts/link-spm-path-packages-for-ack.mjs && s2j-acknowledgements generate --config ack.config.json && node scripts/sync-ack-host-from-package.mjs",
     "ack:trace-sbom": "node ./scripts/trace-ack-sbom.mjs",
     "ack:trace-sbom:partials": "node ./scripts/trace-ack-sbom.mjs --partials",
     "ack:syft-ab-checkouts": "node ./scripts/syft-ab-checkouts.mjs",
@@ -85,7 +85,9 @@
     "@s2j/oss-notice": "^0.1.1"
   },
   "allowScripts": {
-    "@s2j/docs-linter": true
+    "@s2j/acknowledgements": true,
+    "@s2j/docs-linter": true,
+    "@s2j/oss-notice": true
   },
   "overrides": {
     "glob": "^14.0.3",

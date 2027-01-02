@@ -4,7 +4,7 @@
 | --- | --- |
 | 最終更新 | 2026-12-18 |
 | アプリケーションバージョン (正本) | `package.json` → **1.2.3** (build **10**) — [CHANGELOG 1.2.3](../CHANGELOG.md#123---2026-12-18)。直前の配布タグ [v1.2.2](https://github.com/stein2nd/s2j-cozy-brew/releases/tag/v1.2.2) |
-| Ack / OSS Notice | fork Syft + `@s2j/acknowledgements` **^0.5.2** — [ack-sbom-license-trace.md](ack-sbom-license-trace.md) |
+| Acknowledgements / OSS Notice | fork Syft + `@s2j/acknowledgements` **^0.5.2** — [ack-sbom-license-trace.md](ack-sbom-license-trace.md) |
 | SPM pin (`main`) | `s2j-source-list` **c87b2e2**、`s2j-about-window` **2944fd6**、`s2j-maintenance-store` **cd5093c** ([`Package.resolved`](../Package.resolved)) |
 
 ---
@@ -77,7 +77,7 @@
 * [x] GitHub Actions `docs-lint.yml` (`npm run lint:docs`)
 * [x] 見出しタグと `npm run docs:heading-tags`
 * [x] [dependency_updates.md](dependency_updates.md) (npm / SPM、`swift:ncu` 表示例、リリース補助 `release-commit-lib` 系、fork Syft 配布チェックリスト)
-* [x] [ack-sbom-license-trace.md](ack-sbom-license-trace.md) (Ack SBOM トレース、上流 vs fork 比較 **2026-12-13**)
+* [x] [ack-sbom-license-trace.md](ack-sbom-license-trace.md) (Acknowledgements SBOM トレース、上流 vs fork 比較 **2026-12-13**)
 * [x] [testing_spec.md](testing_spec.md) (テスト層、CI 範囲)
 * [x] [brew-vulns-spec.md](brew-vulns-spec.md) (Issue [#22](https://github.com/stein2nd/s2j-cozy-brew/issues/22)、`brew vulns`)
 * [x] [maintenance-sharing-spec.md](maintenance-sharing-spec.md) (Issue [#21](https://github.com/stein2nd/s2j-cozy-brew/issues/21)、Maintenance Store)
@@ -171,12 +171,13 @@
 ### CozyBrewApp ターゲット (Must) `{@status:s-cozybrewapp-must}`
 
 * [x] `BrewNotAvailableView` + opt-in 自動インストール ([ux_flows_spec.md](ux_flows_spec.md) §1)
-* [x] About / License / Acknowledgements ([design_spec.md](design_spec.md)、S2J `AboutView` + `Window(id: about-cozy-brew)`)
+* [x] About / License / Acknowledgements ([design_spec.md](design_spec.md)、`CozyBrewAboutHostView` + S2J `AboutView` + `Window(id: about-cozy-brew)`)
+* [x] **ADR-008** D4表示時 l10n (手動 Pass): **2027-01-02** ローカル — システム設定 → 一般 → 言語と地域 → **アプリケーション** で **S2J Cozy Brew** を日本語 (システムデフォルト) / **English** に切替、About 本文・謝辞 (`ACKNOWLEDGEMENTS.notice.json` / `notice.*`) が追随 (`url:` SPM、`s2j-about-window` **3.1.0** 系、`/Applications/S2J Cozy Brew.app` インストールビルド)
 * [x] Settings (⌘,) / Homebrew 環境 (⇧⌘ E) — G6/G7 ([ux_flows_spec.md](ux_flows_spec.md) §6)
 * [x] `AppDelegate` / ウィンドウ前面表示
 * [x] `AppIcon.appiconset`
 * [x] `MARKETING_VERSION` / `buildNumber` → `Info.plist`
-* [x] Ack 生成 (`ack:doctor` / `ack:generate`、Release `.app` 前提。[`tools.syftPath`](../ack.config.json) + fork Syft enrichment、ホスト行 `sync-ack-host-from-package`、比較は `ack:compare-syft-variants`、**ADR-008** ホスト検証は [ack-sbom-license-trace § checklist](ack-sbom-license-trace.md#検証チェックリスト-adr-008--cozy-brew-ホスト完了-ack-sbom-license-trace-s-adr-008-cozy-brew) **完了**)
+* [x] Acknowledgements 生成 (`ack:doctor` / `ack:generate`、Release `.app` 前提。[`tools.syftPath`](../ack.config.json) + fork Syft enrichment、`link-spm-path-packages-for-ack` (`path`: SPM)、ホスト行 `sync-ack-host-from-package`、比較は `ack:compare-syft-variants`、**ADR-008** ホスト検証は [ack-sbom-license-trace § checklist](ack-sbom-license-trace.md#検証チェックリスト-adr-008--cozy-brew-ホスト完了-ack-sbom-license-trace-s-adr-008-cozy-brew) **完了**)
 * [x] 単一プロセス (`LSMultipleInstancesProhibited` + `SingleInstanceLaunchGuard`)
 
 ### 日常 brew GUI (Must) `{@status:s-brew-gui-must}`
@@ -218,7 +219,7 @@
 * [x] `npm run release:*` マイルストーン ([dependency_updates.md](dependency_updates.md) §リリース用補助)
 * [x] `release:refresh-xcodeproj` / `release:check-commit-paths` ([`release-commit-lib.sh`](../scripts/release-commit-lib.sh))
 * [x] `lint:periphery` → [`lint-periphery.sh`](../scripts/lint-periphery.sh) (ローカル swiftly 対策)
-* [x] Ack SBOM トレース npm (`ack:trace-sbom*` 他、[ack-sbom-license-trace.md](ack-sbom-license-trace.md))
+* [x] Acknowledgements SBOM トレース npm (`ack:trace-sbom*` 他、[ack-sbom-license-trace.md](ack-sbom-license-trace.md))
 * [x] `npm run swift:pin-diff` ([`spm-pin-diff.sh`](../scripts/spm-pin-diff.sh))
 * [x] `npm run swift:ncu` — [`swift-deps.sh`](../scripts/swift-deps.sh) (`main` revision 比較 + **`latest tag`** 参考行。`v` 付き Git tag 対応。[dependency_updates §表示例](dependency_updates.md#swiftncu-の表示例-branch-main))
 * [x] CI で `npm run lint:swift`
@@ -309,7 +310,7 @@
 | インストール履歴 | ✅ | `Application Support` 永続化 + History タブ |
 | 詳細 README | ✅ | caveats / GitHub README |
 | Cakebrew 移行 | ✅ | 初回検出シート (オプション) |
-| About / License / Acknowledgements | ✅ | **S2J Cozy Brew**、`AboutView`、fork Syft 生成の `ACKNOWLEDGEMENTS.md` (Notice `(unknown)` **19→15** 行、詳細 [ack-sbom-license-trace](ack-sbom-license-trace.md)) |
+| About / License / Acknowledgements | ✅ | **S2J Cozy Brew**、`AboutView` L10n 本文、`ACKNOWLEDGEMENTS.md` + **`ACKNOWLEDGEMENTS.notice.json`** (**D4** 表示時 l10n。**2027-01-02** en/ja アプリケーション言語手動 Pass — 上記 Must 節。fork Syft — [ack-sbom-license-trace](ack-sbom-license-trace.md)) |
 | Settings / Homebrew 環境 | ✅ | G6/G7 ([ux_flows_spec §6](ux_flows_spec.md)) |
 | バージョン同期 (`version` / `buildNumber`) | ✅ | `npm run version:sync` |
 | Cask アップグレード失敗意訳・ターミナル委譲 | ✅ | `CozyBrewL10n+UpgradeFailure` (v1.2.0) |
@@ -334,9 +335,9 @@
 | 5 | L10n 残り (`stringsdict`、メニューバー英語直書き、`BrewNotAvailableView` 等) | 部分完了 ([§12.1.2](SPEC.md#1212-ローカライズ-初期対応-specs12-1-2)) |
 | 6 | GitHub Release への `.app` zip **CI 自動アップロード** / notarize | 手動 `release:upload-github-asset` 運用中 ([G1](#status-gates)) |
 | 7 | 統合シナリオ拡充・`CozyBrewUITests` の CI 組込み | Backlog ([§12.1.4](SPEC.md#1214-テストカバレッジ向上-specs12-1-4)) |
-| 8 | Ack: GPL 著作権ノイズ / `textual` 複合 SPDX の整理 | **P1** — Notice **表分裂** は Ack **v0.5.1** で解消 (**2026-12-14**、[§ focus #8](ack-sbom-license-trace.md#ack-v051--notice-表-focus-8-再生成-2026-12-14-ack-sbom-license-trace-s-ack-v0-notice-focus))。`s2j-*` 文言、`textual` MIT 化は fork P2 / 案 C |
+| 8 | Acknowledgements: GPL 著作権ノイズ / `textual` 複合 SPDX の整理 | **P1** — Notice **表分裂** は Acknowledgements **v0.5.1** で解消 (**2026-12-14**、[§ focus #8](ack-sbom-license-trace.md#ack-v051--notice-表-focus-8-再生成-2026-12-14-ack-sbom-license-trace-s-ack-v0-notice-focus))。`s2j-*` 文言、`textual` MIT 化は fork P2 / 案 C |
 
-**直近でフォーカスから外れたもの (参考):** **v1.2.3** 開発基盤 (`swift-deps` / `lint-periphery` / `release-commit`)、S2J Source List フェーズ2、`InstallFlowView` + Upgrade All、CI `swift-quality`、**brew vulns / Security** ([#22](https://github.com/stein2nd/s2j-cozy-brew/issues/22))、**Maintenance Store** ([#21](https://github.com/stein2nd/s2j-cozy-brew/issues/21)) (P0– P5完了)、Ack fork Syft トレース (**v1.2.1**)、SPM `main` 追従 (**v1.2.2**) — 詳細は [CHANGELOG](../CHANGELOG.md)。
+**直近でフォーカスから外れたもの (参考):** **v1.2.3** 開発基盤 (`swift-deps` / `lint-periphery` / `release-commit`)、S2J Source List フェーズ2、`InstallFlowView` + Upgrade All、CI `swift-quality`、**brew vulns / Security** ([#22](https://github.com/stein2nd/s2j-cozy-brew/issues/22))、**Maintenance Store** ([#21](https://github.com/stein2nd/s2j-cozy-brew/issues/21)) (P0– P5完了)、Acknowledgements fork Syft トレース (**v1.2.1**)、SPM `main` 追従 (**v1.2.2**) — 詳細は [CHANGELOG](../CHANGELOG.md)。
 
 ---
 
@@ -353,8 +354,8 @@
 * **v1.0.15– v1.0.17** — `swift-quality.yml` 本番運用、CI 上の Periphery 導入 (Release `3.8.0` + IndexStore、`brew install periphery` は非推奨注釈・`libIndexStore` 問題のため不採用)
 * **v1.0.19– v1.0.20** — プロダクト Should、L10n、テストエクステンション、CI untap ダイアログ修正
 * **v1.1.1– v1.1.3** — Catalog UX、Environment サイドバー統合、`MainWorkspaceShell` 分割、単一プロセス
-* **v1.2.0** — **S2J Cozy Brew** ブランド、Maintenance / Security (#21/#22)、Cask アップグレード L10n、配布 zip 手順、Ack 同期
-* **v1.2.1– v1.2.2** — fork Syft / Ack **v0.5.x**、`ack-sbom-license-trace`、SPM `main` 追従、Store pin 更新
+* **v1.2.0** — **S2J Cozy Brew** ブランド、Maintenance / Security (#21/#22)、Cask アップグレード L10n、配布 zip 手順、Acknowledgements 同期
+* **v1.2.1– v1.2.2** — fork Syft / Acknowledgements **v0.5.x**、`ack-sbom-license-trace`、SPM `main` 追従、Store pin 更新
 * **v1.2.3** — `lint-periphery.sh`、`release-commit-lib` 系、`swift-deps` (SemVer tag / `latest tag` 表示)、兄弟リポ横展開 ([CHANGELOG 1.2.3](../CHANGELOG.md#123---2026-12-18))
 
 ---
@@ -363,4 +364,4 @@
 
 * [specs.md](specs.md) — 仕様書一覧
 * [dependency_updates.md](dependency_updates.md) — 依存更新、`swift:ncu` 表示例、リリースチェックリスト
-* [ack-sbom-license-trace.md](ack-sbom-license-trace.md) — Ack SBOM / Notice トレース、fork Syft A/B
+* [ack-sbom-license-trace.md](ack-sbom-license-trace.md) — Acknowledgements SBOM / Notice トレース、fork Syft A/B
